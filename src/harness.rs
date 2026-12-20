@@ -104,7 +104,13 @@ impl<I: Imp> Fixture<I> {
     pub fn new(msg_len: usize, seed: u64, pool: usize) -> Self {
         assert!(pool >= 1);
         let n_key = if I::INFO.slow { 8 } else { 32 }.min(pool);
-        let limit = Duration::from_millis(1000);
+        // Only the hash-based schemes, whose signing takes up to a fifth of a second, may
+        // end up with a smaller pool. The size reached is recorded with every cell.
+        let limit = if I::INFO.slow {
+            Duration::from_secs(1)
+        } else {
+            Duration::MAX
+        };
         let mut rng = Rng(seed);
         let keys = I::encode_keys(&I::generate());
         let mut sk = I::decode_sk(&keys.sk, &keys.pk).expect("own private key decodes");

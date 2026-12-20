@@ -21,12 +21,18 @@ fn probes_report_known_usage() {
         let mut a = [0u8; N];
         black_box(&mut a);
     }
+    // The empty-call baseline can exceed the call overhead of a deeper frame, so results are
+    // accurate to about half a KiB, not to the byte.
+    const TOLERANCE: usize = 512;
     let base = stack_during(|| {});
     for (n, used) in [
         (10_000, stack_during(frame::<10_000>)),
         (200_000, stack_during(frame::<200_000>)),
     ] {
         let d = used - base;
-        assert!(d >= n && d < n + 4096, "frame of {n} B measured as {d}");
+        assert!(
+            d + TOLERANCE >= n && d < n + 4096,
+            "frame of {n} B measured as {d}"
+        );
     }
 }
