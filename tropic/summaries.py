@@ -106,15 +106,28 @@ For the weekly meeting on 23 December 2026. Read [`TROPIC_Research_Paper.pdf`](T
 """
 
 
+def table(name):
+    rows = re.findall(r"^(.*?) \\\\$", (OUT / f"generated/{name}.tex").read_text(encoding="utf8"), re.M)
+    rows = [[plain(c.replace("$^\\dagger$", "†").replace("---", "–")).strip() for c in r.split(" & ")] for r in rows]
+    return "\n".join("| " + " | ".join(r) + " |" for r in [rows[0], ["---"] + ["---:"] * (len(rows[0]) - 1), *rows[1:]])
+
+
+def readme(V):
+    t = (ROOT / "tropic/README.template.md").read_text(encoding="utf8")
+    t = re.sub(r"\{table:(\w+)\}", lambda m: table(m[1]), t)
+    return re.sub(r"\{([a-z0-9]+\.[A-Za-z0-9_]+)\}", lambda m: V[m[1]], t)
+
+
 def main():
     V = values()
+    (ROOT / "README.md").write_text(readme(V), encoding="utf8", newline="\n")
     weekly = plain(re.sub(r"\\val\{([^}]*)\}", lambda m: V[m[1]], (OUT / "paper/weekly.tex").read_text(encoding="utf8"))).strip()
     n = len(weekly.split())
     assert 120 <= n <= 170 and "\\" not in weekly, (n, weekly)
     (OUT / "WEEKLY_PROGRESS_REPORT.md").write_text("# Weekly progress report\n\n" + weekly + "\n", encoding="utf8", newline="\n")
     for f, t in T.items():
         (OUT / f).write_text(re.sub(r"\{([a-z0-9]+\.[A-Za-z0-9_]+)\}", lambda m: V[m[1]], t), encoding="utf8", newline="\n")
-    print("wrote", ", ".join(["WEEKLY_PROGRESS_REPORT.md", *T]), f"(weekly: {n} words)")
+    print("wrote", ", ".join(["README.md", "WEEKLY_PROGRESS_REPORT.md", *T]), f"(weekly: {n} words)")
 
 
 if __name__ == "__main__":

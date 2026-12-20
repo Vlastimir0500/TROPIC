@@ -135,6 +135,15 @@ def tests():
         check(f"cargo {name}", None if not m else m[1] == "0")
 
 
+def redaction():
+    d = json.loads((ROOT / "data/raw/REDACTION.json").read_text())["files"]
+    bad = [f for f, h in d.items() if hashlib.sha256((ROOT / "data/raw" / f).read_bytes()).hexdigest() != h["sha256_after"]]
+    check("data/raw matches the redaction record", not bad, bad[:3] or f"{len(d)} files")
+    if git("rev-parse", "baseline-data"):
+        old = [f for f, h in d.items() if hashlib.sha256(subprocess.run(["git", "show", f"baseline-data:data/raw/{f}"], cwd=ROOT, capture_output=True).stdout).hexdigest() != h["sha256_before"]]
+        check("originals are in the Git history", not old, old[:3] or "tag baseline-data")
+
+
 def numbers():
     txt = (ROOT / "reports/generated/tropic_values.tex").read_text(encoding="utf8")
     docs = {p.name: p.read_text(encoding="utf8") for p in [*(ROOT / "reports/paper").glob("*.tex"), *(ROOT / "reports").glob("TROPIC*.tex")]}
@@ -151,11 +160,17 @@ def numbers():
                   "kind": "exploratory" if pre in ("x.", "l.") else "measured", "validation": status.get(f"{mod.get(pre)} reproduces its stored result", "read directly from raw text")}
     missing = {k for t in docs.values() for k in re.findall(r"\\val\{([^}#]*)\}", t)} - {k for k, _ in re.findall(r"\\setval\{([^}]*)\}\{(.*)\}$", txt, re.M)}
     check("every number in the documents has a source", not missing, sorted(missing) or f"{len(out)} numbers")
+    from tropic import summaries
+    text = (ROOT / "README.md").read_text(encoding="utf8")
+    check("README agrees with the results", text == summaries.readme(summaries.values()), "regenerated and compared")
+    links = {x for x in re.findall(r"\]\(([^)#:]+)\)", text)}
+    lost = sorted(x for x in links if not (ROOT / x).exists())
+    check("README links exist", not lost, lost or f"{len(links)} links")
     return out
 
 
 if __name__ == "__main__":
-    raw(); frozen(); independent(); tests(); repeat()
+    raw(); redaction(); frozen(); independent(); tests(); repeat()
     N = numbers()
     h = {str(p.relative_to(ROOT)).replace("\\", "/"): hashlib.sha256(p.read_bytes()).hexdigest() for p in sorted(DATA.rglob("*")) if p.is_file() and "superseded" not in p.parts and p.suffix != ".scratch"}
     bad = [c for c in checks if c["status"] == "fail"]

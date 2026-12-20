@@ -1,6 +1,6 @@
 # Mathematical model
 
-Labels: **[S]** standard result, **[D]** consequence derived here from standard arguments, **[P]** possibly original, subject to `NOVELTY_AUDIT.md`. Proofs are in `PROOFS.md`, assumptions (A1–A10) in `ASSUMPTIONS.md`.
+Labels: **[S]** standard result and **[D]** consequence derived here from standard arguments. Nothing here is claimed as new; see `NOVELTY_AUDIT.md`. Proofs are in `PROOFS.md`, assumptions (A1–A10) in `ASSUMPTIONS.md`.
 
 ## 1. Symbols
 

@@ -1,6 +1,6 @@
 # Audit of the earlier study
 
-Baseline commit `f72e1fb`, measurement code tag `campaign-v1`, raw data tag `baseline-data`. TROPIC work is on branch `tropic`.
+Baseline commit `f72e1fb`, measurement code tag `campaign-v1`, raw data tag `baseline-data`. TROPIC was developed on a branch that has since been fast-forwarded into `main`.
 
 | Question | Answer | Evidence |
 |---|---|---|

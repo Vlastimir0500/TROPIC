@@ -1,0 +1,8 @@
+cff-version: 1.2.0
+message: "Preliminary manuscript, not peer reviewed. Please contact the author before citing."
+title: "TROPIC: When Faster Verification Stops Helping"
+type: software
+authors:
+  - family-names: Deep
+    given-names: Rattan
+    affiliation: University of Arizona
