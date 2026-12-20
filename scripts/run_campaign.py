@@ -7,7 +7,7 @@ interleaved at random so slow drift (temperature, background work) is not confou
 with a campaign. Background CPU load and power source are logged before each process.
 No run is ever discarded: failures are recorded and stop the script.
 """
-import argparse, ctypes, json, pathlib, platform, random, subprocess, sys, time
+import argparse, ctypes, json, pathlib, platform, random, subprocess, sys, tempfile, time
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 EXE = ".exe" if platform.system() == "Windows" else ""
@@ -84,6 +84,21 @@ def schedule(cfg, exe_dir, scale, win):
     return jobs
 
 
+def extras(a, rnd):
+    """Memory, cold-start and framework A/B experiments; run after the timing campaigns."""
+    run = lambda *c: subprocess.run([str(x) for x in c], check=True, capture_output=True, text=True).stdout
+    (a.out / "memory.jsonl").write_text(run(a.exe_dir / f"memprobe{EXE}"), newline="\n")
+    with tempfile.TemporaryDirectory() as d:
+        cold = a.exe_dir / f"coldstart{EXE}"
+        run(cold, "--emit", d)
+        jobs = [p.stem for p in pathlib.Path(d).glob("*.json")] * max(3, round(20 * a.scale))
+        rnd.shuffle(jobs)
+        lines = [run(cold, "--imp", j.replace("_", ":"), "--dir", d) for j in jobs]
+    (a.out / "coldstart.jsonl").write_text("".join(lines), newline="\n")
+    run(a.exe_dir / f"engineering{EXE}", "--out", a.out / "engineering.jsonl", "--reps", max(3, round(12 * a.scale)))
+    print("extras done", flush=True)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--only")
@@ -95,6 +110,8 @@ def main():
     cfg = json.loads((ROOT / "config" / "experiment.json").read_text())
     win = platform.system() == "Windows"
     jobs = schedule(cfg, a.exe_dir, a.scale, win)
+    if a.only == "extras":
+        return extras(a, random.Random(a.seed))
     if a.only:
         jobs = [j for j in jobs if j["campaign"] in a.only.split(",")]
     rnd = random.Random(a.seed)
@@ -116,6 +133,8 @@ def main():
                 sys.exit(f"{j['campaign']}/{j['name']} failed ({p.returncode}): {p.stderr[-2000:]}")
             print(f"[{i + 1}/{len(jobs)}] {j['campaign']}/{j['name']} load={load:.0%} {time.time() - start:.1f}s "
                   f"elapsed={(time.time() - t0) / 60:.1f}min", flush=True)
+    if not a.only:
+        extras(a, rnd)
 
 
 if __name__ == "__main__":

@@ -296,6 +296,36 @@ fn main() {
     }
     std::fs::write(out.join("memory.csv"), m).unwrap();
 
+    // ---- first call in a fresh process -----------------------------------------------
+    let mut cold: BTreeMap<(String, String), [Vec<f64>; 3]> = BTreeMap::new();
+    let cp = raw.join("coldstart.jsonl");
+    if cp.exists() {
+        for v in &read_lines(&cp) {
+            let e = cold.entry((s(v, "alg"), s(v, "imp"))).or_default();
+            for (i, k) in ["first_us", "second_us", "steady_us"]
+                .into_iter()
+                .enumerate()
+            {
+                e[i].push(n(v, k));
+            }
+        }
+    }
+    let mut k = String::from("alg,imp,processes,first_us_median,second_us_median,steady_us_median,first_minus_steady_us\n");
+    for ((alg, imp), v) in &cold {
+        let m = v.each_ref().map(|x| median(x));
+        writeln!(
+            k,
+            "{alg},{imp},{},{:.4},{:.4},{:.4},{:.4}",
+            v[0].len(),
+            m[0],
+            m[1],
+            m[2],
+            m[0] - m[2]
+        )
+        .unwrap();
+    }
+    std::fs::write(out.join("coldstart.csv"), k).unwrap();
+
     // ---- engineering A/B ----------------------------------------------------------------
     let mut ab: BTreeMap<(String, String, String), BTreeMap<u64, f64>> = BTreeMap::new();
     let ep = raw.join("engineering.jsonl");
