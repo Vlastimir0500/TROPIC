@@ -1,0 +1,82 @@
+{
+  "raw_files": 157,
+  "checks": {
+    "raw schema": {
+      "compared": 18323,
+      "mismatches": 0,
+      "examples": []
+    },
+    "latency statistics": {
+      "compared": 12625,
+      "mismatches": 0,
+      "examples": []
+    },
+    "unit conversions": {
+      "compared": 789,
+      "mismatches": 0,
+      "examples": []
+    },
+    "components": {
+      "compared": 75,
+      "mismatches": 0,
+      "examples": []
+    },
+    "sizes": {
+      "compared": 210,
+      "mismatches": 0,
+      "examples": []
+    },
+    "sizes match specification": {
+      "compared": 30,
+      "mismatches": 0,
+      "examples": []
+    },
+    "ratios": {
+      "compared": 1287,
+      "mismatches": 0,
+      "examples": []
+    },
+    "claims": {
+      "compared": 126,
+      "mismatches": 0,
+      "examples": []
+    },
+    "claim classes": {
+      "compared": 42,
+      "mismatches": 0,
+      "examples": []
+    },
+    "concurrency": {
+      "compared": 495,
+      "mismatches": 0,
+      "examples": []
+    },
+    "engineering": {
+      "compared": 91,
+      "mismatches": 0,
+      "examples": []
+    },
+    "cost model projections": {
+      "compared": 60480,
+      "mismatches": 0,
+      "examples": []
+    },
+    "cost model blocks": {
+      "compared": 1600,
+      "mismatches": 0,
+      "examples": []
+    },
+    "cost model amortisation": {
+      "compared": 90,
+      "mismatches": 0,
+      "examples": []
+    },
+    "cost model break-even": {
+      "compared": 20,
+      "mismatches": 0,
+      "examples": []
+    }
+  },
+  "total_compared": 96283,
+  "total_mismatches": 0
+}

@@ -2,6 +2,12 @@
 use pqcbench::{pipeline::*, platform::*};
 use serde_json::json;
 
+/// Every test here runs a pipeline on the same pinned cores, so they must not overlap.
+fn alone() -> std::sync::MutexGuard<'static, ()> {
+    static LOCK: std::sync::Mutex<()> = std::sync::Mutex::new(());
+    LOCK.lock().unwrap_or_else(|e| e.into_inner())
+}
+
 fn config(extra: serde_json::Value) -> Config {
     let mut v = json!({"id": "t", "scheme": "ed25519", "verifier": 1, "payload": 64, "block": 64,
         "p": 2, "e": 1, "placement": "os", "secs": 0.05});
@@ -20,6 +26,7 @@ fn go(c: &Config, pool: &[Tx]) -> Outcome {
 /// Both libraries of a scheme accept the same valid transactions and reject the same tampered ones.
 #[test]
 fn paired_libraries_agree_on_every_transaction() {
+    let _alone = alone();
     for s in schemes() {
         for payload in [32, 4096] {
             let txs = s.transactions(256, payload, 7);
@@ -36,6 +43,7 @@ fn paired_libraries_agree_on_every_transaction() {
 
 #[test]
 fn every_mode_records_each_transaction_once_with_the_right_verdict() {
+    let _alone = alone();
     let pool = scheme("ed25519").transactions(256, 64, 1);
     for (i, extra) in [
         json!({}),
@@ -62,31 +70,51 @@ fn every_mode_records_each_transaction_once_with_the_right_verdict() {
         assert_eq!(o.rejected, o.transactions / 128, "one in 128 is invalid");
         assert!(o.recorded_s.windows(2).all(|w| w[0] <= w[1]));
         assert!(o.recorded_s.iter().zip(&o.stored_s).all(|(a, b)| a <= b));
-        assert_eq!(o.stored_bytes, if c.persist == "pruned" { 65.0 } else { o.wire_bytes + 1.0 });
-        assert_eq!(o.file_bytes > 0, matches!(c.storage.as_str(), "buffered" | "durable"));
+        assert_eq!(
+            o.stored_bytes,
+            if c.persist == "pruned" {
+                65.0
+            } else {
+                o.wire_bytes + 1.0
+            }
+        );
+        assert_eq!(
+            o.file_bytes > 0,
+            matches!(c.storage.as_str(), "buffered" | "durable")
+        );
     }
 }
 
-/// With a limit far below every other stage, throughput equals the limit.
+/// With a limit far below every other stage, throughput equals the limit. The median of three runs is
+/// judged, because one interruption by the operating system can spoil a run of 0.3 s. Unoptimised
+/// verification manages only some 400 transactions per second, so debug builds use a tenth of the limits.
 #[test]
 fn pacing_delivers_the_configured_limits() {
+    let _alone = alone();
+    let k = if cfg!(debug_assertions) { 0.1 } else { 1.0 };
     let pool = scheme("ed25519").transactions(256, 1024, 1);
     let s = pool[0].bytes.len() as f64;
-    let base = json!({"payload": 1024, "secs": 0.3, "block": 32});
-    let with = |k: serde_json::Value| {
-        let mut b = base.clone();
-        for (n, v) in k.as_object().unwrap() {
+    let with = |id: &str, key: &str, limit: f64, more: serde_json::Value| {
+        let mut b = json!({"id": id, "payload": 1024, "secs": 0.3 / k, "block": 32});
+        b[key] = json!(limit * k);
+        for (n, v) in more.as_object().unwrap() {
             b[n] = v.clone();
         }
         config(b)
     };
+    let slow = json!({"slow": "net", "slow_by": 1.25});
     for (c, want) in [
-        (with(json!({"id": "n", "net_bps": 2e7})), 2e7 / 8.0 / s),
-        (with(json!({"id": "d", "storage": "emulated", "disk_bps": 2.5e6})), 2.5e6 / (s + 1.0)),
-        (with(json!({"id": "a", "rate": 2000.0})), 2000.0),
-        (with(json!({"id": "s", "net_bps": 2e7, "slow": "net", "slow_by": 1.25})), 2e7 / 10.0 / s),
+        (with("n", "net_bps", 2e7, json!({})), 2e7 / 8.0 / s),
+        (
+            with("d", "disk_bps", 2.5e6, json!({"storage": "emulated"})),
+            2.5e6 / (s + 1.0),
+        ),
+        (with("a", "rate", 2000.0, json!({})), 2000.0),
+        (with("s", "net_bps", 2e7, slow), 2e7 / 10.0 / s),
     ] {
-        let got = go(&c, &pool).tps;
+        let mut runs = [0; 3].map(|_| go(&c, &pool).tps);
+        runs.sort_by(f64::total_cmp);
+        let (got, want) = (runs[1], want * k);
         assert!((got / want - 1.0).abs() < 0.05, "{}: {got} vs {want}", c.id);
     }
 }
@@ -109,7 +137,10 @@ fn rec(service: &[f64], rr: bool) -> Recurrence<'_> {
 #[test]
 fn recurrence_matches_hand_calculation() {
     // x1 = 1 2 3 4; x2 = 4 7 10 13
-    assert_eq!(rec(&[3.0], false).evaluate(), (vec![7.0, 13.0], vec![7.0, 13.0]));
+    assert_eq!(
+        rec(&[3.0], false).evaluate(),
+        (vec![7.0, 13.0], vec![7.0, 13.0])
+    );
     // Workers 2 and 6: shared queue gives x2 = 3 8 5 7 and in-order x3 = 3 8 8 8.
     assert_eq!(rec(&[2.0, 6.0], false).evaluate().0, vec![8.0, 8.0]);
     // Round robin: x2 = 3 8 5 14.

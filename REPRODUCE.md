@@ -13,17 +13,33 @@
 
 Crate versions are fixed by `Cargo.lock` and Python packages by `environment/python-requirements.txt`. NASM is not needed (`.cargo/config.toml` selects AWS-LC's prebuilt objects). The first build downloads crates; nothing is uploaded.
 
-## Steps
+## TROPIC
 
-```powershell
-pwsh ./run_all.ps1 -SkipBenchmarks              # rebuild everything except the raw data
-pwsh ./run_all.ps1 -Scale 0.15 -SkipPdf         # short campaign to check the pipeline
-pwsh ./run_all.ps1                              # full campaign and report
+```
+python reproduce.py check      recompute and compare all results; about five minutes, no Rust needed
+python reproduce.py report     tables, figures, Markdown reports and PDFs from stored results
+python reproduce.py all        the whole study, about 3.5 hours
 ```
 
-A new campaign moves existing raw data to `data/raw_previous_<time>/`; it is never overwritten. Each step logs to `logs/`.
+`all` moves `data/tropic` and `results/tropic` aside and never overwrites them. It needs a hybrid processor with at least 6 P-cores, 8 E-cores and 2 low-power E-cores, mains power and an idle machine. Expect different numbers on other hardware.
 
-For the full campaign: connect mains power (the runner waits for it), close other programs and leave the machine alone.
+`check` writes `reports/VERIFICATION.json`. Checks that need Git history are marked "incomplete" in a copy without `.git`. Rust tests are read from the logs; to repeat them:
+
+```
+cargo fmt --check
+cargo clippy --all-targets --release -- -D warnings
+cargo test --release
+cargo test
+```
+
+## The earlier library benchmark
+
+```powershell
+pwsh ./run_all.ps1 -SkipBenchmarks              # tests and analysis from the recorded data
+pwsh ./run_all.ps1                              # full campaign, about two hours
+```
+
+A new campaign moves existing raw data to `data/raw_previous_<time>/`.
 
 ## Linux (WSL2 or native)
 
@@ -40,4 +56,4 @@ bash scripts/wsl_bench.sh     # ten process runs into data/raw/wsl
 
 ## Checks
 
-`scripts/validate.py` recomputes all results from the raw samples with NumPy and SciPy. `scripts/verify.py` writes `reports/VERIFICATION.json`, and fails if a test log, figure dataset, table or regression test is missing or inconsistent.
+`scripts/validate.py` recomputes the library benchmark from raw samples with NumPy and SciPy. `tropic/verify.py` does the same for TROPIC.

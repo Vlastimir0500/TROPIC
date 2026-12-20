@@ -1,0 +1,13 @@
+\section{Conclusion}
+
+\emph{Can the gain from faster verification be predicted?} On this machine, yes. A bottleneck model fed only with isolated measurements predicted held-out throughput with a median error of \val{v1.mdape}\,\% and named the limiting stage in every clear case. Once another stage limits, a faster verifier gained nothing, in \val{v1.h3} pairs. The mathematics needed is one line, \cref{thm:rate}; the simulation around it added no accuracy.
+
+\emph{How little must be measured?} Four probes of 60\,ms or less, if a model of the machine's typical changes is available. They matter most when the operating system changes the power state: there an old calibration is useless and four probes repair it. In ordinary warm operation the old calibration was nearly as good.
+
+\emph{What did not work?} The idea that the limiting stages must guide the choice of measurements was not confirmed: a standard D-optimal design did as well. The apparent 3.16-fold speed-up of an earlier version came from thread handling and placement, not from cryptography.
+
+The next step is a second machine. Nothing here shows that the numbers, or the chosen probes, carry over.
+
+\section*{Statement on computational and AI assistance}
+
+An AI assistant (Claude, Anthropic) was used extensively: for software, experiment scripts, mathematical derivations, literature search, analysis and the text of this manuscript, under the direction of the author. All measurements come from programs run on the author's computer. The author is responsible for the content and should check proofs and citations independently before any submission. No quantum computer or simulator was used.

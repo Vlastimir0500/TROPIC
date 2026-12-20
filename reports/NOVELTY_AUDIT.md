@@ -2,6 +2,8 @@
 
 Search date: 20 December 2026. Sources: arXiv, CrossRef, general web search, and the references of the papers found. Queries combined *max-plus*, *tropical*, *timed event graph*, *parametric throughput*, *bottleneck*, *heterogeneous/asymmetric multicore* with *blockchain*, *signature verification*, *post-quantum*, *Hyperledger Fabric*. A web search is not a systematic review; a negative result means "not found", not "does not exist".
 
+Proposition numbers refer to `research/MATHEMATICAL_MODEL.md`, not to the paper.
+
 ## What is not new
 
 | Element of this project | Prior work | Verdict |

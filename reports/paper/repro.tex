@@ -1,0 +1,10 @@
+\section{Reproducibility}
+\label{app:repro}
+
+\begin{itemize}
+\item \texttt{python reproduce.py check} validates the delivered data and results in a few minutes: it repeats the mathematical tests, recomputes all scores from raw data, and compares them with the stored ones.
+\item \texttt{python reproduce.py all} repeats the whole study in a new folder: build, calibration, frozen predictions, held-out runs, training, frozen probe sets, evaluation, figures and documents. It needs about three and a half hours on an idle machine on mains power. Results will differ, since they depend on the hardware.
+\item \texttt{reports/VERIFICATION.json} maps each number in this paper to its data file, script, Git revision and checks.
+\item Git tags: \texttt{tropic-v1-frozen} (before the held-out runs), \texttt{tropic-v2-frozen} (before the evaluation epochs). \texttt{research/PREREGISTRATION.md} holds the decision rules and every amendment.
+\item Discarded data, with reasons, are in \texttt{data/tropic/superseded}. Programming errors are listed in \texttt{reports/BUG\_REPORT.md}.
+\end{itemize}

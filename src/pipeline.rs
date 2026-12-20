@@ -470,7 +470,7 @@ fn finish(o: &mut Outcome, c: &Config, rec: &[u64], sto: &[u64], t0: u64, hz: f6
 
 /// The source stops at a block boundary once both the time and the block minimum are met.
 fn enough(c: &Config, t0: u64, hz: f64, j: usize, bytes: u64) -> bool {
-    if j % c.block != 0 || j / c.block < MIN_BLOCKS {
+    if !j.is_multiple_of(c.block) || j / c.block < MIN_BLOCKS {
         return false;
     }
     let real = matches!(c.storage.as_str(), "buffered" | "durable");
@@ -514,7 +514,7 @@ fn sequential(c: &Config, pool: &[Tx], hz: f64, scratch: &Path, verify: Verifier
             o.verdict_errors += (ok != (tx.valid || c.verifier == 2)) as u64;
             j += 1;
             recb += begin() - b;
-            if j % c.block == 0 {
+            if j.is_multiple_of(c.block) {
                 rec.push(begin());
                 w.block(&block);
                 sto.push(begin());
@@ -710,7 +710,7 @@ impl Shared<'_> {
                 break;
             }
             let m = j as usize / c.block;
-            if j as usize % c.block == 0 {
+            if (j as usize).is_multiple_of(c.block) {
                 wait(|| self.stored.load(Acquire) + BUFFERS as u64 > m as u64);
             }
             let a = begin();
@@ -723,7 +723,7 @@ impl Shared<'_> {
             append(c.persist == "pruned", out, bytes, tx.payload, ok);
             r.rejected += !ok as u64;
             r.errors += (ok != (tx.valid || c.verifier == 2)) as u64;
-            if j % 64 == 0 {
+            if j.is_multiple_of(64) {
                 let (x, y) = (self.received.load(Relaxed), self.next.load(Relaxed));
                 q_sum += x.saturating_sub(y);
                 q_n += 1;
@@ -738,7 +738,7 @@ impl Shared<'_> {
             }
             r.n += 1;
             self.recorded.store(r.n, Release);
-            if r.n as usize % c.block == 0 {
+            if (r.n as usize).is_multiple_of(c.block) {
                 r.ends.push(now);
                 self.filled.store(m as u64 + 1, Release);
             }
@@ -832,9 +832,7 @@ fn pipelined(c: &Config, pool: &[Tx], hz: f64, scratch: &Path, verify: Verifier)
         let verifying: Vec<_> = if c.policy == "spawn" {
             vec![s.spawn(move || x.spawning_workers())]
         } else {
-            (0..workers)
-                .map(|w| s.spawn(move || x.worker(w)))
-                .collect()
+            (0..workers).map(|w| s.spawn(move || x.worker(w))).collect()
         };
         let source = s.spawn(move || x.source());
         let recorder = s.spawn(move || x.recorder());
@@ -869,7 +867,9 @@ fn pipelined(c: &Config, pool: &[Tx], hz: f64, scratch: &Path, verify: Verifier)
         let us = |a: u64, b: u64| (b - a) as f64 / hz * 1e6;
         let kept = || r.latency.iter().enumerate().skip(skip);
         let mut a: Vec<f64> = kept().map(|(_, (x, y))| us(*x, *y)).collect();
-        let mut b: Vec<f64> = kept().map(|(j, (x, _))| us(*x, stored[j / c.block])).collect();
+        let mut b: Vec<f64> = kept()
+            .map(|(j, (x, _))| us(*x, stored[j / c.block]))
+            .collect();
         o.latency_us = quantiles(&mut a);
         o.stored_latency_us = quantiles(&mut b);
     });

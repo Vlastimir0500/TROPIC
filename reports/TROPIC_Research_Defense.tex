@@ -1,0 +1,94 @@
+\documentclass[11pt]{article}
+\input{paper/preamble}
+\hypersetup{pdftitle={TROPIC: Research Defense},pdfauthor={Rattan Deep}}
+\newcommand{\q}[1]{\item \textbf{#1}\\}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries TROPIC: Research Defense\par}\vspace{3mm}
+{Rattan Deep, University of Arizona --- December 2026\par}
+{\small Companion to ``When Faster Verification Stops Helping''. Work in progress, not peer reviewed.\par}
+\end{center}
+\tableofcontents
+
+\section{The idea from first principles}
+A node processes a transaction in four steps: receive, verify, record, store. Different transactions are in different steps at the same time, as on an assembly line. If each step has its own worker, the line moves at the pace of its slowest step. Adding up the steps, as for a single worker, is wrong.
+
+Write $a\oplus b=\max(a,b)$ and $a\otimes b=a+b$. ``Start when the previous transaction has left \emph{and} this one has arrived, then work for $t$'' becomes $x=(u\oplus v)\otimes t$. This is linear algebra with maximum and plus, called max-plus or tropical algebra. For this line the long-run time per transaction is the largest stage time $M$, and the throughput is $1/M$.
+
+\textbf{Consequence.} Let verification take $A$ per transaction and the slowest other step $\mu$. If $A\le\mu$, a faster verifier gains nothing. If $A>\mu$, it gains at most $A/\mu$.
+
+\textbf{Example.} Verification 12\,µs, link 8\,µs. A verifier three times as fast needs 4\,µs. Throughput rises by $12/8=1.5$, not 3: the link is now the slowest step.
+
+\textbf{Second idea.} The times change when the machine is busy or throttled. Instead of measuring everything again, we measure four well-chosen things and infer the rest from how such quantities usually move together.
+
+\section{Thirty questions}
+\begin{enumerate}[leftmargin=*]
+\q{What is the research question?} When does faster signature verification raise end-to-end throughput, can this be predicted from component measurements, and how few are needed on a changing machine?
+\q{What is the main result?} On \val{v1.validation} held-out configurations the median error was \val{v1.mdape}\,\% (\val{v1.mdape_ci}). Once another stage limited, \val{v1.h3} pairs showed no gain above 5\,\%.
+\q{What did you prove?} That the throughput of this pipeline is $1/M$, with explicit bounds, for a shared queue of unequal workers with a finite window; that the gain is $\min(\kappa,A/\mu)$ or 1; that regimes are polyhedral cones in stage times; and four elementary statements on measurement selection. These are short arguments, not deep theorems.
+\q{Is any of the mathematics new?} I do not claim that. The bottleneck law and max-plus linearity are classical. I did not find Theorem~1 in exactly this form, but a queueing specialist may know it.
+\q{Why tropical algebra, if the answer is one maximum?} It shows which schedules are linear (round robin) and which are not (shared queue), gives the recurrences used as an independent check, and makes the gradient simple: only the limiting stage counts. For prediction the one-line formula is enough; simulation added no accuracy.
+\q{How does this relate to Professor Yu's work?} Only by analogy of form. Proposition~6.9 of the paper on stable maps describes cells of tropical curves as open convex polyhedra whose closures add degenerate types. Bottleneck regimes have a similar cell structure for an elementary reason. No theorem from that work is used.
+\q{Isn't it known that post-quantum verification is not the bottleneck?} Often, yes; earlier work reports it. The contribution is a tested prediction of \emph{when} it is and how much a faster library would gain.
+\q{How do you know predictions were not tuned?} They use no pipeline measurement and were committed, with the decision rules, before the held-out runs. That is a local Git record, not a public registry.
+\q{How do you know which stage really limits?} Each stage was slowed by 25\,\% and the effect measured. No model enters. All \val{v1.cases} cases were clear and all were predicted correctly.
+\q{How certain is ``24 of 24''?} The exact 95\,\% interval is \val{v1.h2_ci}. And the textbook formula gets \val{v1.idealstage}, so the test is not hard.
+\q{Does your model beat the textbook formula?} In the median slightly: \val{v1.mdape} against \val{v1.ideal}\,\%. Clearly in the worst case: \val{v1.max} against \val{v1.idealmax}\,\%. For predicted gains both are within about 1\,\% in the median.
+\q{Where does the model fail?} Where verification limits: median error \val{v1.procpu}\,\%, mostly too optimistic, probably because P- and E-cores were never calibrated together. Durable writes cause the largest errors, up to \val{v1.durmax}\,\%. The emulated link is also about \val{l.us}\,µs per transaction slower than the model assumes; I found this after the evaluation and left the scores unchanged.
+\q{What happened to the 3.16-fold speed-up?} The direction survived, the number did not as a typical value. The controlled factor is \val{f.total22} (\val{f.total22_ci}). Persistent workers contribute \val{f.structure}, pinning \val{f.placement}. Nothing cryptographic changed.
+\q{How much did it help end to end?} \val{w.0} times with no link limit (\val{w.0_ci}), \val{w.1e9} times at 1\,Gbit/s, nothing at 100\,Mbit/s.
+\q{Is the drift from 39 to 79\,µs real?} It was one run. Repetitions under continuous load peaked at \val{drift.pmin} to \val{drift.pmax} times the starting value on P-cores. The effect is real, its size is not constant.
+\q{Is it the clock frequency?} Not only. In many epochs verification on P-cores slowed by 20--30\,\% while an integer loop kept its speed. I have not identified the cause; a power or current limit on vector code would fit, but that is a guess.
+\q{Why four measurements?} Four was fixed as the primary budget in advance. They cost \val{v2.costshare}\,\% of the full pool and lose \val{v2.h5} points of median error.
+\q{Which measurements are necessary?} Verification on all cores at once, a durable write, and a verification on one P- and one E-core. Copy and clock probes are dispensable for these workloads.
+\q{Which hardware quantities matter most?} By expected influence: P-core verification, durable writes, E-core verification. Copy times vary by a third and do not matter.
+\q{When must one recalibrate?} After a change of power state. With throttling the old calibration was off by \val{x.ecov1}\,\%, with four probes \val{x.ecop4}\,\%. In ordinary warm operation the benefit was \val{x.seendiff} points, with an interval that includes zero.
+\q{Then is the improvement over v1 overstated?} The average would be, if quoted alone. A third of the evaluation epochs were throttled by design. The paper gives both figures.
+\q{Does bottleneck-aware selection work better?} Better than four of six alternatives. Not better than D-optimal design, which ignores the pipeline, and equal to mRMR. The theoretical idea is therefore not confirmed as necessary.
+\q{What did you take from Q-CyberSelect?} The idea of seeing measurements as vertices and redundancy as edges. No code, data or result.
+\q{Why did mutual information beat QAOA there?} The optimizer found the optimum wherever this was checked. But its candidate list lacked two of the four features mutual information chose, and the redundancy weight had been tuned to zero. The objective was the problem, not the solver.
+\q{Why no QAOA here?} The pairwise problem is small enough to solve exactly. QAOA could at best return the same set. No claim about quantum methods in general follows.
+\q{Is the pairwise graph objective worse?} In theory it can be. In the measurements the difference was \val{v2.h8} points (\val{v2.h8_ci}), so I cannot say so.
+\q{Did anything fail on the way?} Yes. Two calibrations were discarded, and my first selection method did worse than random probes on training data. The correction and its reason are in the preregistration file.
+\q{Does it generalise to other machines?} Unknown. One laptop. The method can be repeated; the fitted numbers cannot be carried over.
+\q{Is this a blockchain?} No. It is a testbed with real verification and real file writes but no consensus, peers or network. Link limits are emulated.
+\q{What was the role of AI?} Extensive: code, derivations, analysis and text were produced with an AI assistant under my direction. I need to be able to defend each step myself, and I invite checks of the proofs.
+\end{enumerate}
+
+\section{What would disprove my research hypothesis?}
+\begin{itemize}
+\item A median error of 10\,\% or more on the held-out set, or on a second machine after its own calibration.
+\item Cases where slowing a stage that the model calls non-limiting clearly lowers throughput.
+\item A faster library giving a clear gain while another stage limits, or a gain well above $A/\mu$.
+\item For Part~II: a new machine state in which four probes are no better than the old calibration. In ordinary warm states this is nearly the case already.
+\end{itemize}
+The hypothesis that limiting stages must guide the choice of measurements has in effect failed its test: D-optimal design does as well without them.
+
+\section{Five-minute talk}
+\emph{(about 600 words)}
+
+Post-quantum signatures are coming to blockchains, and libraries that verify them are getting faster. It is tempting to read a library benchmark and conclude that the whole system will speed up by the same factor. My project asks when that is true.
+
+Think of a node as an assembly line: receive, verify, record, store. The line moves at the pace of its slowest step. If verification is the slowest step, a faster library helps, but only until another step becomes the slowest. If verification is not the slowest step, it does not help at all.
+
+This can be written in max-plus algebra, where addition becomes maximum and multiplication becomes addition. It gives a short theorem: throughput is one over the largest stage time. And it gives a limit: the gain is never more than the ratio of verification time to the next slowest stage.
+
+The formula is classical. The question was whether it predicts a real program on a modern processor with fast and slow cores. So I built a testbed in Rust with real Ed25519, Falcon and ML-DSA verification. I measured the parts in isolation, wrote down predictions, froze them, and only then ran the whole pipeline.
+
+The median error was \val{v1.mdape} percent. The limiting stage was right in all \val{v1.cases} test cases. And in all \val{v1.saturated} comparisons where another stage was the limit, the faster library gained nothing. I should add that the simple textbook formula is almost as good in the typical case. My version mainly avoids large mistakes.
+
+One earlier result had to be corrected. I had measured a speed-up of 3.16. In a controlled experiment the factor is about \val{f.total22}, with a wide interval, and it comes from keeping threads alive and fixing them to cores. It has nothing to do with cryptography.
+
+Then I noticed that the machine itself changes. Under load, the same verification can take one and a half to more than twice as long. So a calibration goes out of date. How much must be measured again?
+
+I built a statistical model of how the times move together and used it to choose a few measurements. Four of them, about a third of a second, give a median error of \val{v2.p4} percent on new workloads. Measuring everything gives \val{v2.full} percent and takes nine seconds. The large benefit appears when Windows throttles the process: the old calibration is off by \val{x.ecov1} percent, and four measurements bring that down to about \val{x.ecop4}. When the machine is merely warm, the old calibration is nearly as good.
+
+I also had a theoretical idea: choose measurements according to which stage can be the bottleneck. It beat random choice and several standard rules. But it did not beat a classical design that ignores bottlenecks. So that idea is not confirmed, and I report it that way.
+
+The main limitation is simple. This is one laptop, and a testbed rather than a deployed blockchain. The next step is a second machine with a different processor, and an independent check of the proofs.
+
+What I would like to ask you is whether the cell structure of bottleneck regimes is interesting from your side, or whether it is only an elementary example.
+
+\section{One-paragraph weekly report}
+\input{paper/weekly}
+\end{document}

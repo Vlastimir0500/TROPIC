@@ -1,14 +1,14 @@
 <#
-Reproduces the whole study from a clean checkout on Windows 11 / x86-64.
+Repeats the earlier library benchmark (the 159 process runs) on Windows 11 / x86-64.
+TROPIC itself is reproduced with: python reproduce.py check | report | all
 
   pwsh ./run_all.ps1                 everything (about 2 hours; leave the machine idle)
   pwsh ./run_all.ps1 -Scale 0.15     short run to check the pipeline
-  pwsh ./run_all.ps1 -SkipBenchmarks rebuild tests, analysis, figures and PDF from data/raw
+  pwsh ./run_all.ps1 -SkipBenchmarks repeat tests and analysis from data/raw
 
-Requires: rustup (stable-gnu), MSYS2 UCRT64 gcc and cmake on PATH, Python 3.11+, and a TeX
-distribution with latexmk or pdflatex and bibtex. Nothing is uploaded or published.
+Requires: rustup (stable-gnu), MSYS2 UCRT64 gcc and cmake on PATH, Python 3.11+. Nothing is uploaded or published.
 #>
-param([double]$Scale = 1.0, [switch]$SkipBenchmarks, [switch]$SkipTests, [switch]$SkipPdf)
+param([double]$Scale = 1.0, [switch]$SkipBenchmarks, [switch]$SkipTests)
 $ErrorActionPreference = 'Stop'
 $PSNativeCommandUseErrorActionPreference = $false
 Set-Location $PSScriptRoot
@@ -53,17 +53,4 @@ if (-not $SkipBenchmarks) {
 Invoke-Step 'analyze' { & ./target/release/analyze.exe }
 Invoke-Step 'model' { & ./target/release/model.exe }
 Invoke-Step 'validate' { & $py scripts/validate.py }
-Invoke-Step 'figures' { & $py scripts/figures.py }
-Invoke-Step 'tables' { & $py scripts/tables.py }
-if (-not $SkipPdf) {
-  Push-Location reports
-  try {
-    foreach ($c in 'pdflatex', 'bibtex', 'pdflatex', 'pdflatex', 'pdflatex') {
-      $a = if ($c -eq 'bibtex') { @('PQC_Blockchain_Research_Report') } else { @('-interaction=nonstopmode', '-halt-on-error', 'PQC_Blockchain_Research_Report.tex') }
-      & $c @a | Out-File "../logs/$c.log"
-      if ($LASTEXITCODE) { throw "$c failed (see logs/$c.log)" }
-    }
-  } finally { Pop-Location }
-}
-Invoke-Step 'verification' { & $py scripts/verify.py }
-Write-Host 'Done. Report: reports/PQC_Blockchain_Research_Report.pdf'
+Write-Host 'Done. Results of the library benchmark are in results/. For TROPIC use: python reproduce.py'
