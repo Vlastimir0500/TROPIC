@@ -93,6 +93,7 @@ fn main() {
         "cores",
         "placement",
         "builds",
+        "power",
         "wsl",
     ] {
         for p in files(&raw.join(dir)) {

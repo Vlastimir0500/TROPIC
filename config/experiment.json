@@ -26,6 +26,7 @@
     "pool": {"runs": 8, "sizes": [1, 4, 16, 64, 256, 1024], "budget_ms": 80},
     "cores": {"runs": 8, "budget_ms": 80},
     "placement": {"runs": 12, "budget_ms": 80},
+    "power": {"runs": 6, "budget_ms": 80},
     "concurrent": {"runs": 8, "secs": 1.0},
     "builds": {"runs": 8, "budget_ms": 80}
   }

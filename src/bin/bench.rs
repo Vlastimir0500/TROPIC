@@ -122,7 +122,7 @@ fn main() {
             emit(
                 json!({"type": "cell", "seq": seq, "alg": info.alg, "imp": info.imp, "op": op,
                 "msg_len": len, "batch": s.batch, "warmup_ops": s.warmup_ops,
-                "ghz_pre": ghz_pre, "ghz_post": ghz_post, "cpu": current_cpu(), "ticks": s.ticks}),
+                "ghz_pre": ghz_pre, "ghz_post": ghz_post, "cpu": current_cpu(), "distinct_inputs": benches[i].distinct_inputs(), "ticks": s.ticks}),
             );
             seq += 1;
         }
