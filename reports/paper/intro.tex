@@ -1,0 +1,37 @@
+\section{Introduction}
+
+A blockchain node receives transactions, checks one signature for each, records the verdict and stores the block. Post-quantum signatures change two of these steps at once: the check has a different cost, and the transaction is ten to thirty times larger. A faster verification library is therefore easy to sell and hard to value. If verification limits the node, the gain is real. If the link or the disk does, it is zero.
+
+This paper asks when the gain is real, and whether that can be predicted before the system is run. The answer depends on component times, and on a laptop or a shared server these do not hold still. On our machine the same Falcon-512 verification on the same core took \val{drift.first}\,µs at the start of a sustained load and \val{drift.last}\,µs forty seconds later. A calibration that takes minutes is out of date when it ends. So the question has a second half: how little must be measured for the prediction to stay right?
+
+\section{Research question and contributions}
+\label{sec:question}
+
+\begin{quote}\itshape
+Can a mathematically derived performance model predict when faster post-quantum signature verification raises end-to-end blockchain authentication throughput on heterogeneous processors, and how few fresh measurements does it need when the state of the hardware changes?
+\end{quote}
+
+\textbf{What we contribute.}
+\begin{enumerate}
+\item An experimental test of a bottleneck model that is calibrated only on isolated components. Design, predictions and decision rules were committed to version control before the held-out runs (\cref{sec:v1}).
+\item A criterion for choosing measurements that uses the bottleneck structure: a measurement is worth what it tells us about stages that can limit a target workload (\cref{sec:selection}). We compare it with random choice, classical feature selection, optimal designs that ignore the structure, exact enumeration and a pairwise graph objective.
+\item An explanation, with a proof and a measurement, of why pairwise relevance-minus-redundancy objectives choose badly here, whichever solver is used.
+\item An open testbed with real signature verification, raw data and independent validation.
+\end{enumerate}
+
+\textbf{What we do not claim.} The bottleneck law, max-plus recurrences, polyhedral bottleneck regions, Gaussian state models and goal-oriented optimal design are all established. We found no earlier work that uses the active stages of a bottleneck model to decide what to measure, but our search was not systematic (\cref{sec:related}). All results come from one computer.
+
+\section{Related work}
+\label{sec:related}
+
+\textbf{Max-plus systems.} Pipelines without choice are linear over the max-plus semiring, and their rate is a maximum cycle mean \cite{baccelli1992}. The same algebra gives the throughput of dataflow graphs \cite{degroote2012}, also as a function of execution times \cite{ghamarian2008,skelin2014}. A queue served by whichever worker is free needs a minimum as well \cite{krivulin1994}. Allamigeon, Bœuf, Boyet and Gaubert \cite{allamigeon2015,allamigeon2021} showed that the throughput of a class of timed Petri nets is piecewise affine in the resources, with congestion phases that form the cells of a polyhedral complex. Our regions are an elementary case.
+
+\textbf{Tropical geometry.} Yu \cite{yu2015} proves that the tropicalization of a moduli space of stable maps is compact and polyhedral. His Proposition~6.9 shows that tropical curves of a fixed combinatorial type form an open convex polyhedron whose closure adds degenerate types. This suggested looking at bottleneck regimes as strata. The resemblance is one of form only: no result of that paper, or of \cite{yu2015balancing}, is used or needed here.
+
+\textbf{Bottleneck models.} The throughput bound by the largest service demand is classical operational analysis \cite{denning1978}. Roofline \cite{williams2009} and Gables \cite{hillreddi2019} apply it to processors, the latter to heterogeneous ones; Hill and Marty \cite{hillmarty2008} extend Amdahl's law to unequal cores.
+
+\textbf{Blockchain performance.} BLOCKBENCH \cite{blockbench2017} located bottlenecks in different layers. Thakkar et al. \cite{thakkar2018} removed several from Hyperledger Fabric in turn. Stage models of Fabric have been validated against deployments with stochastic reward nets \cite{sukhwani2018} and queues \cite{wangchu2023}. For post-quantum signatures, Schemitt et al. \cite{schemitt2025} feed measured costs into a simulator, Mikhaiel and Ghadafi \cite{mikhaiel2026} compare thirteen configurations in a single-threaded ledger, and Santos et al. \cite{santos2026} report, at the level of their abstract, throughput limited by size rather than computation. That verification is often not the bottleneck is thus known. These works do not predict, from component measurements, what a faster verifier would gain.
+
+\textbf{Choosing measurements.} Ernest \cite{ernest2016} selects training runs for a performance model by optimal experiment design. Ritter et al. \cite{ritter2020} reduce the cost of empirical performance modelling. Jamshidi et al. \cite{jamshidi2017} transfer performance models between environments with a few new samples and find that mild changes are nearly linear. Goal-oriented Bayesian design \cite{attia2018,neuberger2024} minimises the uncertainty of a quantity of interest. Our criterion belongs to this family; the quantity of interest is a maximum of stages.
+
+\textbf{Graph-based selection.} The idea of treating measurements as vertices and redundancy as edges came from graph-theoretic feature selection \cite{li2022} and from the author's earlier software project Q-CyberSelect, which applied it with the quantum approximate optimization algorithm (QAOA) to intrusion detection. There, selection by mutual information reached an F1 score of 0.908 on the locked test set and the QAOA selection 0.829. Reading that code shows that the optimizer was not at fault: wherever the solution was compared with enumeration, it was optimal. The candidate list, cut to eight features beforehand by a different score, did not contain two of the four features that mutual information chose, and cross-validation had set the redundancy weight to zero. The lesson we take is that the objective matters and the solver hardly does. \Cref{sec:quadratic} makes it precise for our problem.

@@ -27,6 +27,16 @@ Search date: 20 December 2026. Sources: arXiv, CrossRef, general web search, and
 
 The mathematics is standard or elementary. Theorem 1 is a short self-contained argument for a heterogeneous shared queue with in-order recording and finite window. We did not find this exact statement, but the ingredients are routine and a queueing specialist may well know it; it is labelled "derived here", not "new".
 
+## Part II: choosing measurements
+
+*Already known.* Optimal experiment design for performance models (Ernest 2016); cost-aware sampling for performance models (Ritter et al. 2020); correcting an old performance model with few new samples (Jamshidi et al. 2017); designs aimed at a quantity of interest (Attia et al. 2018), also a nonlinear one (Neuberger et al. 2024); Gaussian conditioning; greedy selection; pairwise relevance-redundancy objectives (Li et al. 2024 and the mRMR literature). Performance drift under sustained load is ordinary thermal and power management, not a discovery.
+
+*Not found.* A measurement-selection criterion whose weights come from the limiting stages of a max-plus or bottleneck model; a test of such a criterion on running pipelines under machine states absent from training. Searches were web and arXiv searches on 20 December 2026, in English, without database access.
+
+*Claim we can defend.* An application of goal-oriented design to a bottleneck model, with the weight matrix derived from the limiting stage, and a controlled comparison with eight other selection rules. Propositions 6 to 9 are elementary; they are labelled "derived here", not "new".
+
+*Must not be claimed.* That selecting measurements for performance models is new; that QAOA was evaluated here; that the method beats a quantum method.
+
 ## Claims we must not make
 
 * That Professor Yu's theorems are used or extended. Proposition 6.9 is cited for a resemblance of form only.

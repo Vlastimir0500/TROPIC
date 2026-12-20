@@ -1,0 +1,8 @@
+\section{Background: pipelines in max-plus algebra}
+
+Write $a\oplus b=\max(a,b)$ and $a\otimes b=a+b$. If item $j$ must pass stages $i=1,2,\dots$ in order, and each stage serves one item at a time, the completion times obey
+\begin{equation}
+F(i,j)=\max\{F(i-1,j),\,F(i,j-1)\}+t(i,j),
+\label{eq:basic}
+\end{equation}
+with $F(0,j)$ the arrival time and $F(i,0)=0$. This is linear in $(\oplus,\otimes)$. For constant stage times $F(i,j)/j\to\max_i t(i)$: the slowest stage sets the pace.

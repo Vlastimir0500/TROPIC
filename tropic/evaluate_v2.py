@@ -83,7 +83,7 @@ def observed_stage(c, o):
 def boot(frame, f, seed=1):
     """95 % interval, resampling epochs."""
     rng = np.random.default_rng(seed)
-    g = [x for _, x in frame.groupby(["file", "epoch"])]
+    g = [x for _, x in frame.groupby(["file", "epoch"])]  # `frame` needs a unique index
     ix = [x.index.to_numpy() for x in g]
     v = [f(frame.loc[np.concatenate([ix[i] for i in rng.integers(0, len(ix), len(ix))])]) for _ in range(2000)]
     return [float(x) for x in np.percentile(v, [2.5, 97.5])]
@@ -142,8 +142,47 @@ def score(kind):
     T.to_csv(OUT / f"v2_{kind}_summary.csv", index=False, lineterminator="\n")
     C = F.groupby(["condition", "method", "k"]).ape.median().unstack("condition")
     C.to_csv(OUT / f"v2_{kind}_conditions.csv", lineterminator="\n")
-    policies(ev, space, model, sets["proposed"], kind)
+    pol = policies(ev, space, model, sets["proposed"], kind)
+    verdicts(F, T, pol, kind)
     return F, T, C
+
+
+def verdicts(F, T, pol, kind, k=4):
+    """The decision rules of research/PREREGISTRATION.md, part II."""
+    key = ["file", "epoch", "condition", "id"]
+
+    def col(method, kk):
+        x = F[(F.method == method) & (F.k == kk)]
+        return x.groupby(key).ape.mean()  # `random` is averaged over its draws
+
+    n = int(F[F.method == "full"].k.iloc[0])
+    D = pd.DataFrame({"proposed": col("proposed", k), "full": col("full", n), "v1": col("v1_frozen", 0), "reference": col("reference", 0)})
+    others = ["stage_blind", "d_optimal", "relevance", "mrmr", "data_driven", "random", "quadratic_graph", "exchange"]
+    for m in others:
+        D[m] = col(m, k)
+    D = D.reset_index()
+    R = {"runs": len(D), "epochs": int(D.groupby(["file", "epoch"]).ngroups), "k": k,
+         "mdape": {m: float(D[m].median()) for m in D.columns[4:]}}
+    f = lambda x: x.proposed.median() - x.full.median()
+    ci = boot(D, f)
+    R["H5"] = {"difference": float(f(D)), "ci": ci, "verdict": "supported" if ci[1] < 2 else "not supported"}
+    U = D[D.condition != "rested"]
+    ci = boot(U, lambda x: (x.v1 - x.proposed).mean())
+    R["H6"] = {"difference": float((U.v1 - U.proposed).mean()), "ci": ci, "mdape_v1": float(U.v1.median()), "mdape_proposed": float(U.proposed.median()),
+               "verdict": "supported" if ci[0] > 0 else "not supported"}
+    d = {m: {"difference": float((D[m] - D.proposed).mean()), "ci": boot(D, lambda x, m=m: (x[m] - x.proposed).mean())} for m in others}
+    six = others[:6]
+    won = [m for m in six if d[m]["ci"][0] > 0]
+    R["H7"] = {"against": {m: d[m] for m in six}, "beaten": won, "verdict": "supported" if len(won) == 6 else "partly supported" if won else "not supported"}
+    R["H8"] = {**d["quadratic_graph"], "verdict": "supported" if d["quadratic_graph"]["ci"][0] > -0.5 else "not supported"}
+    acc = {(a, b): c for a, b, c in zip(T.method, T.k, T.stage_accuracy)}
+    clear = F[(F.method == "full") & (F.observed_stage != "unclear")]
+    R["H9"] = {"proposed": float(acc["proposed", k]), "full": float(acc["full", n]), "v1": float(acc["v1_frozen", 0]), "scored": len(clear), "runs": len(D),
+               "observed": clear.observed_stage.value_counts().to_dict(), "verdict": "supported" if acc["proposed", k] >= acc["full", n] - 0.02 else "not supported"}
+    a, b = pol.loc["sentinel"], pol.loc["always_k"]
+    R["H10"] = {"sentinel": a.to_dict(), "always": b.to_dict(), "verdict": "supported" if a["mdape"] <= b["mdape"] + 1 and a["cost_s"] < b["cost_s"] else "not supported"}
+    (OUT / f"v2_{kind}_verdicts.json").write_text(json.dumps(R, indent=1), newline="\n")
+    print(json.dumps(R, indent=1))
 
 
 def policies(ev, space, model, sets, kind, k=4, threshold=0.05):
@@ -183,7 +222,10 @@ def policies(ev, space, model, sets, kind, k=4, threshold=0.05):
     F = pd.DataFrame(rows)
     F.to_csv(OUT / f"v2_{kind}_policies.csv", index=False, lineterminator="\n")
     E = F.drop_duplicates(["policy", "file", "epoch"]).groupby("policy").agg(cost_s=("cost_s", "mean"), recalibrations=("fired", "mean"))
-    print(F.groupby("policy").ape.agg(["median", "mean", lambda v: np.percentile(v, 90)]).join(E).round(3).to_string())
+    P = F.groupby("policy").ape.agg(mdape="median", mean_ape="mean", p90=lambda v: np.percentile(v, 90)).join(E)
+    P.to_csv(OUT / f"v2_{kind}_policies_summary.csv", lineterminator="\n")
+    print(P.round(3).to_string())
+    return P
 
 
 if __name__ == "__main__":

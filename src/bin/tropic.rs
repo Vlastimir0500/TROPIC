@@ -563,6 +563,7 @@ fn factorial(rng: &mut Rng, hz: f64, f: &mut Out) {
             _ => None,
         };
         set_power_throttling(if off { Some(false) } else { None });
+        let t = std::time::Instant::now();
         let ops = if block == "original" {
             harness_v0::concurrent::<FalconPornin512>(
                 threads,
@@ -575,6 +576,8 @@ fn factorial(rng: &mut Rng, hz: f64, f: &mut Out) {
             loops(batched, &cpus, threads, s.verifiers[verifier].1, txs, 0.4)
         };
         set_power_throttling(None);
+        // Same rest rule as the pipeline runs, so that no cell inherits the heat of the previous one.
+        rest(t.elapsed().as_secs_f64() * threads as f64);
         f.line(json!({"type": "cell", "block": block, "threads": threads, "batched": batched,
             "placement": place, "distinct": distinct, "throttling_off": off,
             "library": s.verifiers[verifier].0, "payload": payload, "ops_per_s": ops}));

@@ -1,0 +1,48 @@
+\section{Symbols}
+\label{sec:symbols}
+\begin{center}\small
+\begin{tabular}{@{}llp{0.58\textwidth}@{}}
+\toprule
+Symbol & Unit & Meaning\\
+\midrule
+$S,\,S'$ & byte & size of a transaction on the link and in storage\\
+$B,\,D$ & bit/s, byte/s & link and storage bandwidth\\
+$b$ & --- & transactions per block\\
+$c,\,p,\,e$ & --- & workers in total, on P-cores, on E-cores\\
+$t_w$ & s & parse and verification time of worker $w$\\
+$C=\sum1/t_w$ & 1/s & verification capacity\\
+$\ell,\,A,\,\rho,\,\sigma$ & s & link, effective verification, record time per transaction; storage time per \emph{block}\\
+$M$ & s & largest stage time per transaction; $1/M$ is the throughput\\
+$\mu$ & s & largest stage time other than verification\\
+$W,\,K$ (pipeline) & --- & window in transactions; block buffers\\
+$k,\,\kappa$ & --- & speed-up of the verifier and of the verification stage\\
+$l,\,l_{\mathrm{ref}}$ & log s & logarithms of all cell times, now and in the rested state\\
+$K,\,K_S$ (state) & --- & prior covariance, and covariance after probes $S$\\
+$\tau_i,\,Y$ & log s & log stage time; log interval between completions\\
+$W$ (design), $J$ & --- & weight matrix and expected squared error of log throughput\\
+$F,\,Q,\,a,\,q$ & --- & error reduction; its pairwise truncation, node and edge weights\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{Assumptions}
+\label{sec:assumptions}
+\begin{enumerate}[label=A\arabic*.]
+\item \emph{Constant stage times.} Real times scatter. The theorem then describes means; waiting caused by scatter is ignored, so predictions near a boundary are too high.
+\item \emph{Each stage has its own resource.} True for threads on separate cores. Shared cache, memory and power break it.
+\item \emph{Saturated source.} Otherwise throughput is the arrival rate if that is below $1/M$.
+\item \emph{Large window and two buffers.} Checked for each configuration; $W\ge c+2+t_{\max}/M$.
+\item \emph{Service time affine in the payload} between calibrated sizes.
+\item \emph{Contention depends on the number of busy cores of the same class only.} In part II, mixed sets have their own cells.
+\item \emph{Gaussian log state with the effects of \cref{eq:state}.} A state outside the training conditions can violate the variances. The evaluation contains such conditions on purpose.
+\item \emph{The state is constant during one epoch.} It is not, strictly; this bounds the accuracy of every method.
+\item \emph{First-order error in \cref{eq:J}.} Good if errors are small against the distance to a boundary; the average over sampled states covers boundaries in the mean only.
+\end{enumerate}
+
+\section{A worked example}
+\label{sec:worked}
+Two workers need 20\,µs and 30\,µs, so $C=1/20+1/30=1/12$ per µs and $A=12$\,µs. Let $\ell=8$\,µs, $\rho=1$\,µs, $\sigma/b=2$\,µs. Then $M=A=12$\,µs and the throughput is $83\,333$ transactions per second. Round robin would give $A=30/2=15$\,µs, or $66\,667$.
+
+A library three times faster gives $A_3=4$\,µs. Now $\mu=\ell=8$\,µs limits and the throughput is $125\,000$: a gain of $12/8=1.5$, not 3. Doubling the link rate as well gives $\ell=4$\,µs and a gain of 3.
+
+\emph{Sensitivities.} Before the change the first worker does $\tfrac{1/20}{1/12}=60\,\%$ of the work. A 10\,\% error in its time changes the prediction by about 6\,\%, and the same error in the second worker's time by about 4\,\%. Any error in $\ell$ below 50\,\% changes nothing. After the change the roles are reversed: only $\ell$ matters. A single probe of the link would now be worth more than any number of verification probes.

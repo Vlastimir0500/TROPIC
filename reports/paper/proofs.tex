@@ -1,0 +1,42 @@
+\section{Proofs}
+\label{app:proofs}
+
+Stage times are constant, $a(j)=0$, $M=\max\{\ell,A,\rho,\sigma/b\}$ and $t_{\max}=\max_wt_w$.
+
+\begin{proof}[Proof of \cref{thm:rate}]
+\emph{Lower bound.} $x_1(j)\ge j\ell$ and $x_3(j)\ge j\rho$ follow from the recurrences. Shared queue: by time $T$ worker $w$ has completed at most $T/t_w$ transactions, and recording is in order, so $j\le Cx_3(j)$. Round robin: the slowest worker has completed at least $\lfloor j/c\rfloor$ transactions by $x_3(j)$, so $x_3(j)\ge(j/c-1)t_{\max}$. Storage: the first transaction of block $m$ is recorded after $y(m-K)\ge(m-K)\sigma$, so $x_3(j)\ge(j/b-K)\sigma$. Together $x_3(j)\ge Mj-\text{const}$, and $y(n)\ge x_3(nb)$.
+
+\emph{Upper bound.} Put $h_1=\ell$, $h_2=h_1+cM+t_{\max}$, $h_3=h_2+\rho$, $h_4=h_3+\sigma$. We show by induction
+\[
+x_1(j)\le Mj+h_1,\quad x_2(j)\le Mj+h_2,\quad x_3(j)\le Mj+h_3,\quad y(m)\le Mmb+h_4 .
+\]
+$x_1$: the term $x_1(j-1)+\ell$ is at most $Mj+h_1$. The window term is at most $Mj-MW+h_3+\ell$, which is at most $Mj+h_1$ if $MW\ge\ell+cM+t_{\max}+\rho$; this follows from $W\ge c+2+t_{\max}/M$.
+
+$x_2$, shared queue: if a worker is free when $j$ arrives, $x_2(j)\le Mj+h_1+t_{\max}$. Otherwise let $i$ be the last transaction before $j$ that found a free worker. From $x_1(i)$ until the start $s(j)$ all workers are busy, by the choice of $i$. A worker busy for a time $L=s(j)-x_1(i)$ starts at least $L/t_w-1$ further transactions, all among $i+1,\dots,j$. Hence $j-i\ge CL-c$ and
+\[
+s(j)\le x_1(i)+\frac{j-i+c}{C}\le Mj+h_1+cM .
+\]
+$x_2$, round robin: $x_2(j-c)+t_{\max}\le M(j-c)+h_2+t_{\max}\le Mj+h_2$, since $t_{\max}\le cM$.
+
+$x_3$: the terms $x_2(j)$ and $x_3(j-1)$ are immediate. For the first transaction of block $m$, $y(m-K)+\rho\le Mj-M(1+(K-1)b)+h_3+\sigma+\rho\le Mj+h_3$, because $K\ge2$ and $\sigma+\rho\le Mb+M$. $y$: immediate, as $\sigma\le Mb$.
+\end{proof}
+
+\begin{proof}[Proof of \cref{prop:gain}]
+Apply \cref{thm:rate} before and after. If $A\le\mu$ both maxima equal $\mu$, as $A_k\le A$. If $A>\mu$, $A/\max(A_k,\mu)=\min(A/A_k,A/\mu)$. With $p\ge0$ the parsing time and $v_w$ the verification time, $p+v_w/k\ge(p+v_w)/k$ gives $A_k\ge A/k$, so $\kappa\le k$.
+\end{proof}
+
+\begin{proof}[Proof of \cref{prop:regions}]
+The set is given by finitely many linear equations $z_i=z_{i'}$ and strict inequalities $z_i>z_j$ that are invariant under scaling. Limits satisfy the weak inequalities, so the attaining set can only grow. Conversely, if $z$ has attaining set $J\supseteq I$ and $e$ is the indicator of $I$, then $z+\varepsilon e$ has attaining set $I$ for all $\varepsilon>0$.
+\end{proof}
+
+\begin{proof}[Proof of \cref{prop:sensitivity}]
+(a) Differentiate $\tau_{\mathrm{cpu}}=-\log\sum_cn_c/t_c$. (b) Every stage time that is not emulated is a sum of terms $w\exp(\sum_ka_kl_k)$ with $\sum_ka_k=1$, or a combination of rates built from these, so $\tau_i(l+g\mathbf 1)=\tau_i(l)+g$; differentiate at $g=0$. (c) Let $i$ attain the maximum at $l$. Then $Y(l)-Y(\hat l)\le\tau_i(l)-\tau_i(\hat l)$. Exchange the roles for the other sign.
+\end{proof}
+
+\begin{proof}[Proof of \cref{prop:useless}]
+With $c=\operatorname{Cov}(l,l_m\mid S)$ and $V=\operatorname{Cov}(y_m\mid S)$, positive definite, $J(S)-J(S\cup\{m\})=\operatorname{tr}(WcV^{-1}c^\top)=\lVert W^{1/2}cV^{-1/2}\rVert_F^2$. This vanishes iff $Wc=0$. A cell that no possible limiting stage uses has a zero row and column in $W$.
+\end{proof}
+
+\begin{proof}[Proof of \cref{prop:quadratic}]
+For $|S|\le2$ the identity is the definition. With $\nu$ the Möbius inverse of $F$, $F(S)=\sum_{\emptyset\ne T\subseteq S}\nu(T)$, and $\nu$ agrees with $a$ and $q$ on sets of one and two elements, so $F-Q=\sum_{|T|\ge3}\nu(T)$. For copies of a noise-free probe every non-empty set has $F=a$, so $q=a-2a=-a$.
+\end{proof}

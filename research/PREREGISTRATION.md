@@ -70,3 +70,36 @@ Made before any held-out run; superseded data are kept in `data/tropic/supersede
 4. Run length 0.4 s instead of 0.6 s, design reduced as stated above, to keep one process below ten minutes.
 
 After these changes the median error on the development set was 2.4 %. The development set is not evidence for H1.
+
+---
+
+# Part II. Few measurements on a machine whose state changes (TROPIC v2)
+
+Written while the Part I held-out runs were in progress and before any Part II training or evaluation epoch was recorded. Committed, with the frozen probe sets, before the first evaluation epoch.
+
+**Data.** An *epoch* brings the machine into a condition, takes each of the 102 candidate probes once in random order, then runs pipelines. Conditions: rested, working (no rest periods), sustained (after 15 s of all-core load), recovering (load, then 6 s idle), eco (execution-speed throttling of the process), eco-sustained.
+
+* *Training*: 3 processes of 8 epochs, calibrated payloads, conditions rested, working, sustained, recovering. Used for the reference state, probe noise, variance components and probe selection. The pipeline runs of these epochs are used only to find programming errors.
+* *Evaluation*: 6 processes of 9 epochs with 8 pipelines each (432 runs). Payloads 512, 2048 and 8192 bytes and worker sets 3P, 6E, 1P+3E, 3P+6E, 4P+2E occur nowhere else. The two eco conditions occur nowhere in training.
+* Part I data are not used to evaluate Part II. The Part I design serves only as the list of target workloads that defines `W`.
+
+**Frozen before evaluation.** `data/tropic/design_v2.json`: reference, noise, variances, and the probe set of every method for 1 to 8 probes. All methods share the same state model and differ only in the probes.
+
+**Baseline.** TROPIC v1 as tagged `tropic-v1-frozen`, with its one full rested calibration.
+
+**Primary budget: 4 probes.** Other budgets are reported as curves. Errors are absolute percentage errors; differences are paired by pipeline run; 95 % intervals resample epochs (2000 draws).
+
+| | Hypothesis | Supported if |
+|---|---|---|
+| H5 | Four fresh probes are nearly as good as all 102 | upper limit of MdAPE(4 probes) - MdAPE(full) below 2 points |
+| H6 | Four fresh probes beat the frozen v1 calibration when the machine is not rested | interval of the mean difference v1 - proposed above 0, over all epochs except `rested` |
+| H7 | Using the limiting stages to choose probes beats choices that ignore them | interval of the mean difference above 0 against *each* of: stage-blind V-optimal, D-optimal, univariate relevance, mRMR, data-driven forward selection, random (mean over 200 draws) |
+| H8 | A pairwise graph objective is no better than the true one | lower limit of the mean difference graph - proposed above -0.5 points |
+| H9 | Limiting stage is identified as well as with all probes | accuracy(4 probes) at least accuracy(full) - 0.02 |
+| H10 | The sentinel rule saves measurements without losing accuracy | MdAPE at most 1 point above "four probes every epoch", with less measuring time |
+
+"Partly supported" is used for H7 if the interval is above 0 for some comparators only; these are named. No correction for multiple comparisons is applied; H5 and H6 are the main claims, the others are secondary. Results for eco conditions are also shown separately, because they test transfer to a state that training never saw.
+
+**Observed limiting stage (H9).** The stage whose thread was busy at least 90 % of the time; the link if no stage was busy 80 % and the link is limited; otherwise the case is unclear and not scored. This is weaker evidence than the slowdown test of Part I.
+
+**Expected failures.** Eco conditions may move E-cores in a way training never showed. `W` is built for the Part I workloads, so probes for the new core sets may be chosen poorly. Within an epoch the machine keeps changing, which limits even the full measurement.
