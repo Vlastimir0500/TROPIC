@@ -1,0 +1,18 @@
+# Bug report
+
+Defects found in this project's own framework. Each has a guard that fails if the defect returns.
+
+| ID | Defect | Effect | Fix | Guard |
+|---|---|---|---|---|
+| B1 | Timed threads were not pinned, and Windows applied execution-speed throttling (EcoQoS) to the background process | Times depended on which core and frequency the thread received | Pin, raise priority, opt out of throttling, record all three | `b1_cells_stay_on_the_pinned_core_with_throttling_disabled` |
+| B2 | One signature was verified over and over | The branch predictor learns the data; data-dependent code (fn-dsa's hash-to-point and decoding) looks faster than it is | Rotate through 256 distinct signatures; report the size effect | `b2_default_fixture_uses_many_distinct_signatures` |
+| B3 | A one-second set-up limit silently reduced the number of distinct inputs (92 instead of 256 in a debug build) | None in the recorded data; every cell stores its count | Limit applies only to SLH-DSA; count recorded | `b2_default_fixture_uses_many_distinct_signatures` |
+| B4 | The output-schema test assumed the number of implementations available on Windows, and the WSL script hid the failure behind a pipe | Linux test failure not reported by the script's exit code | Count derived from the registry; `pipefail` in the script | `bench_output_schema` |
+| B5 | The power source was not controlled. During the pilot the laptop switched to battery, where P-cores are limited to about 2.8 GHz | Pilot times up to 1.5 times longer | Orchestrator waits for mains, sets aside and repeats affected runs; battery measured as its own condition | `constant power source within every accepted run` |
+| B6 | The stack-probe test demanded byte accuracy although the baseline subtraction is only good to about 0.5 KiB | False failure | Tolerance stated and tested | `probes_report_known_usage` |
+
+## Behaviour of third-party libraries
+
+Not bugs in this project, and not reported upstream by it:
+
+* On Windows, `pqcrypto-mldsa` 0.1.2 builds only portable ML-DSA code; its AVX2 code is disabled for that target. AWS-LC likewise leaves out its native ML-DSA and Curve25519 code on Windows. Neither says so at run time. A benchmark that names only the library would compare a portable ML-DSA with an optimised Falcon.
