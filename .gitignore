@@ -15,3 +15,5 @@ reports/*.fdb_latexmk
 reports/*.synctex.gz
 target-tropic/
 reports/missfont.log
+logs/final/*.tex.log
+logs/final/*.bib.log

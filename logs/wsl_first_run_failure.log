@@ -241,7 +241,7 @@ CFLAGS_x86_64-unknown-linux-gnu = None
    Compiling p256 v0.14.0
    Compiling k256 v0.14.0
    Compiling secp256k1 v0.33.1
-   Compiling pqc-chain-bench v0.1.0 (/home/rattan_0500/.pqc-bench-linux/src)
+   Compiling pqc-chain-bench v0.1.0 (<home>/.pqc-bench-linux/src)
     Finished `release` profile [optimized] target(s) in 2m 22s
  Downloading crates ...
   Downloaded page_size v0.6.0
@@ -309,7 +309,7 @@ CFLAGS_x86_64-unknown-linux-gnu = None
    Compiling half v2.7.1
    Compiling ciborium-ll v0.2.2
    Compiling ciborium v0.2.2
-   Compiling pqc-chain-bench v0.1.0 (/home/rattan_0500/.pqc-bench-linux/src)
+   Compiling pqc-chain-bench v0.1.0 (<home>/.pqc-bench-linux/src)
    Compiling criterion v0.8.2
     Finished `release` profile [optimized] target(s) in 2m 02s
      Running unittests src/lib.rs (target/release/deps/pqcbench-92dc729abb219e35)

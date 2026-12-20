@@ -161,5 +161,7 @@ if __name__ == "__main__":
     bad = [c for c in checks if c["status"] == "fail"]
     (ROOT / "reports/VERIFICATION.json").write_text(json.dumps({"git_revision": git("rev-parse", "HEAD"), "status": "fail" if bad else "pass", "incomplete": [c["check"] for c in checks if c["status"] == "incomplete"],
                                                                  "checks": checks, "numbers": N, "sha256_raw_data": h}, indent=1), encoding="utf8", newline="\n")
+    (ROOT / "reports/TEST_RESULTS.md").write_text("# Test results\n\nWritten by `python reproduce.py check`.\n\n| Check | Status | Detail |\n|---|---|---|\n" + "".join(
+        f"| {c['check']} | {c['status']} | {c['detail'].replace('|', '/')} |\n" for c in checks), encoding="utf8", newline="\n")
     print(len(checks), "checks,", len(bad), "failed")
     sys.exit(bool(bad))

@@ -1,4 +1,4 @@
-   Compiling pqc-chain-bench v0.1.0 (C:\Users\annoy\Caltech-PQC-Research)
+   Compiling pqc-chain-bench v0.1.0 (<home>\Caltech-PQC-Research)
     Finished `release` profile [optimized] target(s) in 7m 21s
      Running unittests src\lib.rs (target\release\deps\pqcbench-cbd7b39b06b73049.exe)
 
