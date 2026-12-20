@@ -115,7 +115,7 @@
    Compiling k256 v0.14.0
    Compiling p256 v0.14.0
    Compiling aws-lc-rs v1.20.0
-   Compiling pqc-chain-bench v0.1.0 (C:\Users\annoy\Caltech-PQC-Research)
+   Compiling pqc-chain-bench v0.1.0 (<home>\Caltech-PQC-Research)
     Finished `test` profile [unoptimized + debuginfo] target(s) in 3m 02s
      Running unittests src\lib.rs (target\debug\deps\pqcbench-1ab033e8b6c3a8fb.exe)
 

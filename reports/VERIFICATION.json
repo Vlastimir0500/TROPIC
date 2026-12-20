@@ -1,0 +1,2646 @@
+{
+ "git_revision": "261f5438293f177691d06f5c250b120c7378c2b6",
+ "status": "fail",
+ "incomplete": [],
+ "checks": [
+  {
+   "check": "raw data complete: calibration",
+   "status": "pass",
+   "detail": "5 of 5 processes"
+  },
+  {
+   "check": "raw data complete: heldout",
+   "status": "pass",
+   "detail": "6 of 6 processes"
+  },
+  {
+   "check": "raw data complete: factorial",
+   "status": "pass",
+   "detail": "8 of 8 processes"
+  },
+  {
+   "check": "raw data complete: training",
+   "status": "pass",
+   "detail": "3 of 3 processes"
+  },
+  {
+   "check": "raw data complete: evaluation",
+   "status": "pass",
+   "detail": "6 of 6 processes"
+  },
+  {
+   "check": "no wrong verdict in any pipeline run",
+   "status": "pass",
+   "detail": "65156640 transactions"
+  },
+  {
+   "check": "schedule: rejected attempts",
+   "status": "pass",
+   "detail": "0 rejected of 47 attempts, including superseded campaigns"
+  },
+  {
+   "check": "frozen files unchanged since tropic-v1-frozen",
+   "status": "pass",
+   "detail": "data/tropic/calibration, data/tropic/design_heldout.jsonl, data/tropic/predictions_heldout.json"
+  },
+  {
+   "check": "tropic-v1-frozen committed before the first heldout run",
+   "status": "pass",
+   "detail": "3 s earlier"
+  },
+  {
+   "check": "frozen files unchanged since tropic-v2-frozen",
+   "status": "pass",
+   "detail": "data/tropic/design_v2.json, data/tropic/plans_evaluation, tropic/evaluate_v2.py, tropic/state.py, tropic/select.py"
+  },
+  {
+   "check": "tropic-v2-frozen committed before the first evaluation run",
+   "status": "pass",
+   "detail": "49 s earlier"
+  },
+  {
+   "check": "H1 error recomputed from raw files",
+   "status": "pass",
+   "detail": "4.9661 %, n = 120"
+  },
+  {
+   "check": "part II error recomputed by another formula",
+   "status": "pass",
+   "detail": "4.3379 %, n = 432"
+  },
+  {
+   "check": "mathematical tests (Python)",
+   "status": "pass",
+   "detail": "11 passed"
+  },
+  {
+   "check": "Rust tests, release, Windows",
+   "status": "pass",
+   "detail": "197 passed, 0 failed"
+  },
+  {
+   "check": "Rust tests, debug, Windows",
+   "status": "pass",
+   "detail": "197 passed, 0 failed"
+  },
+  {
+   "check": "Rust tests, release, Linux (WSL2)",
+   "status": "fail",
+   "detail": "196 passed, 1 failed"
+  },
+  {
+   "check": "cargo fmt",
+   "status": "pass",
+   "detail": ""
+  },
+  {
+   "check": "cargo clippy",
+   "status": "pass",
+   "detail": ""
+  },
+  {
+   "check": "tropic.evaluate reproduces its stored result",
+   "status": "pass",
+   "detail": "identical"
+  },
+  {
+   "check": "tropic.factorial reproduces its stored result",
+   "status": "pass",
+   "detail": "identical"
+  },
+  {
+   "check": "tropic.evaluate_v2 reproduces its stored result",
+   "status": "pass",
+   "detail": "identical"
+  },
+  {
+   "check": "tropic.explore_v2 reproduces its stored result",
+   "status": "pass",
+   "detail": "identical"
+  },
+  {
+   "check": "tropic.link_overhead reproduces its stored result",
+   "status": "pass",
+   "detail": "identical"
+  },
+  {
+   "check": "every number in the documents has a source",
+   "status": "pass",
+   "detail": "126 numbers"
+  }
+ ],
+ "numbers": {
+  "v1.processes": {
+   "value": "6",
+   "used_in": [
+    "method.tex"
+   ],
+   "raw_data": [
+    "data/tropic/calibration",
+    "data/tropic/heldout",
+    "data/tropic/predictions_heldout.json"
+   ],
+   "results": [
+    "results/tropic/evaluation.json",
+    "results/tropic/configurations.csv",
+    "results/tropic/gains.csv",
+    "results/tropic/crossovers.csv"
+   ],
+   "script": "tropic/evaluate.py",
+   "command": "python -m tropic.evaluate && python -m tropic.tables",
+   "kind": "measured",
+   "validation": "pass"
+  },
+  "v1.configs": {
+   "value": "287",
+   "used_in": [
+    "method.tex"
+   ],
+   "raw_data": [
+    "data/tropic/calibration",
+    "data/tropic/heldout",
+    "data/tropic/predictions_heldout.json"
+   ],
+   "results": [
+    "results/tropic/evaluation.json",
+    "results/tropic/configurations.csv",
+    "results/tropic/gains.csv",
+    "results/tropic/crossovers.csv"
+   ],
+   "script": "tropic/evaluate.py",
+   "command": "python -m tropic.evaluate && python -m tropic.tables",
+   "kind": "measured",
+   "validation": "pass"
+  },
+  "v1.runs": {
+   "value": "1722",
+   "used_in": [
+    "method.tex"
+   ],
+   "raw_data": [
+    "data/tropic/calibration",
+    "data/tropic/heldout",
+    "data/tropic/predictions_heldout.json"
+   ],
+   "results": [
+    "results/tropic/evaluation.json",
+    "results/tropic/configurations.csv",
+    "results/tropic/gains.csv",
+    "results/tropic/crossovers.csv"
+   ],
+   "script": "tropic/evaluate.py",
+   "command": "python -m tropic.evaluate && python -m tropic.tables",
+   "kind": "measured",
+   "validation": "pass"
+  },
+  "v1.validation": {
+   "value": "120",
+   "used_in": [
+    "TROPIC_Research_Defense.tex",
+    "abstract.tex",
+    "method.tex",
+    "weekly.tex"
+   ],
+   "raw_data": [
+    "data/tropic/calibration",
+    "data/tropic/heldout",
+    "data/tropic/predictions_heldout.json"
+   ],
+   "results": [
+    "results/tropic/evaluation.json",
+    "results/tropic/configurations.csv",
+    "results/tropic/gains.csv",
+    "results/tropic/crossovers.csv"
+   ],
+   "script": "tropic/evaluate.py",
+   "command": "python -m tropic.evaluate && python -m tropic.tables",
+   "kind": "measured",
+   "validation": "pass"
+  },
+  "v1.tx": {
+   "value": "52.3",
+   "used_in": [
+    "method.tex"
+   ],
+   "raw_data": [
+    "data/tropic/calibration",
+    "data/tropic/heldout",
+    "data/tropic/predictions_heldout.json"
+   ],
+   "results": [
+    "results/tropic/evaluation.json",
+    "results/tropic/configurations.csv",
+    "results/tropic/gains.csv",
+    "results/tropic/crossovers.csv"
+   ],
+   "script": "tropic/evaluate.py",
+   "command": "python -m tropic.evaluate && python -m tropic.tables",
+   "kind": "measured",
+   "validation": "pass"
+  },
+  "v1.wrong": {
+   "value": "0",
+   "used_in": [
+    "method.tex"
+   ],
+   "raw_data": [
+    "data/tropic/calibration",
+    "data/tropic/heldout",
+    "data/tropic/predictions_heldout.json"
+   ],
+   "results": [
+    "results/tropic/evaluation.json",
+    "results/tropic/configurations.csv",
+    "results/tropic/gains.csv",
+    "results/tropic/crossovers.csv"
+   ],
+   "script": "tropic/evaluate.py",
+   "command": "python -m tropic.evaluate && python -m tropic.tables",
+   "kind": "measured",
+   "validation": "pass"
+  },
+  "v1.cv": {
+   "value": "3.2",
+   "used_in": [
+    "method.tex"
+   ],
+   "raw_data": [
+    "data/tropic/calibration",
+    "data/tropic/heldout",
+    "data/tropic/predictions_heldout.json"
+   ],
+   "results": [
+    "results/tropic/evaluation.json",
+    "results/tropic/configurations.csv",
+    "results/tropic/gains.csv",
+    "results/tropic/crossovers.csv"
+   ],
+   "script": "tropic/evaluate.py",
+   "command": "python -m tropic.evaluate && python -m tropic.tables",
+   "kind": "measured",
+   "validation": "pass"
+  },
+  "v1.mdape": {
+   "value": "5.0",
+   "used_in": [
+    "TROPIC_Research_Defense.tex",
+    "abstract.tex",
+    "conclusion.tex",
+    "method.tex",
+    "results_v2.tex",
+    "weekly.tex"
+   ],
+   "raw_data": [
+    "data/tropic/calibration",
+    "data/tropic/heldout",
+    "data/tropic/predictions_heldout.json"
+   ],
+   "results": [
+    "results/tropic/evaluation.json",
+    "results/tropic/configurations.csv",
+    "results/tropic/gains.csv",
+    "results/tropic/crossovers.csv"
+   ],
+   "script": "tropic/evaluate.py",
+   "command": "python -m tropic.evaluate && python -m tropic.tables",
+   "kind": "measured",
+   "validation": "pass"
+  },
+  "v1.mdape_ci": {
+   "value": "3.2--7.1",
+   "used_in": [
+    "TROPIC_Research_Defense.tex",
+    "abstract.tex",
+    "method.tex"
+   ],
+   "raw_data": [
+    "data/tropic/calibration",
+    "data/tropic/heldout",
+    "data/tropic/predictions_heldout.json"
+   ],
+   "results": [
+    "results/tropic/evaluation.json",
+    "results/tropic/configurations.csv",
+    "results/tropic/gains.csv",
+    "results/tropic/crossovers.csv"
+   ],
+   "script": "tropic/evaluate.py",
+   "command": "python -m tropic.evaluate && python -m tropic.tables",
+   "kind": "measured",
+   "validation": "pass"
+  },
+  "v1.max": {
+   "value": "44",
+   "used_in": [
+    "TROPIC_Research_Defense.tex",
+    "method.tex"
+   ],
+   "raw_data": [
+    "data/tropic/calibration",
+    "data/tropic/heldout",
+    "data/tropic/predictions_heldout.json"
+   ],
+   "results": [
+    "results/tropic/evaluation.json",
+    "results/tropic/configurations.csv",
+    "results/tropic/gains.csv",
+    "results/tropic/crossovers.csv"
+   ],
+   "script": "tropic/evaluate.py",
+   "command": "python -m tropic.evaluate && python -m tropic.tables",
+   "kind": "measured",
+   "validation": "pass"
+  },
+  "v1.h2": {
+   "value": "24 of 24",
+   "used_in": [
+    "abstract.tex",
+    "method.tex"
+   ],
+   "raw_data": [
+    "data/tropic/calibration",
+    "data/tropic/heldout",
+    "data/tropic/predictions_heldout.json"
+   ],
+   "results": [
+    "results/tropic/evaluation.json",
+    "results/tropic/configurations.csv",
+    "results/tropic/gains.csv",
+    "results/tropic/crossovers.csv"
+   ],
+   "script": "tropic/evaluate.py",
+   "command": "python -m tropic.evaluate && python -m tropic.tables",
+   "kind": "measured",
+   "validation": "pass"
+  },
+  "v1.cases": {
+   "value": "24",
+   "used_in": [
+    "TROPIC_Research_Defense.tex",
+    "method.tex"
+   ],
+   "raw_data": [
+    "data/tropic/calibration",
+    "data/tropic/heldout",
+    "data/tropic/predictions_heldout.json"
+   ],
+   "results": [
+    "results/tropic/evaluation.json",
+    "results/tropic/configurations.csv",
+    "results/tropic/gains.csv",
+    "results/tropic/crossovers.csv"
+   ],
+   "script": "tropic/evaluate.py",
+   "command": "python -m tropic.evaluate && python -m tropic.tables",
+   "kind": "measured",
+   "validation": "pass"
+  },
+  "v1.h2_ci": {
+   "value": "86--100\\,\\%",
+   "used_in": [
+    "TROPIC_Research_Defense.tex",
+    "method.tex"
+   ],
+   "raw_data": [
+    "data/tropic/calibration",
+    "data/tropic/heldout",
+    "data/tropic/predictions_heldout.json"
+   ],
+   "results": [
+    "results/tropic/evaluation.json",
+    "results/tropic/configurations.csv",
+    "results/tropic/gains.csv",
+    "results/tropic/crossovers.csv"
+   ],
+   "script": "tropic/evaluate.py",
+   "command": "python -m tropic.evaluate && python -m tropic.tables",
+   "kind": "measured",
+   "validation": "pass"
+  },
+  "v1.h3": {
+   "value": "29 of 29",
+   "used_in": [
+    "TROPIC_Research_Defense.tex",
+    "abstract.tex",
+    "conclusion.tex",
+    "method.tex",
+    "weekly.tex"
+   ],
+   "raw_data": [
+    "data/tropic/calibration",
+    "data/tropic/heldout",
+    "data/tropic/predictions_heldout.json"
+   ],
+   "results": [
+    "results/tropic/evaluation.json",
+    "results/tropic/configurations.csv",
+    "results/tropic/gains.csv",
+    "results/tropic/crossovers.csv"
+   ],
+   "script": "tropic/evaluate.py",
+   "command": "python -m tropic.evaluate && python -m tropic.tables",
+   "kind": "measured",
+   "validation": "pass"
+  },
+  "v1.h3_ci": {
+   "value": "88--100\\,\\%",
+   "used_in": [
+    "method.tex"
+   ],
+   "raw_data": [
+    "data/tropic/calibration",
+    "data/tropic/heldout",
+    "data/tropic/predictions_heldout.json"
+   ],
+   "results": [
+    "results/tropic/evaluation.json",
+    "results/tropic/configurations.csv",
+    "results/tropic/gains.csv",
+    "results/tropic/crossovers.csv"
+   ],
+   "script": "tropic/evaluate.py",
+   "command": "python -m tropic.evaluate && python -m tropic.tables",
+   "kind": "measured",
+   "validation": "pass"
+  },
+  "v1.h4": {
+   "value": "4.2",
+   "used_in": [
+    "method.tex"
+   ],
+   "raw_data": [
+    "data/tropic/calibration",
+    "data/tropic/heldout",
+    "data/tropic/predictions_heldout.json"
+   ],
+   "results": [
+    "results/tropic/evaluation.json",
+    "results/tropic/configurations.csv",
+    "results/tropic/gains.csv",
+    "results/tropic/crossovers.csv"
+   ],
+   "script": "tropic/evaluate.py",
+   "command": "python -m tropic.evaluate && python -m tropic.tables",
+   "kind": "measured",
+   "validation": "pass"
+  },
+  "v1.h4_ci": {
+   "value": "2.4--6.5",
+   "used_in": [
+    "method.tex"
+   ],
+   "raw_data": [
+    "data/tropic/calibration",
+    "data/tropic/heldout",
+    "data/tropic/predictions_heldout.json"
+   ],
+   "results": [
+    "results/tropic/evaluation.json",
+    "results/tropic/configurations.csv",
+    "results/tropic/gains.csv",
+    "results/tropic/crossovers.csv"
+   ],
+   "script": "tropic/evaluate.py",
+   "command": "python -m tropic.evaluate && python -m tropic.tables",
+   "kind": "measured",
+   "validation": "pass"
+  },
+  "v1.H1": {
+   "value": "supported",
+   "used_in": [
+    "method.tex"
+   ],
+   "raw_data": [
+    "data/tropic/calibration",
+    "data/tropic/heldout",
+    "data/tropic/predictions_heldout.json"
+   ],
+   "results": [
+    "results/tropic/evaluation.json",
+    "results/tropic/configurations.csv",
+    "results/tropic/gains.csv",
+    "results/tropic/crossovers.csv"
+   ],
+   "script": "tropic/evaluate.py",
+   "command": "python -m tropic.evaluate && python -m tropic.tables",
+   "kind": "measured",
+   "validation": "pass"
+  },
+  "v1.H2": {
+   "value": "supported",
+   "used_in": [
+    "method.tex"
+   ],
+   "raw_data": [
+    "data/tropic/calibration",
+    "data/tropic/heldout",
+    "data/tropic/predictions_heldout.json"
+   ],
+   "results": [
+    "results/tropic/evaluation.json",
+    "results/tropic/configurations.csv",
+    "results/tropic/gains.csv",
+    "results/tropic/crossovers.csv"
+   ],
+   "script": "tropic/evaluate.py",
+   "command": "python -m tropic.evaluate && python -m tropic.tables",
+   "kind": "measured",
+   "validation": "pass"
+  },
+  "v1.H3": {
+   "value": "supported",
+   "used_in": [
+    "method.tex"
+   ],
+   "raw_data": [
+    "data/tropic/calibration",
+    "data/tropic/heldout",
+    "data/tropic/predictions_heldout.json"
+   ],
+   "results": [
+    "results/tropic/evaluation.json",
+    "results/tropic/configurations.csv",
+    "results/tropic/gains.csv",
+    "results/tropic/crossovers.csv"
+   ],
+   "script": "tropic/evaluate.py",
+   "command": "python -m tropic.evaluate && python -m tropic.tables",
+   "kind": "measured",
+   "validation": "pass"
+  },
+  "v1.H4": {
+   "value": "supported",
+   "used_in": [
+    "method.tex"
+   ],
+   "raw_data": [
+    "data/tropic/calibration",
+    "data/tropic/heldout",
+    "data/tropic/predictions_heldout.json"
+   ],
+   "results": [
+    "results/tropic/evaluation.json",
+    "results/tropic/configurations.csv",
+    "results/tropic/gains.csv",
+    "results/tropic/crossovers.csv"
+   ],
+   "script": "tropic/evaluate.py",
+   "command": "python -m tropic.evaluate && python -m tropic.tables",
+   "kind": "measured",
+   "validation": "pass"
+  },
+  "v1.pairs": {
+   "value": "60",
+   "used_in": [
+    "method.tex"
+   ],
+   "raw_data": [
+    "data/tropic/calibration",
+    "data/tropic/heldout",
+    "data/tropic/predictions_heldout.json"
+   ],
+   "results": [
+    "results/tropic/evaluation.json",
+    "results/tropic/configurations.csv",
+    "results/tropic/gains.csv",
+    "results/tropic/crossovers.csv"
+   ],
+   "script": "tropic/evaluate.py",
+   "command": "python -m tropic.evaluate && python -m tropic.tables",
+   "kind": "measured",
+   "validation": "pass"
+  },
+  "v1.saturated": {
+   "value": "29",
+   "used_in": [
+    "TROPIC_Research_Defense.tex",
+    "method.tex"
+   ],
+   "raw_data": [
+    "data/tropic/calibration",
+    "data/tropic/heldout",
+    "data/tropic/predictions_heldout.json"
+   ],
+   "results": [
+    "results/tropic/evaluation.json",
+    "results/tropic/configurations.csv",
+    "results/tropic/gains.csv",
+    "results/tropic/crossovers.csv"
+   ],
+   "script": "tropic/evaluate.py",
+   "command": "python -m tropic.evaluate && python -m tropic.tables",
+   "kind": "measured",
+   "validation": "pass"
+  },
+  "v1.satmin": {
+   "value": "0.99",
+   "used_in": [
+    "method.tex"
+   ],
+   "raw_data": [
+    "data/tropic/calibration",
+    "data/tropic/heldout",
+    "data/tropic/predictions_heldout.json"
+   ],
+   "results": [
+    "results/tropic/evaluation.json",
+    "results/tropic/configurations.csv",
+    "results/tropic/gains.csv",
+    "results/tropic/crossovers.csv"
+   ],
+   "script": "tropic/evaluate.py",
+   "command": "python -m tropic.evaluate && python -m tropic.tables",
+   "kind": "measured",
+   "validation": "pass"
+  },
+  "v1.satmax": {
+   "value": "1.01",
+   "used_in": [
+    "method.tex"
+   ],
+   "raw_data": [
+    "data/tropic/calibration",
+    "data/tropic/heldout",
+    "data/tropic/predictions_heldout.json"
+   ],
+   "results": [
+    "results/tropic/evaluation.json",
+    "results/tropic/configurations.csv",
+    "results/tropic/gains.csv",
+    "results/tropic/crossovers.csv"
+   ],
+   "script": "tropic/evaluate.py",
+   "command": "python -m tropic.evaluate && python -m tropic.tables",
+   "kind": "measured",
+   "validation": "pass"
+  },
+  "v1.kappa": {
+   "value": "2.10",
+   "used_in": [
+    "method.tex"
+   ],
+   "raw_data": [
+    "data/tropic/calibration",
+    "data/tropic/heldout",
+    "data/tropic/predictions_heldout.json"
+   ],
+   "results": [
+    "results/tropic/evaluation.json",
+    "results/tropic/configurations.csv",
+    "results/tropic/gains.csv",
+    "results/tropic/crossovers.csv"
+   ],
+   "script": "tropic/evaluate.py",
+   "command": "python -m tropic.evaluate && python -m tropic.tables",
+   "kind": "measured",
+   "validation": "pass"
+  },
+  "v1.cpugain": {
+   "value": "1.92",
+   "used_in": [
+    "method.tex"
+   ],
+   "raw_data": [
+    "data/tropic/calibration",
+    "data/tropic/heldout",
+    "data/tropic/predictions_heldout.json"
+   ],
+   "results": [
+    "results/tropic/evaluation.json",
+    "results/tropic/configurations.csv",
+    "results/tropic/gains.csv",
+    "results/tropic/crossovers.csv"
+   ],
+   "script": "tropic/evaluate.py",
+   "command": "python -m tropic.evaluate && python -m tropic.tables",
+   "kind": "measured",
+   "validation": "pass"
+  },
+  "v1.boundmax": {
+   "value": "9",
+   "used_in": [
+    "method.tex"
+   ],
+   "raw_data": [
+    "data/tropic/calibration",
+    "data/tropic/heldout",
+    "data/tropic/predictions_heldout.json"
+   ],
+   "results": [
+    "results/tropic/evaluation.json",
+    "results/tropic/configurations.csv",
+    "results/tropic/gains.csv",
+    "results/tropic/crossovers.csv"
+   ],
+   "script": "tropic/evaluate.py",
+   "command": "python -m tropic.evaluate && python -m tropic.tables",
+   "kind": "measured",
+   "validation": "pass"
+  },
+  "v1.crossmin": {
+   "value": "6",
+   "used_in": [
+    "method.tex"
+   ],
+   "raw_data": [
+    "data/tropic/calibration",
+    "data/tropic/heldout",
+    "data/tropic/predictions_heldout.json"
+   ],
+   "results": [
+    "results/tropic/evaluation.json",
+    "results/tropic/configurations.csv",
+    "results/tropic/gains.csv",
+    "results/tropic/crossovers.csv"
+   ],
+   "script": "tropic/evaluate.py",
+   "command": "python -m tropic.evaluate && python -m tropic.tables",
+   "kind": "measured",
+   "validation": "pass"
+  },
+  "v1.crossmax": {
+   "value": "15",
+   "used_in": [
+    "method.tex"
+   ],
+   "raw_data": [
+    "data/tropic/calibration",
+    "data/tropic/heldout",
+    "data/tropic/predictions_heldout.json"
+   ],
+   "results": [
+    "results/tropic/evaluation.json",
+    "results/tropic/configurations.csv",
+    "results/tropic/gains.csv",
+    "results/tropic/crossovers.csv"
+   ],
+   "script": "tropic/evaluate.py",
+   "command": "python -m tropic.evaluate && python -m tropic.tables",
+   "kind": "measured",
+   "validation": "pass"
+  },
+  "v1.ideal": {
+   "value": "6.7",
+   "used_in": [
+    "TROPIC_Research_Defense.tex",
+    "abstract.tex",
+    "method.tex"
+   ],
+   "raw_data": [
+    "data/tropic/calibration",
+    "data/tropic/heldout",
+    "data/tropic/predictions_heldout.json"
+   ],
+   "results": [
+    "results/tropic/evaluation.json",
+    "results/tropic/configurations.csv",
+    "results/tropic/gains.csv",
+    "results/tropic/crossovers.csv"
+   ],
+   "script": "tropic/evaluate.py",
+   "command": "python -m tropic.evaluate && python -m tropic.tables",
+   "kind": "measured",
+   "validation": "pass"
+  },
+  "v1.idealmax": {
+   "value": "174",
+   "used_in": [
+    "TROPIC_Research_Defense.tex",
+    "method.tex"
+   ],
+   "raw_data": [
+    "data/tropic/calibration",
+    "data/tropic/heldout",
+    "data/tropic/predictions_heldout.json"
+   ],
+   "results": [
+    "results/tropic/evaluation.json",
+    "results/tropic/configurations.csv",
+    "results/tropic/gains.csv",
+    "results/tropic/crossovers.csv"
+   ],
+   "script": "tropic/evaluate.py",
+   "command": "python -m tropic.evaluate && python -m tropic.tables",
+   "kind": "measured",
+   "validation": "pass"
+  },
+  "v1.idealstage": {
+   "value": "23",
+   "used_in": [
+    "TROPIC_Research_Defense.tex",
+    "method.tex"
+   ],
+   "raw_data": [
+    "data/tropic/calibration",
+    "data/tropic/heldout",
+    "data/tropic/predictions_heldout.json"
+   ],
+   "results": [
+    "results/tropic/evaluation.json",
+    "results/tropic/configurations.csv",
+    "results/tropic/gains.csv",
+    "results/tropic/crossovers.csv"
+   ],
+   "script": "tropic/evaluate.py",
+   "command": "python -m tropic.evaluate && python -m tropic.tables",
+   "kind": "measured",
+   "validation": "pass"
+  },
+  "v1.idealgain": {
+   "value": "0.8",
+   "used_in": [
+    "method.tex"
+   ],
+   "raw_data": [
+    "data/tropic/calibration",
+    "data/tropic/heldout",
+    "data/tropic/predictions_heldout.json"
+   ],
+   "results": [
+    "results/tropic/evaluation.json",
+    "results/tropic/configurations.csv",
+    "results/tropic/gains.csv",
+    "results/tropic/crossovers.csv"
+   ],
+   "script": "tropic/evaluate.py",
+   "command": "python -m tropic.evaluate && python -m tropic.tables",
+   "kind": "measured",
+   "validation": "pass"
+  },
+  "v1.gainerr": {
+   "value": "0.9",
+   "used_in": [
+    "method.tex"
+   ],
+   "raw_data": [
+    "data/tropic/calibration",
+    "data/tropic/heldout",
+    "data/tropic/predictions_heldout.json"
+   ],
+   "results": [
+    "results/tropic/evaluation.json",
+    "results/tropic/configurations.csv",
+    "results/tropic/gains.csv",
+    "results/tropic/crossovers.csv"
+   ],
+   "script": "tropic/evaluate.py",
+   "command": "python -m tropic.evaluate && python -m tropic.tables",
+   "kind": "measured",
+   "validation": "pass"
+  },
+  "v1.homcpu": {
+   "value": "19.0",
+   "used_in": [
+    "method.tex"
+   ],
+   "raw_data": [
+    "data/tropic/calibration",
+    "data/tropic/heldout",
+    "data/tropic/predictions_heldout.json"
+   ],
+   "results": [
+    "results/tropic/evaluation.json",
+    "results/tropic/configurations.csv",
+    "results/tropic/gains.csv",
+    "results/tropic/crossovers.csv"
+   ],
+   "script": "tropic/evaluate.py",
+   "command": "python -m tropic.evaluate && python -m tropic.tables",
+   "kind": "measured",
+   "validation": "pass"
+  },
+  "v1.procpu": {
+   "value": "9.8",
+   "used_in": [
+    "TROPIC_Research_Defense.tex",
+    "method.tex",
+    "negative_v1.tex"
+   ],
+   "raw_data": [
+    "data/tropic/calibration",
+    "data/tropic/heldout",
+    "data/tropic/predictions_heldout.json"
+   ],
+   "results": [
+    "results/tropic/evaluation.json",
+    "results/tropic/configurations.csv",
+    "results/tropic/gains.csv",
+    "results/tropic/crossovers.csv"
+   ],
+   "script": "tropic/evaluate.py",
+   "command": "python -m tropic.evaluate && python -m tropic.tables",
+   "kind": "measured",
+   "validation": "pass"
+  },
+  "v1.nocontention": {
+   "value": "6.7",
+   "used_in": [
+    "results_v2.tex"
+   ],
+   "raw_data": [
+    "data/tropic/calibration",
+    "data/tropic/heldout",
+    "data/tropic/predictions_heldout.json"
+   ],
+   "results": [
+    "results/tropic/evaluation.json",
+    "results/tropic/configurations.csv",
+    "results/tropic/gains.csv",
+    "results/tropic/crossovers.csv"
+   ],
+   "script": "tropic/evaluate.py",
+   "command": "python -m tropic.evaluate && python -m tropic.tables",
+   "kind": "measured",
+   "validation": "pass"
+  },
+  "v1.nofixedmax": {
+   "value": "144",
+   "used_in": [
+    "results_v2.tex"
+   ],
+   "raw_data": [
+    "data/tropic/calibration",
+    "data/tropic/heldout",
+    "data/tropic/predictions_heldout.json"
+   ],
+   "results": [
+    "results/tropic/evaluation.json",
+    "results/tropic/configurations.csv",
+    "results/tropic/gains.csv",
+    "results/tropic/crossovers.csv"
+   ],
+   "script": "tropic/evaluate.py",
+   "command": "python -m tropic.evaluate && python -m tropic.tables",
+   "kind": "measured",
+   "validation": "pass"
+  },
+  "v1.cpubias": {
+   "value": "9.7",
+   "used_in": [
+    "negative_v1.tex"
+   ],
+   "raw_data": [
+    "data/tropic/calibration",
+    "data/tropic/heldout",
+    "data/tropic/predictions_heldout.json"
+   ],
+   "results": [
+    "results/tropic/evaluation.json",
+    "results/tropic/configurations.csv",
+    "results/tropic/gains.csv",
+    "results/tropic/crossovers.csv"
+   ],
+   "script": "tropic/evaluate.py",
+   "command": "python -m tropic.evaluate && python -m tropic.tables",
+   "kind": "measured",
+   "validation": "pass"
+  },
+  "v1.cpuover": {
+   "value": "39 of 45",
+   "used_in": [
+    "negative_v1.tex"
+   ],
+   "raw_data": [
+    "data/tropic/calibration",
+    "data/tropic/heldout",
+    "data/tropic/predictions_heldout.json"
+   ],
+   "results": [
+    "results/tropic/evaluation.json",
+    "results/tropic/configurations.csv",
+    "results/tropic/gains.csv",
+    "results/tropic/crossovers.csv"
+   ],
+   "script": "tropic/evaluate.py",
+   "command": "python -m tropic.evaluate && python -m tropic.tables",
+   "kind": "measured",
+   "validation": "pass"
+  },
+  "v1.mixbias": {
+   "value": "10.0",
+   "used_in": [
+    "negative_v1.tex"
+   ],
+   "raw_data": [
+    "data/tropic/calibration",
+    "data/tropic/heldout",
+    "data/tropic/predictions_heldout.json"
+   ],
+   "results": [
+    "results/tropic/evaluation.json",
+    "results/tropic/configurations.csv",
+    "results/tropic/gains.csv",
+    "results/tropic/crossovers.csv"
+   ],
+   "script": "tropic/evaluate.py",
+   "command": "python -m tropic.evaluate && python -m tropic.tables",
+   "kind": "measured",
+   "validation": "pass"
+  },
+  "v1.durmax": {
+   "value": "44",
+   "used_in": [
+    "TROPIC_Research_Defense.tex",
+    "negative_v1.tex"
+   ],
+   "raw_data": [
+    "data/tropic/calibration",
+    "data/tropic/heldout",
+    "data/tropic/predictions_heldout.json"
+   ],
+   "results": [
+    "results/tropic/evaluation.json",
+    "results/tropic/configurations.csv",
+    "results/tropic/gains.csv",
+    "results/tropic/crossovers.csv"
+   ],
+   "script": "tropic/evaluate.py",
+   "command": "python -m tropic.evaluate && python -m tropic.tables",
+   "kind": "measured",
+   "validation": "pass"
+  },
+  "v1.memmax": {
+   "value": "20",
+   "used_in": [
+    "negative_v1.tex"
+   ],
+   "raw_data": [
+    "data/tropic/calibration",
+    "data/tropic/heldout",
+    "data/tropic/predictions_heldout.json"
+   ],
+   "results": [
+    "results/tropic/evaluation.json",
+    "results/tropic/configurations.csv",
+    "results/tropic/gains.csv",
+    "results/tropic/crossovers.csv"
+   ],
+   "script": "tropic/evaluate.py",
+   "command": "python -m tropic.evaluate && python -m tropic.tables",
+   "kind": "measured",
+   "validation": "pass"
+  },
+  "w.0": {
+   "value": "5.71",
+   "used_in": [
+    "TROPIC_Research_Defense.tex",
+    "method.tex"
+   ],
+   "raw_data": [
+    "data/tropic/heldout"
+   ],
+   "results": [
+    "results/tropic/evaluation.json"
+   ],
+   "script": "tropic/evaluate.py",
+   "command": "python -m tropic.evaluate && python -m tropic.tables",
+   "kind": "measured",
+   "validation": "pass"
+  },
+  "w.0_ci": {
+   "value": "2.35--13.90",
+   "used_in": [
+    "TROPIC_Research_Defense.tex",
+    "method.tex"
+   ],
+   "raw_data": [
+    "data/tropic/heldout"
+   ],
+   "results": [
+    "results/tropic/evaluation.json"
+   ],
+   "script": "tropic/evaluate.py",
+   "command": "python -m tropic.evaluate && python -m tropic.tables",
+   "kind": "measured",
+   "validation": "pass"
+  },
+  "w.1e8": {
+   "value": "1.00",
+   "used_in": [
+    "method.tex"
+   ],
+   "raw_data": [
+    "data/tropic/heldout"
+   ],
+   "results": [
+    "results/tropic/evaluation.json"
+   ],
+   "script": "tropic/evaluate.py",
+   "command": "python -m tropic.evaluate && python -m tropic.tables",
+   "kind": "measured",
+   "validation": "pass"
+  },
+  "w.1e8_ci": {
+   "value": "0.98--1.01",
+   "used_in": [
+    "method.tex"
+   ],
+   "raw_data": [
+    "data/tropic/heldout"
+   ],
+   "results": [
+    "results/tropic/evaluation.json"
+   ],
+   "script": "tropic/evaluate.py",
+   "command": "python -m tropic.evaluate && python -m tropic.tables",
+   "kind": "measured",
+   "validation": "pass"
+  },
+  "w.1e9": {
+   "value": "1.47",
+   "used_in": [
+    "TROPIC_Research_Defense.tex",
+    "method.tex"
+   ],
+   "raw_data": [
+    "data/tropic/heldout"
+   ],
+   "results": [
+    "results/tropic/evaluation.json"
+   ],
+   "script": "tropic/evaluate.py",
+   "command": "python -m tropic.evaluate && python -m tropic.tables",
+   "kind": "measured",
+   "validation": "pass"
+  },
+  "w.1e9_ci": {
+   "value": "1.06--2.03",
+   "used_in": [
+    "method.tex"
+   ],
+   "raw_data": [
+    "data/tropic/heldout"
+   ],
+   "results": [
+    "results/tropic/evaluation.json"
+   ],
+   "script": "tropic/evaluate.py",
+   "command": "python -m tropic.evaluate && python -m tropic.tables",
+   "kind": "measured",
+   "validation": "pass"
+  },
+  "f.processes": {
+   "value": "8",
+   "used_in": [
+    "method.tex"
+   ],
+   "raw_data": [
+    "data/tropic/factorial"
+   ],
+   "results": [
+    "results/tropic/factorial.json"
+   ],
+   "script": "tropic/factorial.py",
+   "command": "python -m tropic.factorial && python -m tropic.tables",
+   "kind": "measured",
+   "validation": "pass"
+  },
+  "f.total22": {
+   "value": "2.48",
+   "used_in": [
+    "TROPIC_Research_Defense.tex",
+    "method.tex",
+    "weekly.tex"
+   ],
+   "raw_data": [
+    "data/tropic/factorial"
+   ],
+   "results": [
+    "results/tropic/factorial.json"
+   ],
+   "script": "tropic/factorial.py",
+   "command": "python -m tropic.factorial && python -m tropic.tables",
+   "kind": "measured",
+   "validation": "pass"
+  },
+  "f.total22_ci": {
+   "value": "1.54--4.00",
+   "used_in": [
+    "TROPIC_Research_Defense.tex",
+    "method.tex"
+   ],
+   "raw_data": [
+    "data/tropic/factorial"
+   ],
+   "results": [
+    "results/tropic/factorial.json"
+   ],
+   "script": "tropic/factorial.py",
+   "command": "python -m tropic.factorial && python -m tropic.tables",
+   "kind": "measured",
+   "validation": "pass"
+  },
+  "f.library32": {
+   "value": "2.55",
+   "used_in": [
+    "method.tex"
+   ],
+   "raw_data": [
+    "data/tropic/factorial"
+   ],
+   "results": [
+    "results/tropic/factorial.json"
+   ],
+   "script": "tropic/factorial.py",
+   "command": "python -m tropic.factorial && python -m tropic.tables",
+   "kind": "measured",
+   "validation": "pass"
+  },
+  "f.library32_ci": {
+   "value": "1.72--3.79",
+   "used_in": [
+    "method.tex"
+   ],
+   "raw_data": [
+    "data/tropic/factorial"
+   ],
+   "results": [
+    "results/tropic/factorial.json"
+   ],
+   "script": "tropic/factorial.py",
+   "command": "python -m tropic.factorial && python -m tropic.tables",
+   "kind": "measured",
+   "validation": "pass"
+  },
+  "f.library4096": {
+   "value": "1.58",
+   "used_in": [
+    "method.tex"
+   ],
+   "raw_data": [
+    "data/tropic/factorial"
+   ],
+   "results": [
+    "results/tropic/factorial.json"
+   ],
+   "script": "tropic/factorial.py",
+   "command": "python -m tropic.factorial && python -m tropic.tables",
+   "kind": "measured",
+   "validation": "pass"
+  },
+  "f.structure": {
+   "value": "1.99",
+   "used_in": [
+    "TROPIC_Research_Defense.tex",
+    "method.tex"
+   ],
+   "raw_data": [
+    "data/tropic/factorial"
+   ],
+   "results": [
+    "results/tropic/factorial.json"
+   ],
+   "script": "tropic/factorial.py",
+   "command": "python -m tropic.factorial && python -m tropic.tables",
+   "kind": "measured",
+   "validation": "pass"
+  },
+  "f.placement": {
+   "value": "2.04",
+   "used_in": [
+    "TROPIC_Research_Defense.tex",
+    "method.tex"
+   ],
+   "raw_data": [
+    "data/tropic/factorial"
+   ],
+   "results": [
+    "results/tropic/factorial.json"
+   ],
+   "script": "tropic/factorial.py",
+   "command": "python -m tropic.factorial && python -m tropic.tables",
+   "kind": "measured",
+   "validation": "pass"
+  },
+  "f.inputs": {
+   "value": "0.84",
+   "used_in": [
+    "method.tex"
+   ],
+   "raw_data": [
+    "data/tropic/factorial"
+   ],
+   "results": [
+    "results/tropic/factorial.json"
+   ],
+   "script": "tropic/factorial.py",
+   "command": "python -m tropic.factorial && python -m tropic.tables",
+   "kind": "measured",
+   "validation": "pass"
+  },
+  "f.throttling": {
+   "value": "0.96",
+   "used_in": [
+    "method.tex"
+   ],
+   "raw_data": [
+    "data/tropic/factorial"
+   ],
+   "results": [
+    "results/tropic/factorial.json"
+   ],
+   "script": "tropic/factorial.py",
+   "command": "python -m tropic.factorial && python -m tropic.tables",
+   "kind": "measured",
+   "validation": "pass"
+  },
+  "f.structure_ci": {
+   "value": "1.69--2.33",
+   "used_in": [
+    "method.tex"
+   ],
+   "raw_data": [
+    "data/tropic/factorial"
+   ],
+   "results": [
+    "results/tropic/factorial.json"
+   ],
+   "script": "tropic/factorial.py",
+   "command": "python -m tropic.factorial && python -m tropic.tables",
+   "kind": "measured",
+   "validation": "pass"
+  },
+  "f.placement_ci": {
+   "value": "1.83--2.27",
+   "used_in": [
+    "method.tex"
+   ],
+   "raw_data": [
+    "data/tropic/factorial"
+   ],
+   "results": [
+    "results/tropic/factorial.json"
+   ],
+   "script": "tropic/factorial.py",
+   "command": "python -m tropic.factorial && python -m tropic.tables",
+   "kind": "measured",
+   "validation": "pass"
+  },
+  "f.inputs_ci": {
+   "value": "0.77--0.93",
+   "used_in": [
+    "method.tex"
+   ],
+   "raw_data": [
+    "data/tropic/factorial"
+   ],
+   "results": [
+    "results/tropic/factorial.json"
+   ],
+   "script": "tropic/factorial.py",
+   "command": "python -m tropic.factorial && python -m tropic.tables",
+   "kind": "measured",
+   "validation": "pass"
+  },
+  "f.throttling_ci": {
+   "value": "0.85--1.09",
+   "used_in": [
+    "method.tex"
+   ],
+   "raw_data": [
+    "data/tropic/factorial"
+   ],
+   "results": [
+    "results/tropic/factorial.json"
+   ],
+   "script": "tropic/factorial.py",
+   "command": "python -m tropic.factorial && python -m tropic.tables",
+   "kind": "measured",
+   "validation": "pass"
+  },
+  "drift.first": {
+   "value": "39",
+   "used_in": [
+    "intro.tex",
+    "negative_v1.tex"
+   ],
+   "raw_data": [
+    "data/tropic/drift"
+   ],
+   "results": [
+    "data/tropic/drift"
+   ],
+   "script": "tropic/tables.py",
+   "command": "python -m tropic.tables && python -m tropic.tables",
+   "kind": "measured",
+   "validation": "read directly from raw text"
+  },
+  "drift.last": {
+   "value": "79",
+   "used_in": [
+    "intro.tex",
+    "negative_v1.tex"
+   ],
+   "raw_data": [
+    "data/tropic/drift"
+   ],
+   "results": [
+    "data/tropic/drift"
+   ],
+   "script": "tropic/tables.py",
+   "command": "python -m tropic.tables && python -m tropic.tables",
+   "kind": "measured",
+   "validation": "read directly from raw text"
+  },
+  "drift.pmin": {
+   "value": "1.5",
+   "used_in": [
+    "TROPIC_Research_Defense.tex",
+    "abstract.tex",
+    "intro.tex",
+    "negative_v1.tex"
+   ],
+   "raw_data": [
+    "data/tropic/drift"
+   ],
+   "results": [
+    "data/tropic/drift"
+   ],
+   "script": "tropic/tables.py",
+   "command": "python -m tropic.tables && python -m tropic.tables",
+   "kind": "measured",
+   "validation": "read directly from raw text"
+  },
+  "drift.pmax": {
+   "value": "2.3",
+   "used_in": [
+    "TROPIC_Research_Defense.tex",
+    "abstract.tex",
+    "intro.tex",
+    "negative_v1.tex"
+   ],
+   "raw_data": [
+    "data/tropic/drift"
+   ],
+   "results": [
+    "data/tropic/drift"
+   ],
+   "script": "tropic/tables.py",
+   "command": "python -m tropic.tables && python -m tropic.tables",
+   "kind": "measured",
+   "validation": "read directly from raw text"
+  },
+  "drift.emax": {
+   "value": "2.4",
+   "used_in": [
+    "negative_v1.tex"
+   ],
+   "raw_data": [
+    "data/tropic/drift"
+   ],
+   "results": [
+    "data/tropic/drift"
+   ],
+   "script": "tropic/tables.py",
+   "command": "python -m tropic.tables && python -m tropic.tables",
+   "kind": "measured",
+   "validation": "read directly from raw text"
+  },
+  "drift.emin": {
+   "value": "1.2",
+   "used_in": [
+    "negative_v1.tex"
+   ],
+   "raw_data": [
+    "data/tropic/drift"
+   ],
+   "results": [
+    "data/tropic/drift"
+   ],
+   "script": "tropic/tables.py",
+   "command": "python -m tropic.tables && python -m tropic.tables",
+   "kind": "measured",
+   "validation": "read directly from raw text"
+  },
+  "v2.probes": {
+   "value": "102",
+   "used_in": [
+    "abstract.tex",
+    "intro.tex",
+    "method.tex",
+    "model.tex",
+    "results_v2.tex",
+    "weekly.tex"
+   ],
+   "raw_data": [
+    "data/tropic/training",
+    "data/tropic/evaluation",
+    "data/tropic/design_v2.json"
+   ],
+   "results": [
+    "results/tropic/v2_evaluation_verdicts.json",
+    "results/tropic/v2_evaluation_summary.csv"
+   ],
+   "script": "tropic/evaluate_v2.py",
+   "command": "python -m tropic.evaluate_v2 score evaluation && python -m tropic.tables",
+   "kind": "measured",
+   "validation": "pass"
+  },
+  "v2.cells": {
+   "value": "124",
+   "used_in": [
+    "model.tex"
+   ],
+   "raw_data": [
+    "data/tropic/training",
+    "data/tropic/evaluation",
+    "data/tropic/design_v2.json"
+   ],
+   "results": [
+    "results/tropic/v2_evaluation_verdicts.json",
+    "results/tropic/v2_evaluation_summary.csv"
+   ],
+   "script": "tropic/evaluate_v2.py",
+   "command": "python -m tropic.evaluate_v2 score evaluation && python -m tropic.tables",
+   "kind": "measured",
+   "validation": "pass"
+  },
+  "v2.epochs": {
+   "value": "54",
+   "used_in": [
+    "method.tex",
+    "results_v2.tex"
+   ],
+   "raw_data": [
+    "data/tropic/training",
+    "data/tropic/evaluation",
+    "data/tropic/design_v2.json"
+   ],
+   "results": [
+    "results/tropic/v2_evaluation_verdicts.json",
+    "results/tropic/v2_evaluation_summary.csv"
+   ],
+   "script": "tropic/evaluate_v2.py",
+   "command": "python -m tropic.evaluate_v2 score evaluation && python -m tropic.tables",
+   "kind": "measured",
+   "validation": "pass"
+  },
+  "v2.runs": {
+   "value": "432",
+   "used_in": [
+    "method.tex",
+    "results_v2.tex"
+   ],
+   "raw_data": [
+    "data/tropic/training",
+    "data/tropic/evaluation",
+    "data/tropic/design_v2.json"
+   ],
+   "results": [
+    "results/tropic/v2_evaluation_verdicts.json",
+    "results/tropic/v2_evaluation_summary.csv"
+   ],
+   "script": "tropic/evaluate_v2.py",
+   "command": "python -m tropic.evaluate_v2 score evaluation && python -m tropic.tables",
+   "kind": "measured",
+   "validation": "pass"
+  },
+  "v2.p4": {
+   "value": "4.3",
+   "used_in": [
+    "TROPIC_Research_Defense.tex",
+    "abstract.tex",
+    "intro.tex",
+    "results_v2.tex",
+    "weekly.tex"
+   ],
+   "raw_data": [
+    "data/tropic/training",
+    "data/tropic/evaluation",
+    "data/tropic/design_v2.json"
+   ],
+   "results": [
+    "results/tropic/v2_evaluation_verdicts.json",
+    "results/tropic/v2_evaluation_summary.csv"
+   ],
+   "script": "tropic/evaluate_v2.py",
+   "command": "python -m tropic.evaluate_v2 score evaluation && python -m tropic.tables",
+   "kind": "measured",
+   "validation": "pass"
+  },
+  "v2.full": {
+   "value": "3.6",
+   "used_in": [
+    "TROPIC_Research_Defense.tex",
+    "abstract.tex",
+    "intro.tex",
+    "results_v2.tex",
+    "weekly.tex"
+   ],
+   "raw_data": [
+    "data/tropic/training",
+    "data/tropic/evaluation",
+    "data/tropic/design_v2.json"
+   ],
+   "results": [
+    "results/tropic/v2_evaluation_verdicts.json",
+    "results/tropic/v2_evaluation_summary.csv"
+   ],
+   "script": "tropic/evaluate_v2.py",
+   "command": "python -m tropic.evaluate_v2 score evaluation && python -m tropic.tables",
+   "kind": "measured",
+   "validation": "pass"
+  },
+  "v2.v1": {
+   "value": "7.1",
+   "used_in": [
+    "abstract.tex",
+    "intro.tex"
+   ],
+   "raw_data": [
+    "data/tropic/training",
+    "data/tropic/evaluation",
+    "data/tropic/design_v2.json"
+   ],
+   "results": [
+    "results/tropic/v2_evaluation_verdicts.json",
+    "results/tropic/v2_evaluation_summary.csv"
+   ],
+   "script": "tropic/evaluate_v2.py",
+   "command": "python -m tropic.evaluate_v2 score evaluation && python -m tropic.tables",
+   "kind": "measured",
+   "validation": "pass"
+  },
+  "v2.warm": {
+   "value": "8.0",
+   "used_in": [
+    "results_v2.tex"
+   ],
+   "raw_data": [
+    "data/tropic/training",
+    "data/tropic/evaluation",
+    "data/tropic/design_v2.json"
+   ],
+   "results": [
+    "results/tropic/v2_evaluation_verdicts.json",
+    "results/tropic/v2_evaluation_summary.csv"
+   ],
+   "script": "tropic/evaluate_v2.py",
+   "command": "python -m tropic.evaluate_v2 score evaluation && python -m tropic.tables",
+   "kind": "measured",
+   "validation": "pass"
+  },
+  "v2.cost4": {
+   "value": "0.31",
+   "used_in": [
+    "intro.tex",
+    "results_v2.tex"
+   ],
+   "raw_data": [
+    "data/tropic/training",
+    "data/tropic/evaluation",
+    "data/tropic/design_v2.json"
+   ],
+   "results": [
+    "results/tropic/v2_evaluation_verdicts.json",
+    "results/tropic/v2_evaluation_summary.csv"
+   ],
+   "script": "tropic/evaluate_v2.py",
+   "command": "python -m tropic.evaluate_v2 score evaluation && python -m tropic.tables",
+   "kind": "measured",
+   "validation": "pass"
+  },
+  "v2.costfull": {
+   "value": "9.4",
+   "used_in": [
+    "intro.tex"
+   ],
+   "raw_data": [
+    "data/tropic/training",
+    "data/tropic/evaluation",
+    "data/tropic/design_v2.json"
+   ],
+   "results": [
+    "results/tropic/v2_evaluation_verdicts.json",
+    "results/tropic/v2_evaluation_summary.csv"
+   ],
+   "script": "tropic/evaluate_v2.py",
+   "command": "python -m tropic.evaluate_v2 score evaluation && python -m tropic.tables",
+   "kind": "measured",
+   "validation": "pass"
+  },
+  "v2.costshare": {
+   "value": "3.3",
+   "used_in": [
+    "TROPIC_Research_Defense.tex",
+    "abstract.tex",
+    "results_v2.tex"
+   ],
+   "raw_data": [
+    "data/tropic/training",
+    "data/tropic/evaluation",
+    "data/tropic/design_v2.json"
+   ],
+   "results": [
+    "results/tropic/v2_evaluation_verdicts.json",
+    "results/tropic/v2_evaluation_summary.csv"
+   ],
+   "script": "tropic/evaluate_v2.py",
+   "command": "python -m tropic.evaluate_v2 score evaluation && python -m tropic.tables",
+   "kind": "measured",
+   "validation": "pass"
+  },
+  "v2.rest": {
+   "value": "98",
+   "used_in": [
+    "results_v2.tex"
+   ],
+   "raw_data": [
+    "data/tropic/training",
+    "data/tropic/evaluation",
+    "data/tropic/design_v2.json"
+   ],
+   "results": [
+    "results/tropic/v2_evaluation_verdicts.json",
+    "results/tropic/v2_evaluation_summary.csv"
+   ],
+   "script": "tropic/evaluate_v2.py",
+   "command": "python -m tropic.evaluate_v2 score evaluation && python -m tropic.tables",
+   "kind": "measured",
+   "validation": "pass"
+  },
+  "v2.h5": {
+   "value": "0.7",
+   "used_in": [
+    "TROPIC_Research_Defense.tex",
+    "results_v2.tex"
+   ],
+   "raw_data": [
+    "data/tropic/training",
+    "data/tropic/evaluation",
+    "data/tropic/design_v2.json"
+   ],
+   "results": [
+    "results/tropic/v2_evaluation_verdicts.json",
+    "results/tropic/v2_evaluation_summary.csv"
+   ],
+   "script": "tropic/evaluate_v2.py",
+   "command": "python -m tropic.evaluate_v2 score evaluation && python -m tropic.tables",
+   "kind": "measured",
+   "validation": "pass"
+  },
+  "v2.h5_ci": {
+   "value": "0.2--1.5",
+   "used_in": [
+    "results_v2.tex"
+   ],
+   "raw_data": [
+    "data/tropic/training",
+    "data/tropic/evaluation",
+    "data/tropic/design_v2.json"
+   ],
+   "results": [
+    "results/tropic/v2_evaluation_verdicts.json",
+    "results/tropic/v2_evaluation_summary.csv"
+   ],
+   "script": "tropic/evaluate_v2.py",
+   "command": "python -m tropic.evaluate_v2 score evaluation && python -m tropic.tables",
+   "kind": "measured",
+   "validation": "pass"
+  },
+  "v2.h6": {
+   "value": "21.3",
+   "used_in": [
+    "results_v2.tex"
+   ],
+   "raw_data": [
+    "data/tropic/training",
+    "data/tropic/evaluation",
+    "data/tropic/design_v2.json"
+   ],
+   "results": [
+    "results/tropic/v2_evaluation_verdicts.json",
+    "results/tropic/v2_evaluation_summary.csv"
+   ],
+   "script": "tropic/evaluate_v2.py",
+   "command": "python -m tropic.evaluate_v2 score evaluation && python -m tropic.tables",
+   "kind": "measured",
+   "validation": "pass"
+  },
+  "v2.h6_ci": {
+   "value": "13.8--29.4",
+   "used_in": [
+    "results_v2.tex"
+   ],
+   "raw_data": [
+    "data/tropic/training",
+    "data/tropic/evaluation",
+    "data/tropic/design_v2.json"
+   ],
+   "results": [
+    "results/tropic/v2_evaluation_verdicts.json",
+    "results/tropic/v2_evaluation_summary.csv"
+   ],
+   "script": "tropic/evaluate_v2.py",
+   "command": "python -m tropic.evaluate_v2 score evaluation && python -m tropic.tables",
+   "kind": "measured",
+   "validation": "pass"
+  },
+  "v2.h7": {
+   "value": "4 of 6",
+   "used_in": [
+    "results_v2.tex"
+   ],
+   "raw_data": [
+    "data/tropic/training",
+    "data/tropic/evaluation",
+    "data/tropic/design_v2.json"
+   ],
+   "results": [
+    "results/tropic/v2_evaluation_verdicts.json",
+    "results/tropic/v2_evaluation_summary.csv"
+   ],
+   "script": "tropic/evaluate_v2.py",
+   "command": "python -m tropic.evaluate_v2 score evaluation && python -m tropic.tables",
+   "kind": "measured",
+   "validation": "pass"
+  },
+  "v2.h8": {
+   "value": "0.1",
+   "used_in": [
+    "TROPIC_Research_Defense.tex",
+    "results_v2.tex"
+   ],
+   "raw_data": [
+    "data/tropic/training",
+    "data/tropic/evaluation",
+    "data/tropic/design_v2.json"
+   ],
+   "results": [
+    "results/tropic/v2_evaluation_verdicts.json",
+    "results/tropic/v2_evaluation_summary.csv"
+   ],
+   "script": "tropic/evaluate_v2.py",
+   "command": "python -m tropic.evaluate_v2 score evaluation && python -m tropic.tables",
+   "kind": "measured",
+   "validation": "pass"
+  },
+  "v2.h8_ci": {
+   "value": "$-$0.7 to 1.0",
+   "used_in": [
+    "TROPIC_Research_Defense.tex",
+    "results_v2.tex"
+   ],
+   "raw_data": [
+    "data/tropic/training",
+    "data/tropic/evaluation",
+    "data/tropic/design_v2.json"
+   ],
+   "results": [
+    "results/tropic/v2_evaluation_verdicts.json",
+    "results/tropic/v2_evaluation_summary.csv"
+   ],
+   "script": "tropic/evaluate_v2.py",
+   "command": "python -m tropic.evaluate_v2 score evaluation && python -m tropic.tables",
+   "kind": "measured",
+   "validation": "pass"
+  },
+  "v2.H5": {
+   "value": "supported",
+   "used_in": [
+    "results_v2.tex"
+   ],
+   "raw_data": [
+    "data/tropic/training",
+    "data/tropic/evaluation",
+    "data/tropic/design_v2.json"
+   ],
+   "results": [
+    "results/tropic/v2_evaluation_verdicts.json",
+    "results/tropic/v2_evaluation_summary.csv"
+   ],
+   "script": "tropic/evaluate_v2.py",
+   "command": "python -m tropic.evaluate_v2 score evaluation && python -m tropic.tables",
+   "kind": "measured",
+   "validation": "pass"
+  },
+  "v2.H6": {
+   "value": "supported",
+   "used_in": [
+    "results_v2.tex"
+   ],
+   "raw_data": [
+    "data/tropic/training",
+    "data/tropic/evaluation",
+    "data/tropic/design_v2.json"
+   ],
+   "results": [
+    "results/tropic/v2_evaluation_verdicts.json",
+    "results/tropic/v2_evaluation_summary.csv"
+   ],
+   "script": "tropic/evaluate_v2.py",
+   "command": "python -m tropic.evaluate_v2 score evaluation && python -m tropic.tables",
+   "kind": "measured",
+   "validation": "pass"
+  },
+  "v2.H7": {
+   "value": "partly supported",
+   "used_in": [
+    "results_v2.tex"
+   ],
+   "raw_data": [
+    "data/tropic/training",
+    "data/tropic/evaluation",
+    "data/tropic/design_v2.json"
+   ],
+   "results": [
+    "results/tropic/v2_evaluation_verdicts.json",
+    "results/tropic/v2_evaluation_summary.csv"
+   ],
+   "script": "tropic/evaluate_v2.py",
+   "command": "python -m tropic.evaluate_v2 score evaluation && python -m tropic.tables",
+   "kind": "measured",
+   "validation": "pass"
+  },
+  "v2.H8": {
+   "value": "not supported",
+   "used_in": [
+    "results_v2.tex"
+   ],
+   "raw_data": [
+    "data/tropic/training",
+    "data/tropic/evaluation",
+    "data/tropic/design_v2.json"
+   ],
+   "results": [
+    "results/tropic/v2_evaluation_verdicts.json",
+    "results/tropic/v2_evaluation_summary.csv"
+   ],
+   "script": "tropic/evaluate_v2.py",
+   "command": "python -m tropic.evaluate_v2 score evaluation && python -m tropic.tables",
+   "kind": "measured",
+   "validation": "pass"
+  },
+  "v2.H9": {
+   "value": "supported",
+   "used_in": [
+    "results_v2.tex"
+   ],
+   "raw_data": [
+    "data/tropic/training",
+    "data/tropic/evaluation",
+    "data/tropic/design_v2.json"
+   ],
+   "results": [
+    "results/tropic/v2_evaluation_verdicts.json",
+    "results/tropic/v2_evaluation_summary.csv"
+   ],
+   "script": "tropic/evaluate_v2.py",
+   "command": "python -m tropic.evaluate_v2 score evaluation && python -m tropic.tables",
+   "kind": "measured",
+   "validation": "pass"
+  },
+  "v2.H10": {
+   "value": "supported",
+   "used_in": [
+    "results_v2.tex"
+   ],
+   "raw_data": [
+    "data/tropic/training",
+    "data/tropic/evaluation",
+    "data/tropic/design_v2.json"
+   ],
+   "results": [
+    "results/tropic/v2_evaluation_verdicts.json",
+    "results/tropic/v2_evaluation_summary.csv"
+   ],
+   "script": "tropic/evaluate_v2.py",
+   "command": "python -m tropic.evaluate_v2 score evaluation && python -m tropic.tables",
+   "kind": "measured",
+   "validation": "pass"
+  },
+  "v2.beaten": {
+   "value": "stage-blind optimal design, relevance ranking, forward selection on data and random choice",
+   "used_in": [
+    "results_v2.tex"
+   ],
+   "raw_data": [
+    "data/tropic/training",
+    "data/tropic/evaluation",
+    "data/tropic/design_v2.json"
+   ],
+   "results": [
+    "results/tropic/v2_evaluation_verdicts.json",
+    "results/tropic/v2_evaluation_summary.csv"
+   ],
+   "script": "tropic/evaluate_v2.py",
+   "command": "python -m tropic.evaluate_v2 score evaluation && python -m tropic.tables",
+   "kind": "measured",
+   "validation": "pass"
+  },
+  "v2.acc4": {
+   "value": "96.9",
+   "used_in": [
+    "results_v2.tex"
+   ],
+   "raw_data": [
+    "data/tropic/training",
+    "data/tropic/evaluation",
+    "data/tropic/design_v2.json"
+   ],
+   "results": [
+    "results/tropic/v2_evaluation_verdicts.json",
+    "results/tropic/v2_evaluation_summary.csv"
+   ],
+   "script": "tropic/evaluate_v2.py",
+   "command": "python -m tropic.evaluate_v2 score evaluation && python -m tropic.tables",
+   "kind": "measured",
+   "validation": "pass"
+  },
+  "v2.accfull": {
+   "value": "96.9",
+   "used_in": [
+    "results_v2.tex"
+   ],
+   "raw_data": [
+    "data/tropic/training",
+    "data/tropic/evaluation",
+    "data/tropic/design_v2.json"
+   ],
+   "results": [
+    "results/tropic/v2_evaluation_verdicts.json",
+    "results/tropic/v2_evaluation_summary.csv"
+   ],
+   "script": "tropic/evaluate_v2.py",
+   "command": "python -m tropic.evaluate_v2 score evaluation && python -m tropic.tables",
+   "kind": "measured",
+   "validation": "pass"
+  },
+  "v2.nomeas": {
+   "value": "15.1",
+   "used_in": [
+    "results_v2.tex"
+   ],
+   "raw_data": [
+    "data/tropic/training",
+    "data/tropic/evaluation",
+    "data/tropic/design_v2.json"
+   ],
+   "results": [
+    "results/tropic/v2_evaluation_verdicts.json",
+    "results/tropic/v2_evaluation_summary.csv"
+   ],
+   "script": "tropic/evaluate_v2.py",
+   "command": "python -m tropic.evaluate_v2 score evaluation && python -m tropic.tables",
+   "kind": "measured",
+   "validation": "pass"
+  },
+  "v2.nomeas_ci": {
+   "value": "10.0--20.3",
+   "used_in": [
+    "results_v2.tex"
+   ],
+   "raw_data": [
+    "data/tropic/training",
+    "data/tropic/evaluation",
+    "data/tropic/design_v2.json"
+   ],
+   "results": [
+    "results/tropic/v2_evaluation_verdicts.json",
+    "results/tropic/v2_evaluation_summary.csv"
+   ],
+   "script": "tropic/evaluate_v2.py",
+   "command": "python -m tropic.evaluate_v2 score evaluation && python -m tropic.tables",
+   "kind": "measured",
+   "validation": "pass"
+  },
+  "v2.rand4": {
+   "value": "5.0",
+   "used_in": [
+    "results_v2.tex"
+   ],
+   "raw_data": [
+    "data/tropic/training",
+    "data/tropic/evaluation",
+    "data/tropic/design_v2.json"
+   ],
+   "results": [
+    "results/tropic/v2_evaluation_verdicts.json",
+    "results/tropic/v2_evaluation_summary.csv"
+   ],
+   "script": "tropic/evaluate_v2.py",
+   "command": "python -m tropic.evaluate_v2 score evaluation && python -m tropic.tables",
+   "kind": "measured",
+   "validation": "pass"
+  },
+  "v2.rand8": {
+   "value": "4.4",
+   "used_in": [
+    "results_v2.tex"
+   ],
+   "raw_data": [
+    "data/tropic/training",
+    "data/tropic/evaluation",
+    "data/tropic/design_v2.json"
+   ],
+   "results": [
+    "results/tropic/v2_evaluation_verdicts.json",
+    "results/tropic/v2_evaluation_summary.csv"
+   ],
+   "script": "tropic/evaluate_v2.py",
+   "command": "python -m tropic.evaluate_v2 score evaluation && python -m tropic.tables",
+   "kind": "measured",
+   "validation": "pass"
+  },
+  "v2.qj": {
+   "value": "3.3",
+   "used_in": [
+    "results_v2.tex"
+   ],
+   "raw_data": [
+    "data/tropic/training",
+    "data/tropic/evaluation",
+    "data/tropic/design_v2.json"
+   ],
+   "results": [
+    "results/tropic/v2_evaluation_verdicts.json",
+    "results/tropic/v2_evaluation_summary.csv"
+   ],
+   "script": "tropic/evaluate_v2.py",
+   "command": "python -m tropic.evaluate_v2 score evaluation && python -m tropic.tables",
+   "kind": "measured",
+   "validation": "pass"
+  },
+  "v2.sent": {
+   "value": "4.5",
+   "used_in": [
+    "results_v2.tex"
+   ],
+   "raw_data": [
+    "data/tropic/training",
+    "data/tropic/evaluation",
+    "data/tropic/design_v2.json"
+   ],
+   "results": [
+    "results/tropic/v2_evaluation_verdicts.json",
+    "results/tropic/v2_evaluation_summary.csv"
+   ],
+   "script": "tropic/evaluate_v2.py",
+   "command": "python -m tropic.evaluate_v2 score evaluation && python -m tropic.tables",
+   "kind": "measured",
+   "validation": "pass"
+  },
+  "v2.sentrate": {
+   "value": "43",
+   "used_in": [
+    "results_v2.tex"
+   ],
+   "raw_data": [
+    "data/tropic/training",
+    "data/tropic/evaluation",
+    "data/tropic/design_v2.json"
+   ],
+   "results": [
+    "results/tropic/v2_evaluation_verdicts.json",
+    "results/tropic/v2_evaluation_summary.csv"
+   ],
+   "script": "tropic/evaluate_v2.py",
+   "command": "python -m tropic.evaluate_v2 score evaluation && python -m tropic.tables",
+   "kind": "measured",
+   "validation": "pass"
+  },
+  "v2.sentcost": {
+   "value": "0.21",
+   "used_in": [
+    "results_v2.tex"
+   ],
+   "raw_data": [
+    "data/tropic/training",
+    "data/tropic/evaluation",
+    "data/tropic/design_v2.json"
+   ],
+   "results": [
+    "results/tropic/v2_evaluation_verdicts.json",
+    "results/tropic/v2_evaluation_summary.csv"
+   ],
+   "script": "tropic/evaluate_v2.py",
+   "command": "python -m tropic.evaluate_v2 score evaluation && python -m tropic.tables",
+   "kind": "measured",
+   "validation": "pass"
+  },
+  "v2.sentp90": {
+   "value": "16",
+   "used_in": [
+    "results_v2.tex"
+   ],
+   "raw_data": [
+    "data/tropic/training",
+    "data/tropic/evaluation",
+    "data/tropic/design_v2.json"
+   ],
+   "results": [
+    "results/tropic/v2_evaluation_verdicts.json",
+    "results/tropic/v2_evaluation_summary.csv"
+   ],
+   "script": "tropic/evaluate_v2.py",
+   "command": "python -m tropic.evaluate_v2 score evaluation && python -m tropic.tables",
+   "kind": "measured",
+   "validation": "pass"
+  },
+  "v2.thirdp90": {
+   "value": "46",
+   "used_in": [
+    "results_v2.tex"
+   ],
+   "raw_data": [
+    "data/tropic/training",
+    "data/tropic/evaluation",
+    "data/tropic/design_v2.json"
+   ],
+   "results": [
+    "results/tropic/v2_evaluation_verdicts.json",
+    "results/tropic/v2_evaluation_summary.csv"
+   ],
+   "script": "tropic/evaluate_v2.py",
+   "command": "python -m tropic.evaluate_v2 score evaluation && python -m tropic.tables",
+   "kind": "measured",
+   "validation": "pass"
+  },
+  "v2.tsel": {
+   "value": "0.1",
+   "used_in": [
+    "results_v2.tex"
+   ],
+   "raw_data": [
+    "data/tropic/training",
+    "data/tropic/evaluation",
+    "data/tropic/design_v2.json"
+   ],
+   "results": [
+    "results/tropic/v2_evaluation_verdicts.json",
+    "results/tropic/v2_evaluation_summary.csv"
+   ],
+   "script": "tropic/evaluate_v2.py",
+   "command": "python -m tropic.evaluate_v2 score evaluation && python -m tropic.tables",
+   "kind": "measured",
+   "validation": "pass"
+  },
+  "v2.texact": {
+   "value": "11",
+   "used_in": [
+    "results_v2.tex"
+   ],
+   "raw_data": [
+    "data/tropic/training",
+    "data/tropic/evaluation",
+    "data/tropic/design_v2.json"
+   ],
+   "results": [
+    "results/tropic/v2_evaluation_verdicts.json",
+    "results/tropic/v2_evaluation_summary.csv"
+   ],
+   "script": "tropic/evaluate_v2.py",
+   "command": "python -m tropic.evaluate_v2 score evaluation && python -m tropic.tables",
+   "kind": "measured",
+   "validation": "pass"
+  },
+  "v2.exactgain": {
+   "value": "2",
+   "used_in": [
+    "results_v2.tex"
+   ],
+   "raw_data": [
+    "data/tropic/training",
+    "data/tropic/evaluation",
+    "data/tropic/design_v2.json"
+   ],
+   "results": [
+    "results/tropic/v2_evaluation_verdicts.json",
+    "results/tropic/v2_evaluation_summary.csv"
+   ],
+   "script": "tropic/evaluate_v2.py",
+   "command": "python -m tropic.evaluate_v2 score evaluation && python -m tropic.tables",
+   "kind": "measured",
+   "validation": "pass"
+  },
+  "x.ecov1": {
+   "value": "70",
+   "used_in": [
+    "TROPIC_Research_Defense.tex",
+    "results_v2.tex"
+   ],
+   "raw_data": [
+    "data/tropic/training",
+    "data/tropic/evaluation"
+   ],
+   "results": [
+    "results/tropic/v2_exploratory.json"
+   ],
+   "script": "tropic/explore_v2.py",
+   "command": "python -m tropic.explore_v2 && python -m tropic.tables",
+   "kind": "exploratory",
+   "validation": "pass"
+  },
+  "x.ecop4": {
+   "value": "5.4",
+   "used_in": [
+    "TROPIC_Research_Defense.tex",
+    "results_v2.tex"
+   ],
+   "raw_data": [
+    "data/tropic/training",
+    "data/tropic/evaluation"
+   ],
+   "results": [
+    "results/tropic/v2_exploratory.json"
+   ],
+   "script": "tropic/explore_v2.py",
+   "command": "python -m tropic.explore_v2 && python -m tropic.tables",
+   "kind": "exploratory",
+   "validation": "pass"
+  },
+  "x.seenv1": {
+   "value": "5.1",
+   "used_in": [
+    "results_v2.tex"
+   ],
+   "raw_data": [
+    "data/tropic/training",
+    "data/tropic/evaluation"
+   ],
+   "results": [
+    "results/tropic/v2_exploratory.json"
+   ],
+   "script": "tropic/explore_v2.py",
+   "command": "python -m tropic.explore_v2 && python -m tropic.tables",
+   "kind": "exploratory",
+   "validation": "pass"
+  },
+  "x.seenp4": {
+   "value": "3.9",
+   "used_in": [
+    "results_v2.tex"
+   ],
+   "raw_data": [
+    "data/tropic/training",
+    "data/tropic/evaluation"
+   ],
+   "results": [
+    "results/tropic/v2_exploratory.json"
+   ],
+   "script": "tropic/explore_v2.py",
+   "command": "python -m tropic.explore_v2 && python -m tropic.tables",
+   "kind": "exploratory",
+   "validation": "pass"
+  },
+  "x.seendiff": {
+   "value": "1.0",
+   "used_in": [
+    "TROPIC_Research_Defense.tex",
+    "results_v2.tex"
+   ],
+   "raw_data": [
+    "data/tropic/training",
+    "data/tropic/evaluation"
+   ],
+   "results": [
+    "results/tropic/v2_exploratory.json"
+   ],
+   "script": "tropic/explore_v2.py",
+   "command": "python -m tropic.explore_v2 && python -m tropic.tables",
+   "kind": "exploratory",
+   "validation": "pass"
+  },
+  "x.seendiff_ci": {
+   "value": "$-$0.2 to 2.1",
+   "used_in": [
+    "results_v2.tex"
+   ],
+   "raw_data": [
+    "data/tropic/training",
+    "data/tropic/evaluation"
+   ],
+   "results": [
+    "results/tropic/v2_exploratory.json"
+   ],
+   "script": "tropic/explore_v2.py",
+   "command": "python -m tropic.explore_v2 && python -m tropic.tables",
+   "kind": "exploratory",
+   "validation": "pass"
+  },
+  "x.after4": {
+   "value": "95",
+   "used_in": [
+    "results_v2.tex"
+   ],
+   "raw_data": [
+    "data/tropic/training",
+    "data/tropic/evaluation"
+   ],
+   "results": [
+    "results/tropic/v2_exploratory.json"
+   ],
+   "script": "tropic/explore_v2.py",
+   "command": "python -m tropic.explore_v2 && python -m tropic.tables",
+   "kind": "exploratory",
+   "validation": "pass"
+  },
+  "x.afterall": {
+   "value": "99",
+   "used_in": [
+    "results_v2.tex"
+   ],
+   "raw_data": [
+    "data/tropic/training",
+    "data/tropic/evaluation"
+   ],
+   "results": [
+    "results/tropic/v2_exploratory.json"
+   ],
+   "script": "tropic/explore_v2.py",
+   "command": "python -m tropic.explore_v2 && python -m tropic.tables",
+   "kind": "exploratory",
+   "validation": "pass"
+  },
+  "l.us": {
+   "value": "1.2",
+   "used_in": [
+    "TROPIC_Research_Defense.tex",
+    "negative_v1.tex"
+   ],
+   "raw_data": [
+    "data/tropic/heldout",
+    "data/tropic/evaluation"
+   ],
+   "results": [
+    "results/tropic/link_overhead.json"
+   ],
+   "script": "tropic/link_overhead.py",
+   "command": "python -m tropic.link_overhead && python -m tropic.tables",
+   "kind": "exploratory",
+   "validation": "pass"
+  },
+  "l.median": {
+   "value": "97",
+   "used_in": [
+    "negative_v1.tex"
+   ],
+   "raw_data": [
+    "data/tropic/heldout",
+    "data/tropic/evaluation"
+   ],
+   "results": [
+    "results/tropic/link_overhead.json"
+   ],
+   "script": "tropic/link_overhead.py",
+   "command": "python -m tropic.link_overhead && python -m tropic.tables",
+   "kind": "exploratory",
+   "validation": "pass"
+  },
+  "l.min": {
+   "value": "86",
+   "used_in": [
+    "negative_v1.tex"
+   ],
+   "raw_data": [
+    "data/tropic/heldout",
+    "data/tropic/evaluation"
+   ],
+   "results": [
+    "results/tropic/link_overhead.json"
+   ],
+   "script": "tropic/link_overhead.py",
+   "command": "python -m tropic.link_overhead && python -m tropic.tables",
+   "kind": "exploratory",
+   "validation": "pass"
+  },
+  "l.p2a": {
+   "value": "2.8",
+   "used_in": [
+    "negative_v1.tex"
+   ],
+   "raw_data": [
+    "data/tropic/heldout",
+    "data/tropic/evaluation"
+   ],
+   "results": [
+    "results/tropic/link_overhead.json"
+   ],
+   "script": "tropic/link_overhead.py",
+   "command": "python -m tropic.link_overhead && python -m tropic.tables",
+   "kind": "exploratory",
+   "validation": "pass"
+  },
+  "l.p2b": {
+   "value": "0.6",
+   "used_in": [
+    "negative_v1.tex"
+   ],
+   "raw_data": [
+    "data/tropic/heldout",
+    "data/tropic/evaluation"
+   ],
+   "results": [
+    "results/tropic/link_overhead.json"
+   ],
+   "script": "tropic/link_overhead.py",
+   "command": "python -m tropic.link_overhead && python -m tropic.tables",
+   "kind": "exploratory",
+   "validation": "pass"
+  },
+  "l.p2alla": {
+   "value": "4.3",
+   "used_in": [
+    "negative_v1.tex"
+   ],
+   "raw_data": [
+    "data/tropic/heldout",
+    "data/tropic/evaluation"
+   ],
+   "results": [
+    "results/tropic/link_overhead.json"
+   ],
+   "script": "tropic/link_overhead.py",
+   "command": "python -m tropic.link_overhead && python -m tropic.tables",
+   "kind": "exploratory",
+   "validation": "pass"
+  },
+  "l.p2allb": {
+   "value": "3.4",
+   "used_in": [
+    "negative_v1.tex"
+   ],
+   "raw_data": [
+    "data/tropic/heldout",
+    "data/tropic/evaluation"
+   ],
+   "results": [
+    "results/tropic/link_overhead.json"
+   ],
+   "script": "tropic/link_overhead.py",
+   "command": "python -m tropic.link_overhead && python -m tropic.tables",
+   "kind": "exploratory",
+   "validation": "pass"
+  }
+ },
+ "sha256_raw_data": {
+  "data/tropic/calibration/run_00.jsonl": "072147f843785167c2dfb01737f378ae2cfc2a179b539e34581fdc0c97294615",
+  "data/tropic/calibration/run_01.jsonl": "6e3bc824fd1dc3d6c93b37ad47d29a8a54be651208c4ad171fa2973ca38e01aa",
+  "data/tropic/calibration/run_02.jsonl": "4d54078637cf790cbc2ca9da7ec34993f17bff925a6cfac02178bd415c93140d",
+  "data/tropic/calibration/run_03.jsonl": "8164d4019330c508e69af2e9feb80cac9ae5ec5217094c160f53fb919e224e78",
+  "data/tropic/calibration/run_04.jsonl": "c9e8a40fe030f5faa632845cd879bc35b44f7dd7f2a88073d48d8ae60fe5a021",
+  "data/tropic/design_development.jsonl": "2bd8ad712232812724338c19eec9b15b44cf2fcc2fe852c7941bda857468fee6",
+  "data/tropic/design_heldout.jsonl": "9e3b99bf18a0cec0c15b83057eebdfef8b491cd77cfe1566cda2c637dd328c26",
+  "data/tropic/design_v2.json": "0f569c466d367b7f2ebe663dfdafb75599a86cbbfa9299bebfd486a0bba07179",
+  "data/tropic/development/run_00.jsonl": "d6f8bceb51ea868d1bf23add11c68e56b656301485277dd732bc8985cc6dc825",
+  "data/tropic/development/run_01.jsonl": "0c0f1c23b3eb1eb458257e0134a3a9ff16b6ff5b54cd1a4bc26459a1b390ed20",
+  "data/tropic/development/run_02.jsonl": "d9f4167de30e2806bc51b13e87fb9e2f1c098ea50042a0bda9b56b08f66f5f91",
+  "data/tropic/drift/discovery_duty_cycle.txt": "9c3699eb61727edeff2846d2c084866d9d9a89871851f44472ab654711781cd9",
+  "data/tropic/drift/discovery_sustained_load.txt": "3fbddd3808b8ac0fc97afe0f1ff5fc0532b9871afc0206d075da2edfc06c2ec6",
+  "data/tropic/drift/README.txt": "f667c7b56747647d2eb80afb05572499c7dff409df9d60ec9f37381660b0771c",
+  "data/tropic/drift/repeat_0.15_0.txt": "fe0c67c431d09aa7b07c99e270a76a85cc3095fe1b14a3bf0f4c4ec3375b06b3",
+  "data/tropic/drift/repeat_0.15_1.txt": "6bbc7d59db341843fdfaef83152456cae00bca68f1780087ec5b5243400ec67f",
+  "data/tropic/drift/repeat_0.15_2.txt": "fde2afee1498a093f8260a26fe5c82f4ee7fff96c1b59fb3ec43c24a4a747c59",
+  "data/tropic/drift/repeat_0.5_0.txt": "f92266a2d915de9abe102ac15ea479e5d9dce1359e522c667d49a8973641cf54",
+  "data/tropic/drift/repeat_0.5_1.txt": "e37c7cc3551a9742da39906fe854435cc0f1b2ab784e7ae5b11c639f5f1fa70d",
+  "data/tropic/drift/repeat_0.5_2.txt": "a09f6ee5ff5c7aa862ab2c272e9c92a9322a886fe34792b6193718f47403a89a",
+  "data/tropic/drift/repeat_1_0.txt": "6456fad5fa017588f06f0976dc208f26ed127f616720098784b426436055b384",
+  "data/tropic/drift/repeat_1_1.txt": "454e64aafe82c02e8e5fbd15173a3a7760ef27f03ad013287d0b988d0ad20f19",
+  "data/tropic/drift/repeat_1_2.txt": "16ba499e9a083e6e194a79d56824e7ad89841f95c8f5416721503c18dffa66a8",
+  "data/tropic/evaluation/run_00.jsonl": "53696b7a47668a71e65fee9d854cff8b1f0fd6a6d14d14104f2cfa7eb3bdf992",
+  "data/tropic/evaluation/run_01.jsonl": "cf9ee75a9ee60769ae5401b6d51cdd95289555fc92c12a75f26ab5752442faf5",
+  "data/tropic/evaluation/run_02.jsonl": "869be7103845c0d34cae3ca80cbdc2bca490df35c6ae54d69d5671f2792171d4",
+  "data/tropic/evaluation/run_03.jsonl": "c4ab41309b756d9db8297377260f9f3751067f64ec9ad7d9f04c428eb023aa24",
+  "data/tropic/evaluation/run_04.jsonl": "84ad9a2be77e347480fbd28746d9843353d72a0882a1f6dfc0d704462e8b71fa",
+  "data/tropic/evaluation/run_05.jsonl": "1c649e426bb2157ec8c2581c0c882c8ef90f5436c9ea92829722f93bfc88f8be",
+  "data/tropic/factorial/run_00.jsonl": "8553ac66d8f68c26268c7e0336570d5bd668c1c21b90490b35a54ae81644bc3d",
+  "data/tropic/factorial/run_01.jsonl": "cb019f4f80b932077150bf6858a354a0c0445ceecef7e31288cb5f299e1ee6d2",
+  "data/tropic/factorial/run_02.jsonl": "9c3504abe744399d1f5d11014b34a37b8c048480dca7ce7897243e23b6665269",
+  "data/tropic/factorial/run_03.jsonl": "b0479d68174febe2dd3794e8d050de3f11d6258d57a7fcd7cce219d0d9bc3cc6",
+  "data/tropic/factorial/run_04.jsonl": "b8bcdfea1a9ec9516b17ef5a2750ff0a9f5b3b43b21b0d2aee77df4d36ada342",
+  "data/tropic/factorial/run_05.jsonl": "af7fc067f23a9e510df433f7d56455ad1fff5dd8cadb24dbc100ae4f7a5b560e",
+  "data/tropic/factorial/run_06.jsonl": "8773e34065dfefc48bd690ebdc2c6784e2111b327e120406498320fe000de6f2",
+  "data/tropic/factorial/run_07.jsonl": "8ee6d12841dfedf831d811e7c399c1d3d091aeb3c7f0905e7823c14087030974",
+  "data/tropic/groups_development.json": "c9b6261a1b6ab05087f5e985a09be23145a695030bd70d9a7769638666cf37b8",
+  "data/tropic/groups_heldout.json": "8a8e3130bba8a9345d37183aef69416413f81995ac8cb1046ea6b8f5fc7bb72b",
+  "data/tropic/heldout/run_00.jsonl": "4549f7b9c3e2038087e45a07c54ec26a0dce66bbfe43e04eb3e236c0bbf2ad89",
+  "data/tropic/heldout/run_01.jsonl": "4cc19fca01b8f6a8a0f180e3983ee4c66a82697715d2306a9f91f979de4520e3",
+  "data/tropic/heldout/run_02.jsonl": "9407678f58350830867d27e8e7d747953cfac6b032e3a0af93bf70b7f36e6712",
+  "data/tropic/heldout/run_03.jsonl": "f4851209c83963cea2590fd316c74e4f8bf36a181c6e0e4e8d7167074aba457b",
+  "data/tropic/heldout/run_04.jsonl": "01303ac3b8f01227d0d1aabf70f96a4a013d895d36fcee2edc10d31753711440",
+  "data/tropic/heldout/run_05.jsonl": "76dfeb37db9af82c142b148117d8ab080cf877f3a0dc12e63bce18b38eb3af54",
+  "data/tropic/plans_evaluation/epochs_00.json": "2ce4f0f03a9656fba72e7acd1d2356cb308564753053f0b59aedbc586e918494",
+  "data/tropic/plans_evaluation/epochs_01.json": "f7fd81972ce4d8574f583278bbe5f93d3939d8e4ba85505cda4070de0b4c00b0",
+  "data/tropic/plans_evaluation/epochs_02.json": "82eaaa28c14b361ae2e1b7da47f94c9b4722c5cf527afd9a9e8375376e962863",
+  "data/tropic/plans_evaluation/epochs_03.json": "fa4ac0318c5965e29e1266f7d8a6a31cba936592c9c1fc17cd9e5faa561f8aaa",
+  "data/tropic/plans_evaluation/epochs_04.json": "93a10de2c7cee82066259b8fd0091989ca419a4a6d36be3fc7df7ca98c680fdd",
+  "data/tropic/plans_evaluation/epochs_05.json": "dba15841a7170287f14fe63f449960614b47e9b684fe8bb25664b031f4a52cbb",
+  "data/tropic/plans_evaluation/plan_00.jsonl": "94f4ed2a6c33bf705f22c52271a80cba6f06ed72431411570078910fafaca76b",
+  "data/tropic/plans_evaluation/plan_01.jsonl": "a8c0a4cc1f6624847bfdd340a868e49163808ceff7a9a9a20e4d5af02f6415ee",
+  "data/tropic/plans_evaluation/plan_02.jsonl": "b16e864481e23a5c41952e4ce95f6d2c43cb966e89477af16b95e31db9219594",
+  "data/tropic/plans_evaluation/plan_03.jsonl": "b0470b7ea4f03c53423ace3c15b56a1f371a2bdb1e3879ff67ca4f3c99ba9e85",
+  "data/tropic/plans_evaluation/plan_04.jsonl": "35edd51da5178000e0e6844488a44b4dc92073ca34078cc4e3fcbf58c84b69b7",
+  "data/tropic/plans_evaluation/plan_05.jsonl": "8a9528b44f0c15100eaa5b99fd7bb952f91181c705d82e38cdcdc595205b1ac6",
+  "data/tropic/plans_training/epochs_00.json": "db5c58b0728581a4fac096f3e42fcef11d3caf7f24cd3deb44fa16a30ec963a2",
+  "data/tropic/plans_training/epochs_01.json": "c0198f02d7048c4100c394bcbe95473860a3a9788ca2544763ad07c8a93d333f",
+  "data/tropic/plans_training/epochs_02.json": "558cd651936ae7e9367e137f75d86b43d820f421572cdb55fffa1a997cd08907",
+  "data/tropic/plans_training/plan_00.jsonl": "4567eeabbb26fe8fff21b303f1185118283fc8ce03f1ac029ca3467c48ddb6aa",
+  "data/tropic/plans_training/plan_01.jsonl": "63083cbbd059f14fcb319ff028e771b8e5b8b79abe1b60c54ab592785aff9fd0",
+  "data/tropic/plans_training/plan_02.jsonl": "57ee6a6f42bc8985ee5ce0544337d35220a2d065e74cd5248bd3edeb63a7a063",
+  "data/tropic/predictions_heldout.json": "ce2df148f0d1b5f1e79703955519ea394fa6dbbee52e6c8f7883b243b1d6065b",
+  "data/tropic/schedule.jsonl": "844d69b5e255070a149ccb13a505cf1dec655366a1b87bc520e0c53c1abe72ea",
+  "data/tropic/training/run_00.jsonl": "325647c8acc747e9a928d37c0e019f2c74e2219b7edb1492053a942e300fa239",
+  "data/tropic/training/run_01.jsonl": "aefb6be8bb07fe7a8bd8939c6376aac86e2aeaebd1a68714270f28d0e073bd63",
+  "data/tropic/training/run_02.jsonl": "0d35d3b2418dd2052b47fcd8fc941b9d98faaa483a3dc3f162c8f32fb69bff9b"
+ }
+}

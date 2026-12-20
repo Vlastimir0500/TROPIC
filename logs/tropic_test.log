@@ -43,7 +43,7 @@
    Compiling p256 v0.14.0
    Compiling k256 v0.14.0
    Compiling criterion v0.8.2
-   Compiling pqc-chain-bench v0.1.0 (C:\Users\annoy\Caltech-PQC-Research)
+   Compiling pqc-chain-bench v0.1.0 (<home>\Caltech-PQC-Research)
     Finished `release` profile [optimized] target(s) in 7m 24s
      Running tests\pipeline.rs (target-tropic\release\deps\pipeline-5c3af76fbc97218b.exe)
 

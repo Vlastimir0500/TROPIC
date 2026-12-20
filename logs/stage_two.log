@@ -1,5 +1,5 @@
 == 13:50:03 cargo build --release --bin tropic --example clock
-   Compiling pqc-chain-bench v0.1.0 (C:\Users\annoy\Caltech-PQC-Research)
+   Compiling pqc-chain-bench v0.1.0 (<home>\Caltech-PQC-Research)
     Finished `release` profile [optimized] target(s) in 2m 26s
 == 13:54:00 bash scripts/drift.sh
 == 14:10:09 python -m tropic.campaign factorial 8

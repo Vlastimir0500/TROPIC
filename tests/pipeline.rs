@@ -2,7 +2,7 @@
 use pqcbench::{pipeline::*, platform::*};
 use serde_json::json;
 
-/// Every test here runs a pipeline on the same pinned cores, so they must not overlap.
+/// Every test here runs several spinning threads, so tests that overlap would disturb each other.
 fn alone() -> std::sync::MutexGuard<'static, ()> {
     static LOCK: std::sync::Mutex<()> = std::sync::Mutex::new(());
     LOCK.lock().unwrap_or_else(|e| e.into_inner())
@@ -86,7 +86,8 @@ fn every_mode_records_each_transaction_once_with_the_right_verdict() {
 }
 
 /// With a limit far below every other stage, throughput equals the limit. The median of three runs is
-/// judged, because one interruption by the operating system can spoil a run of 0.3 s. Unoptimised
+/// judged and runs last 2 s: the threads are not pinned here, and one interruption of 20 ms would
+/// take more than the tolerance from a run of 0.3 s, of which half is warm-up. Unoptimised
 /// verification manages only some 400 transactions per second, so debug builds use a tenth of the limits.
 #[test]
 fn pacing_delivers_the_configured_limits() {
@@ -95,7 +96,7 @@ fn pacing_delivers_the_configured_limits() {
     let pool = scheme("ed25519").transactions(256, 1024, 1);
     let s = pool[0].bytes.len() as f64;
     let with = |id: &str, key: &str, limit: f64, more: serde_json::Value| {
-        let mut b = json!({"id": id, "payload": 1024, "secs": 0.3 / k, "block": 32});
+        let mut b = json!({"id": id, "payload": 1024, "secs": 2.0, "block": 32});
         b[key] = json!(limit * k);
         for (n, v) in more.as_object().unwrap() {
             b[n] = v.clone();
