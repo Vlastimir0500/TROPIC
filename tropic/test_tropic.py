@@ -177,6 +177,19 @@ def test_workload_agrees_with_part_one_and_is_equivariant():
     assert np.abs(w.gradients(l[None], len(cells))).max() == 0
 
 
+def test_likelihood_gradient():
+    import numpy as np
+    from tropic.state import likelihood
+    rng = np.random.default_rng(2)
+    u = rng.normal(size=7)
+    M, D, noise = [np.eye(7), np.ones((7, 7)), np.outer(u, u)], rng.normal(size=(5, 7)), np.full(7, 0.1)
+    x = np.array([-1.0, -2.0, -0.5])
+    g = likelihood(x, D, M, noise)[1]
+    for i in range(3):
+        h = np.eye(3)[i] * 1e-6
+        assert abs((likelihood(x + h, D, M, noise)[0] - likelihood(x - h, D, M, noise)[0]) / 2e-6 - g[i]) < 1e-5
+
+
 if __name__ == "__main__":
     for name, f in list(globals().items()):
         if name.startswith("test_"):

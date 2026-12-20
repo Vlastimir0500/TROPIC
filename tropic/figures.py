@@ -250,7 +250,7 @@ def fig12_budget():
     for m, (c, mk, ls) in sty.items():
         x = t[(t.method == m) & (t.k >= 1)].sort_values("k")
         ax.plot(x.k, x.mdape, color=c, marker=mk, ls=ls, ms=5, label=METHOD[m], lw=2 if m == "proposed" else 1.2)
-    for m, lab in (("full", "all 102 probes"), ("v1_frozen", "TROPIC v1, old calibration")):
+    for m, lab in (("full", "all 102 probes"), ("v1_frozen", "TROPIC v1, old calibration"), ("warm_mean", "no probes, average warm state")):
         y = t[t.method == m].mdape.iloc[0]
         ax.axhline(y, color=MUTED, lw=0.9, ls=(0, (6, 3)))
         ax.text(8.05, y, f" {lab}", va="center", fontsize=8, color=INK)

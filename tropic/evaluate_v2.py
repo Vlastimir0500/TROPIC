@@ -10,7 +10,7 @@ from tropic.state import Space, Workload, fit, goal, read, StateModel, EFFECTS
 
 OUT = ROOT / "results/tropic"
 KMAX, DRAWS, B = 8, 200, 10_000
-METHODS = ["proposed", "exchange", "stage_blind", "d_optimal", "relevance", "mrmr", "quadratic_graph", "data_driven"]
+METHODS = ["proposed", "greedy", "stage_blind", "d_optimal", "relevance", "mrmr", "quadratic_graph", "data_driven"]
 
 
 def epochs(kind):
@@ -42,20 +42,20 @@ def freeze():
     cost = np.median([[e["cost"][m] for m in space.probes] for e in train], 0)
     W, t_goal = S.timed(goal, model, tg)
     W0 = goal(model, tg, aware=False)
-    P, P0 = S.Problem(model, W, cost), S.Problem(model, W0, cost)
+    P, P0 = S.Problem(model, W), S.Problem(model, W0)  # the budget counts probes, so every probe costs one
     D = np.array([space.vector(e) for e in train if not e["rested"]]) - model.ref
     sets, seconds = {m: {} for m in METHODS + ["exact", "quadratic_graph_exact"]}, {}
     for k in range(1, KMAX + 1):
-        for name, f in [("proposed", lambda: S.greedy(P, k)), ("exchange", lambda: S.exchange(S.Problem(model, W), S.greedy(S.Problem(model, W), k))),
+        for name, f in [("proposed", lambda: S.exchange(P, S.greedy(P, k))), ("greedy", lambda: S.greedy(P, k)),
                         ("stage_blind", lambda: S.greedy(P0, k)), ("d_optimal", lambda: S.d_optimal(P, k)), ("relevance", lambda: S.top_relevance(P, k)),
                         ("mrmr", lambda: S.mrmr(P, k)), ("quadratic_graph", lambda: S.qubo(P, k)), ("data_driven", lambda: S.data_driven(P, k, D))]:
             sets[name][k], seconds[f"{name}.{k}"] = S.timed(f)
         if k <= 3:
-            sets["exact"][k], seconds[f"exact.{k}"] = S.timed(S.exact, S.Problem(model, W), k)
+            sets["exact"][k], seconds[f"exact.{k}"] = S.timed(S.exact, P, k)
             sets["quadratic_graph_exact"][k], _ = S.timed(S.qubo_exact, P, k)
-    plain = S.Problem(model, W)
+    plain = P
     design = {"cells": [str(c) for c in space.cells], "probes": [list(m) for m in space.probes], "cost_s": cost.tolist(), "reference": model.ref.tolist(),
-              "noise": model.noise.tolist(), "fit": info, "sets": sets, "seconds": seconds, "goal_seconds": t_goal,
+              "noise": model.noise.tolist(), "warm": model.warm.tolist(), "fit": info, "sets": sets, "seconds": seconds, "goal_seconds": t_goal,
               "J": {m: {k: plain.J(v) for k, v in x.items()} for m, x in sets.items()}, "J_prior": plain.prior, "J_full": plain.J(range(plain.n)),
               "relevance": (plain.gains(model.K) / plain.prior).tolist(), "influence": np.diag(W).tolist()}
     (DATA / "design_v2.json").write_text(json.dumps(design, indent=1), newline="\n")
@@ -69,7 +69,7 @@ def freeze():
 def load_design(space):
     d = json.loads((DATA / "design_v2.json").read_text())
     assert d["cells"] == [str(c) for c in space.cells]
-    model = StateModel(space, np.array(d["reference"]), np.array(d["noise"]), [d["fit"]["variances"][k] for k in EFFECTS])
+    model = StateModel(space, np.array(d["reference"]), np.array(d["noise"]), [d["fit"]["variances"][k] for k in EFFECTS], warm=np.array(d["warm"]))
     return d, model
 
 
@@ -119,6 +119,7 @@ def score(kind):
             rows.append({"file": e["file"], "epoch": e["epoch"], "condition": e["condition"], "id": c["id"], "method": "v1_frozen", "k": 0, "cost_s": 0.0, "log_error": r,
                          "ape": 100 * abs(math.exp(-r) - 1), "observed_stage": lab[q], "stage": M.bottleneck(cal, c, *s)[0], "tps": math.exp(-obs[q]), "weight": 1.0})
         add("reference", 0, model.ref, 0.0)
+        add("warm_mean", 0, model.ref + model.warm, 0.0)  # no measurement: the average state of a machine in use
         add("full", n, y, cost.sum())
         allrows = sorted(r for m in range(n) for r in space.rows[m])
         add("full_filtered", n, model.posterior(allrows, y[allrows])[0], cost.sum())
@@ -156,8 +157,8 @@ def verdicts(F, T, pol, kind, k=4):
         return x.groupby(key).ape.mean()  # `random` is averaged over its draws
 
     n = int(F[F.method == "full"].k.iloc[0])
-    D = pd.DataFrame({"proposed": col("proposed", k), "full": col("full", n), "v1": col("v1_frozen", 0), "reference": col("reference", 0)})
-    others = ["stage_blind", "d_optimal", "relevance", "mrmr", "data_driven", "random", "quadratic_graph", "exchange"]
+    D = pd.DataFrame({"proposed": col("proposed", k), "full": col("full", n), "v1": col("v1_frozen", 0), "reference": col("reference", 0), "warm_mean": col("warm_mean", 0)})
+    others = ["stage_blind", "d_optimal", "relevance", "mrmr", "data_driven", "random", "quadratic_graph", "greedy"]
     for m in others:
         D[m] = col(m, k)
     D = D.reset_index()
@@ -170,6 +171,8 @@ def verdicts(F, T, pol, kind, k=4):
     ci = boot(U, lambda x: (x.v1 - x.proposed).mean())
     R["H6"] = {"difference": float((U.v1 - U.proposed).mean()), "ci": ci, "mdape_v1": float(U.v1.median()), "mdape_proposed": float(U.proposed.median()),
                "verdict": "supported" if ci[0] > 0 else "not supported"}
+    ci = boot(D, lambda x: (x.warm_mean - x.proposed).mean())
+    R["no_measurement"] = {"difference": float((D.warm_mean - D.proposed).mean()), "ci": ci, "verdict": "probes help" if ci[0] > 0 else "probes do not help"}
     d = {m: {"difference": float((D[m] - D.proposed).mean()), "ci": boot(D, lambda x, m=m: (x[m] - x.proposed).mean())} for m in others}
     six = others[:6]
     won = [m for m in six if d[m]["ci"][0] > 0]
@@ -203,12 +206,12 @@ def policies(ev, space, model, sets, kind, k=4, threshold=0.05):
                 elif name == "always_k" or (name == "every_third" and age >= 3):
                     take = probes
                 elif name == "sentinel":
-                    take = [probes[0]]
-                    r = space.rows[probes[0]]
+                    take = list(sets[1])  # the best single probe
+                    r = space.rows[take[0]]
                     H = model.K[:, r]
                     new = est + H @ np.linalg.solve(H[r] + np.diag(model.noise[r]), y[r] - est[r])
                     if np.median(np.abs(Y(new) - Y(est))) > math.log(1 + threshold):
-                        take = probes
+                        take = sorted({*take, *probes})
                 fired = len(take) > 1
                 if fired and name != "always_full":
                     r = [i for q in probes for i in space.rows[q]]
