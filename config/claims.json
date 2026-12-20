@@ -1,0 +1,16 @@
+{
+  "source": "Preliminary figures supplied by the author from an earlier investigation. No raw data, hardware description, library version or timing boundary survives for them.",
+  "rules": {
+    "reproduced": "claimed value lies inside the measured 95% interval, or within 5% of the estimate",
+    "approximately_reproduced": "within 20% of the estimate",
+    "not_reproduced": "otherwise",
+    "not_directly_comparable": "reserved for claims whose definition cannot be matched to a measurement",
+    "evaluated_on": "the primary implementations in experiment.json at the operation-only boundary; every other implementation and boundary is tabulated alongside"
+  },
+  "claims": [
+    {"id": "C1", "text": "Falcon-512 verification latency", "unit": "us", "value": 8.9},
+    {"id": "C2", "text": "Ed25519 verification latency", "unit": "us", "value": 44.0},
+    {"id": "C3", "text": "Ed25519 / Falcon-512 verification time", "unit": "ratio", "value": 4.9},
+    {"id": "C4", "text": "Falcon-512 / Ed25519 public key plus signature bytes", "unit": "ratio", "value": 16.3}
+  ]
+}

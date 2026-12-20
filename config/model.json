@@ -1,0 +1,30 @@
+{
+  "tps": [100, 1000, 5000, 10000, 50000, 100000],
+  "payload_bytes": [100, 250, 1000],
+  "default_payload_bytes": 250,
+  "signatures_per_tx": [1, 2, 4],
+  "new_account_fraction": [0.0, 0.01, 0.05, 0.1, 0.25, 0.5, 1.0],
+  "default_new_account_fraction": 0.05,
+  "reference_bytes": 20,
+  "registration_overhead_bytes": 8,
+  "state_entry_overhead_bytes": 28,
+  "block_bytes": [1000000, 2000000, 8000000, 32000000],
+  "block_interval_s": [1, 2, 12, 600],
+  "block_header_bytes": 1000,
+  "verification_share_of_interval": 0.1,
+  "target_core_utilisation": 0.5,
+  "days_per_month": 30,
+  "days_per_year": 365,
+  "assumptions": {
+    "payload": "Non-authentication transaction bytes (nonce, recipient, amount, fee, framing). 250 B is a round mid-range value, not a measurement of any chain.",
+    "reference_bytes": "A 20-byte account identifier replaces the public key after registration (the length of an Ethereum address).",
+    "registration_overhead_bytes": "Extra framing in the transaction that registers a key. The key itself is charged in full.",
+    "state_entry_overhead_bytes": "Per-account state cost beyond the key: 20-byte lookup identifier plus 8 bytes of metadata. Trie or database amplification is not modelled.",
+    "new_account_fraction": "Share of signatures made by accounts whose key is not yet registered.",
+    "retention": "Every transaction byte is retained forever by an archival node. Pruning, erasure coding and compression are not modelled.",
+    "network": "Payload bandwidth is for one copy of each transaction. Gossip duplication multiplies it and is left as an explicit factor of 1.",
+    "cpu": "Each signature is verified once by each node, from encoded bytes, on one P-core of the test machine, without batching or caching.",
+    "target_core_utilisation": "Hardware estimates leave half of each core idle for execution, networking and bursts.",
+    "verification_share_of_interval": "A validator may spend 10% of a block interval on signature verification, on one core."
+  }
+}
