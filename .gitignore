@@ -1,0 +1,15 @@
+/target/
+/target-*/
+/.venv/
+__pycache__/
+*.pyc
+/dist/
+reports/*.aux
+reports/*.log
+reports/*.out
+reports/*.toc
+reports/*.bbl
+reports/*.blg
+reports/*.fls
+reports/*.fdb_latexmk
+reports/*.synctex.gz
