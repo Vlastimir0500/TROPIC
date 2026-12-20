@@ -46,9 +46,11 @@ fn main() {
     let hz = calibrate_tsc();
     // Same priority for every command, as in the baseline harness.
     let priority = raise_priority();
-    f.line(json!({"type": "header", "command": args[0], "seed": seed, "tsc_hz": hz,
+    f.line(
+        json!({"type": "header", "command": args[0], "seed": seed, "tsc_hz": hz,
         "priority_raised": priority, "pool": POOL, "window": WINDOW, "buffers": BUFFERS,
-        "logical_cpus": topology().len()}));
+        "logical_cpus": topology().len()}),
+    );
     let mut rng = Rng(seed);
     match args[0].as_str() {
         "run" => {
@@ -59,7 +61,13 @@ fn main() {
                 .map(|l| serde_json::from_str(l).expect("valid configuration"))
                 .collect();
             rng.shuffle(&mut design);
-            run_design(&design, &mut rng, hz, &out.with_extension("scratch"), &mut f);
+            run_design(
+                &design,
+                &mut rng,
+                hz,
+                &out.with_extension("scratch"),
+                &mut f,
+            );
         }
         "calibrate" => calibrate(&mut rng, hz, &out.with_extension("scratch"), &mut f),
         "plan" => {
@@ -87,7 +95,12 @@ fn run_design(design: &[Config], rng: &mut Rng, hz: f64, scratch: &std::path::Pa
 
 /// Run `body(i)` on every listed CPU at once for `secs`; returns (ticks per iteration) per CPU.
 /// The `support` CPUs meanwhile poll as idle pipeline threads do: they share the power budget.
-fn together(cpus: &[usize], support: &[usize], secs: f64, body: impl Fn(usize, usize) + Sync) -> Vec<f64> {
+fn together(
+    cpus: &[usize],
+    support: &[usize],
+    secs: f64,
+    body: impl Fn(usize, usize) + Sync,
+) -> Vec<f64> {
     let (stop, ready) = (AtomicBool::new(false), AtomicU32::new(0));
     std::thread::scope(|s| {
         for &cpu in support {
@@ -171,9 +184,11 @@ fn calibrate(rng: &mut Rng, hz: f64, scratch: &std::path::Path, f: &mut Out) {
             assert_eq!(black_box(ok), tx.valid);
         });
         let rate: f64 = t.iter().map(|t| hz / t).sum();
-        f.line(json!({"type": "service", "scheme": sch.name, "verifier": verifier,
+        f.line(
+            json!({"type": "service", "scheme": sch.name, "verifier": verifier,
             "library": sch.verifiers[verifier].0, "payload": payload, "class": class,
-            "workers": n, "support": supported, "seconds": n as f64 / rate}));
+            "workers": n, "support": supported, "seconds": n as f64 / rate}),
+        );
         rest(0.25 * (n + 3 * supported as usize) as f64);
     }
     // 2. Copy in and append, measured between two cores without verification.
@@ -187,8 +202,10 @@ fn calibrate(rng: &mut Rng, hz: f64, scratch: &std::path::Path, f: &mut Out) {
         .unwrap();
         let o = run(&c, &pool, hz, scratch);
         let n = o.transactions as f64;
-        f.line(json!({"type": "transport", "bytes": o.wire_bytes, "copy_s": o.source_busy_s / n,
-            "record_s": o.recorder_busy_s / n, "interval_s": 1.0 / o.tps}));
+        f.line(
+            json!({"type": "transport", "bytes": o.wire_bytes, "copy_s": o.source_busy_s / n,
+            "record_s": o.recorder_busy_s / n, "interval_s": 1.0 / o.tps}),
+        );
     }
     set_power_throttling(Some(false));
     // 3. File writes by the writer core alone.
@@ -227,9 +244,11 @@ fn calibrate(rng: &mut Rng, hz: f64, scratch: &std::path::Path, f: &mut Out) {
             .join()
             .unwrap()
         });
-        f.line(json!({"type": "write", "durable": durable, "bytes": kib << 10,
+        f.line(
+            json!({"type": "write", "durable": durable, "bytes": kib << 10,
             "median_s": median(&secs), "mean_s": secs.iter().sum::<f64>() / secs.len() as f64,
-            "writes": count}));
+            "writes": count}),
+        );
     }
     set_power_throttling(None);
 }
@@ -238,21 +257,49 @@ fn calibrate(rng: &mut Rng, hz: f64, scratch: &std::path::Path, f: &mut Out) {
 #[derive(serde::Deserialize)]
 #[serde(tag = "step", rename_all = "lowercase", deny_unknown_fields)]
 enum Step {
-    Idle { secs: f64 },
+    Idle {
+        secs: f64,
+    },
     /// All verification cores busy.
-    Load { secs: f64, throttling: String },
+    Load {
+        secs: f64,
+        throttling: String,
+    },
     /// Every candidate measurement once, in random order.
-    Probe { epoch: usize, throttling: String, rested: bool },
-    Run { epoch: usize, rested: bool, config: Config },
+    Probe {
+        epoch: usize,
+        throttling: String,
+        rested: bool,
+    },
+    Run {
+        epoch: usize,
+        rested: bool,
+        config: Box<Config>,
+    },
 }
 
 /// A candidate measurement. `p` and `e` are the busy P- and E-cores.
 enum Probe {
-    Service { scheme: usize, verifier: usize, payload: usize, p: usize, e: usize },
+    Service {
+        scheme: usize,
+        verifier: usize,
+        payload: usize,
+        p: usize,
+        e: usize,
+    },
     /// A fixed integer loop: its time is inversely proportional to the core clock.
-    Clock { p: usize, e: usize },
-    Transport { payload: usize },
-    Write { durable: bool, kib: usize, count: usize },
+    Clock {
+        p: usize,
+        e: usize,
+    },
+    Transport {
+        payload: usize,
+    },
+    Write {
+        durable: bool,
+        kib: usize,
+        count: usize,
+    },
 }
 
 const PROBE_SECS: f64 = 0.06;
@@ -266,7 +313,13 @@ fn probes() -> Vec<Probe> {
         for scheme in 0..schemes().len() {
             for verifier in [0, 1] {
                 for payload in PAYLOADS {
-                    v.push(Probe::Service { scheme, verifier, payload, p, e });
+                    v.push(Probe::Service {
+                        scheme,
+                        verifier,
+                        payload,
+                        p,
+                        e,
+                    });
                 }
             }
         }
@@ -274,8 +327,17 @@ fn probes() -> Vec<Probe> {
     for payload in [916, 4096 - 108, 20480 - 108] {
         v.push(Probe::Transport { payload });
     }
-    for (durable, kib, count) in [(false, 64, 32), (false, 1024, 6), (true, 64, 12), (true, 1024, 4)] {
-        v.push(Probe::Write { durable, kib, count });
+    for (durable, kib, count) in [
+        (false, 64, 32),
+        (false, 1024, 6),
+        (true, 64, 12),
+        (true, 1024, 4),
+    ] {
+        v.push(Probe::Write {
+            durable,
+            kib,
+            count,
+        });
     }
     v
 }
@@ -311,29 +373,56 @@ fn plan(text: &str, rng: &mut Rng, hz: f64, scratch: &std::path::Path, f: &mut O
         let at = t0.elapsed().as_secs_f64();
         match step {
             Step::Idle { secs } => std::thread::sleep(Duration::from_secs_f64(secs)),
-            Step::Load { secs, throttling: t } => {
+            Step::Load {
+                secs,
+                throttling: t,
+            } => {
                 set_power_throttling(throttling(&t));
                 let cpus = [&l.workers_p[..], &l.workers_e[..]].concat();
-                let (v, txs) = (schemes()[1].verifiers[0].1, &pools[&("falcon-512".into(), 1024)]);
+                let (v, txs) = (
+                    schemes()[1].verifiers[0].1,
+                    &pools[&("falcon-512".into(), 1024)],
+                );
                 together(&cpus, &support, secs, |w, i| {
                     let x = parse_tx(&txs[(w * 61 + i) % POOL].bytes).unwrap();
                     black_box(v(x.pk, x.payload, x.sig));
                 });
                 f.line(json!({"type": "load", "at": at, "seconds": secs}));
             }
-            Step::Probe { epoch, throttling: t, rested } => {
+            Step::Probe {
+                epoch,
+                throttling: t,
+                rested,
+            } => {
                 let mut list = probes();
                 rng.shuffle(&mut list);
                 for q in list {
                     set_power_throttling(throttling(&t));
-                    probe(&q, epoch, &l, &support, &pools, hz, scratch, (t0, &t), rested, f);
+                    probe(
+                        &q,
+                        epoch,
+                        &l,
+                        &support,
+                        &pools,
+                        hz,
+                        scratch,
+                        (t0, &t),
+                        rested,
+                        f,
+                    );
                 }
             }
-            Step::Run { epoch, rested, config } => {
+            Step::Run {
+                epoch,
+                rested,
+                config,
+            } => {
                 let pool = &pools[&(config.scheme.clone(), config.payload)];
                 let o = run(&config, pool, hz, scratch);
-                f.line(json!({"type": "run", "epoch": epoch, "at": at, "position": epoch,
-                    "config": config, "outcome": o}));
+                f.line(
+                    json!({"type": "run", "epoch": epoch, "at": at, "position": epoch,
+                    "config": config, "outcome": o}),
+                );
                 if rested {
                     rest(o.cpu_s);
                 }
@@ -367,7 +456,13 @@ fn probe(
         (mean(&t[..p]), mean(&t[p..]))
     };
     let mut line = match *q {
-        Probe::Service { scheme, verifier, payload, p, e } => {
+        Probe::Service {
+            scheme,
+            verifier,
+            payload,
+            p,
+            e,
+        } => {
             let s = &schemes()[scheme];
             let pool = &pools[&(s.name.to_string(), payload)];
             let v = s.verifiers[verifier].1;
@@ -395,7 +490,11 @@ fn probe(
             json!({"probe": "transport", "bytes": o.wire_bytes, "copy_s": o.source_busy_s / n,
                 "record_s": o.recorder_busy_s / n})
         }
-        Probe::Write { durable, kib, count } => {
+        Probe::Write {
+            durable,
+            kib,
+            count,
+        } => {
             let data = vec![0x5au8; kib << 10];
             let secs = std::thread::scope(|s| {
                 s.spawn(|| {
@@ -525,7 +624,16 @@ fn factorial(rng: &mut Rng, hz: f64, f: &mut Out) {
         sets.insert((payload, 1), one);
     }
     // (block, threads, batched, placement, distinct, throttling off, verifier, payload)
-    type Cell = (&'static str, usize, bool, &'static str, usize, bool, usize, usize);
+    type Cell = (
+        &'static str,
+        usize,
+        bool,
+        &'static str,
+        usize,
+        bool,
+        usize,
+        usize,
+    );
     let mut cells: Vec<Cell> = Vec::new();
     for batched in [true, false] {
         for place in ["os", "all"] {
@@ -578,8 +686,10 @@ fn factorial(rng: &mut Rng, hz: f64, f: &mut Out) {
         set_power_throttling(None);
         // Same rest rule as the pipeline runs, so that no cell inherits the heat of the previous one.
         rest(t.elapsed().as_secs_f64() * threads as f64);
-        f.line(json!({"type": "cell", "block": block, "threads": threads, "batched": batched,
+        f.line(
+            json!({"type": "cell", "block": block, "threads": threads, "batched": batched,
             "placement": place, "distinct": distinct, "throttling_off": off,
-            "library": s.verifiers[verifier].0, "payload": payload, "ops_per_s": ops}));
+            "library": s.verifiers[verifier].0, "payload": payload, "ops_per_s": ops}),
+        );
     }
 }

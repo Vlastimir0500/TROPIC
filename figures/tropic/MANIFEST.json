@@ -1,0 +1,100 @@
+{
+ "fig01_architecture": {
+  "meaning": "Structure of the testbed (schematic)",
+  "datasets": {}
+ },
+ "fig02_predicted_observed": {
+  "meaning": "Held-out predictions against observations; grey band is 10 %",
+  "datasets": {
+   "results/tropic/configurations.csv": "909bcf354a88b49548d06630b139f50b690005ad78535c92add3ff602a8c3e06"
+  }
+ },
+ "fig03_regions": {
+  "meaning": "Predicted limiting stage for Falcon-512, 4P+8E, blocks of 1024, storage 1 GB/s",
+  "datasets": {
+   "results/tropic/configurations.csv": "909bcf354a88b49548d06630b139f50b690005ad78535c92add3ff602a8c3e06"
+  }
+ },
+ "fig04_crossovers": {
+  "meaning": "Bandwidth sweeps; lines are predictions, points are medians with 95 % intervals",
+  "datasets": {
+   "results/tropic/configurations.csv": "909bcf354a88b49548d06630b139f50b690005ad78535c92add3ff602a8c3e06"
+  }
+ },
+ "fig05_gain": {
+  "meaning": "End-to-end gain of the faster library against the predicted ratio of verification to the next stage",
+  "datasets": {
+   "results/tropic/gains.csv": "a9d6461856389824ea994cb56029ac93109b954dee201f0661168ede35381a63"
+  }
+ },
+ "fig06_heterogeneous": {
+  "meaning": "Error by worker set: homogeneous and proposed model",
+  "datasets": {
+   "results/tropic/evaluation.json": "5de9f7ec283605a5ee9405608418bc3cf28f978ad4de0c6eae97aedfb71a9ab7"
+  }
+ },
+ "fig07_error_distribution": {
+  "meaning": "Cumulative distribution of absolute errors",
+  "datasets": {
+   "results/tropic/configurations.csv": "909bcf354a88b49548d06630b139f50b690005ad78535c92add3ff602a8c3e06"
+  }
+ },
+ "fig08_models": {
+  "meaning": "Accuracy of five models on the held-out set",
+  "datasets": {
+   "results/tropic/evaluation.json": "5de9f7ec283605a5ee9405608418bc3cf28f978ad4de0c6eae97aedfb71a9ab7"
+  }
+ },
+ "fig09_ablation": {
+  "meaning": "Accuracy after removing one component of the model",
+  "datasets": {
+   "results/tropic/evaluation.json": "5de9f7ec283605a5ee9405608418bc3cf28f978ad4de0c6eae97aedfb71a9ab7"
+  }
+ },
+ "fig10_failures": {
+  "meaning": "Signed error against the distance from a regime boundary",
+  "datasets": {
+   "results/tropic/configurations.csv": "909bcf354a88b49548d06630b139f50b690005ad78535c92add3ff602a8c3e06"
+  }
+ },
+ "fig11_drift": {
+  "meaning": "Time per verification under repeated load",
+  "datasets": {
+   "data/tropic/drift/discovery_duty_cycle.txt": "9c3699eb61727edeff2846d2c084866d9d9a89871851f44472ab654711781cd9",
+   "data/tropic/drift/discovery_sustained_load.txt": "3fbddd3808b8ac0fc97afe0f1ff5fc0532b9871afc0206d075da2edfc06c2ec6",
+   "data/tropic/drift/repeat_0.15_0.txt": "fe0c67c431d09aa7b07c99e270a76a85cc3095fe1b14a3bf0f4c4ec3375b06b3",
+   "data/tropic/drift/repeat_0.15_1.txt": "6bbc7d59db341843fdfaef83152456cae00bca68f1780087ec5b5243400ec67f",
+   "data/tropic/drift/repeat_0.15_2.txt": "fde2afee1498a093f8260a26fe5c82f4ee7fff96c1b59fb3ec43c24a4a747c59",
+   "data/tropic/drift/repeat_0.5_0.txt": "f92266a2d915de9abe102ac15ea479e5d9dce1359e522c667d49a8973641cf54",
+   "data/tropic/drift/repeat_0.5_1.txt": "e37c7cc3551a9742da39906fe854435cc0f1b2ab784e7ae5b11c639f5f1fa70d",
+   "data/tropic/drift/repeat_0.5_2.txt": "a09f6ee5ff5c7aa862ab2c272e9c92a9322a886fe34792b6193718f47403a89a",
+   "data/tropic/drift/repeat_1_0.txt": "6456fad5fa017588f06f0976dc208f26ed127f616720098784b426436055b384",
+   "data/tropic/drift/repeat_1_1.txt": "454e64aafe82c02e8e5fbd15173a3a7760ef27f03ad013287d0b988d0ad20f19",
+   "data/tropic/drift/repeat_1_2.txt": "16ba499e9a083e6e194a79d56824e7ad89841f95c8f5416721503c18dffa66a8"
+  }
+ },
+ "fig12_budget": {
+  "meaning": "Error against number of probes for eight selection methods",
+  "datasets": {
+   "results/tropic/v2_evaluation_summary.csv": "035e6681e05b84e099ea22441b9724f53f8c05508ea5f6aacf76c8c8c3b0d751"
+  }
+ },
+ "fig13_conditions": {
+  "meaning": "Error by machine condition; * was never seen in training",
+  "datasets": {
+   "results/tropic/v2_evaluation_conditions.csv": "e2ffeae1855c43ab40a45132687e95a3669df3217ae6319cb2998ce1c6b684a2"
+  }
+ },
+ "fig14_factorial": {
+  "meaning": "Throughput ratio of each change from the first test version, applied in order",
+  "datasets": {
+   "results/tropic/factorial.json": "798e50039e003eb6f7141e8afa69fd81089f16c8463614b83ef5573161a96152"
+  }
+ },
+ "fig15_policies": {
+  "meaning": "Accuracy and measuring time of recalibration policies",
+  "datasets": {
+   "results/tropic/v2_evaluation_policies_summary.csv": "d076dddeae7ba7823dd7dc3335885309cf8944fd28bb5166ef6b70469b3c6b2c"
+  }
+ }
+}

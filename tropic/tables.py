@@ -11,6 +11,7 @@ V = {}
 
 
 def ci(a, d=1, unit=""):
+    a = [0.0 if round(x, d) == 0 else x for x in a]  # no "-0.0"
     return f"{a[0]:.{d}f}--{a[1]:.{d}f}{unit}" if a[0] >= 0 else f"$-${abs(a[0]):.{d}f} to {'$-$' if a[1] < 0 else ''}{abs(a[1]):.{d}f}{unit}"
 
 

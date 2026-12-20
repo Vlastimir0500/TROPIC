@@ -14,3 +14,4 @@ reports/*.fls
 reports/*.fdb_latexmk
 reports/*.synctex.gz
 target-tropic/
+reports/missfont.log

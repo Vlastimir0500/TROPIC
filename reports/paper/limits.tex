@@ -1,0 +1,22 @@
+\section{Threats to validity}
+\label{sec:threats}
+
+\textbf{Internal.} Calibration and pipeline use the same code for parsing and verification, and the same machine. This is intended, but it means that a shared mistake would not show as a prediction error. An independent event simulation and exact tests of the recurrences reduce this risk for the model, not for the measurements. Background activity of Windows cannot be excluded; replicates ran in random order and started only at low load.
+
+\textbf{Construct.} ``Observed limiting stage'' is established by slowing stages in Part~I. In Part~II it rests on thread utilisation, which is weaker. The emulated link delivers slightly less than its configured rate (\cref{sec:negative}). Throughput is measured over 0.35--3\,s, long enough for a steady pipeline but not for thermal equilibrium.
+
+\textbf{External.} One laptop, one operating system, one compiler. The processor's power management decides how far service times move, and it differs between machines. The \emph{method} can be repeated elsewhere; the fitted variances and the chosen probes cannot be carried over without new training epochs.
+
+\textbf{Statistical.} Epochs within a process follow each other and are not independent. Six processes per campaign is a small number. The hypotheses were tested without correction for multiplicity.
+
+\section{Limitations}
+\label{sec:limitations}
+
+\begin{itemize}
+\item This is an application-level testbed, not a blockchain. It has no consensus, no peers, no mempool, no state execution and no real network. Link and storage limits are emulated except for the buffered and durable file writes.
+\item One signature per transaction, no batch verification or aggregation.
+\item Library speeds are those of particular builds on Windows. Two of them lack optimised code there.
+\item Ed25519 is classical; ML-DSA-44 and Falcon-512 are placed in different NIST security categories (2 and 1). The comparison is about pipelines, not a ranking of schemes.
+\item Security, side channels and key management are out of scope. No cryptographic code was changed.
+\item The state model is Gaussian and was corrected once after seeing training data.
+\end{itemize}

@@ -50,7 +50,7 @@ In a sequential program the remaining steps add up, and Amdahl's law applies. In
 In coordinates $z=(\ell,A,\rho,\sigma/b)$, the set on which exactly the stages $I$ attain the maximum is a relatively open convex polyhedral cone, and its closure is the union of the sets for all $J\supseteq I$.
 \end{proposition}
 
-The boundary $\ell=A$ gives the crossover bandwidth $B^*=8S/A$. Regions are polyhedral in stage times and, when $C$ does not depend on $S$, in the logarithms of $S,B,C,D$. In $(S,B)$ with a verification time that is affine in the payload the boundary is a hyperbola, so the region map in \cref{fig:regions} has curved boundaries and is not polyhedral.
+The boundary $\ell=A$ gives the crossover bandwidth $B^*=8S/A$. Regions are polyhedral in stage times and, when $C$ does not depend on $S$, in the logarithms of $S,B,C,D$. In $(S,B)$ with a verification time that is affine in the payload the boundary is a hyperbola, so the region map in \paperref{fig:regions} has curved boundaries and is not polyhedral.
 
 \section{Choosing measurements when the machine changes}
 \label{sec:selection}
@@ -62,7 +62,11 @@ Call an elementary time a \emph{cell}: parse-and-verify for a library, payload, 
 l=l_{\mathrm{ref}}+d,\qquad d\sim\mathcal N(0,K),\qquad K=\textstyle\sum_es_eA_e ,
 \label{eq:state}
 \end{equation}
-where $l_{\mathrm{ref}}$ is the rested state and each 0/1 matrix $A_e$ marks the cells that share an effect: all cells, a core class, a class at one load level, a library, a library on one class, copies, writes, and the single cell. After a set $S$ of probes, $l$ has mean $\hat l$ and covariance $K_S$ by the usual Gaussian formulas.
+where $l_{\mathrm{ref}}$ is the rested state. Most $A_e$ are 0/1 matrices that mark the cells sharing an effect: all cells, all verifications, all clock loops, a core class, a class at one load level, a library, a library on one class, copies, writes, and the single cell. The last one is $uu^\top$, where $u$ is the mean shift of training epochs that were not rested: a machine in use differs from a rested one in a typical direction. The variances $s_e$ are fitted by maximum likelihood on training epochs.
+
+Two of these effects were added after a first version had failed on the training data (\paperref{sec:negative}). It had assumed that verification slows down as much as the clock loop. It does not: verification on P-cores was often 20--30\,\% slower while the clock loop ran at full speed.
+
+After a set $S$ of probes, $l$ has mean $\hat l$ and covariance $K_S$ by the usual Gaussian formulas.
 
 \subsection{What a probe is worth}
 
@@ -85,7 +89,7 @@ $W$ is estimated by sampling $l$ from \cref{eq:state}. It contains only stages t
 Adding probe $m$ to $S$ leaves $J$ unchanged if and only if $W\operatorname{Cov}(l,l_m\mid S)=0$. This holds for every probe uncorrelated, given $S$, with all cells of stages that can limit a target workload.
 \end{proposition}
 
-We minimise $J$ greedily per second of measurement and check the result by exchange and, up to three probes, by enumeration.
+We minimise $J$ greedily for a given number of probes, improve the set by exchanging single probes, and check it by enumeration up to three probes.
 
 \subsection{Why not a graph?}
 \label{sec:quadratic}
@@ -102,7 +106,9 @@ This is the form of a quadratic unconstrained binary problem (QUBO) and what QAO
 $Q=F$ for $|S|\le2$. For larger sets they differ by the interactions of order three and more. For $k$ noise-free copies of one probe $F=a$ but $Q=ka-\tfrac{k(k-1)}2a$, which is zero at $k=3$ and negative beyond.
 \end{proposition}
 
-A pairwise objective charges the same redundancy once for every pair. Probes of one machine are highly redundant, so this matters. No solver can repair it: a perfect one, classical or quantum, returns the maximiser of $Q$, not of $F$. This is why we do not run QAOA: our solution of \cref{eq:Q} is checked against enumeration, and QAOA could at best return the same set. Evaluating $F$ takes one small linear solve, so nothing is gained by approximating it.
+A pairwise objective charges the same redundancy once for every pair, so it can undervalue larger sets. No solver can repair this: a perfect one, classical or quantum, returns the maximiser of $Q$, not of $F$. We therefore did not run QAOA. Our solution of \cref{eq:Q} agrees with enumeration up to three probes, and QAOA could at best return the same sets.
+
+How much this costs is an empirical question. By the model's own measure the pairwise objective is much worse from three probes on; on real pipelines we could not detect a difference (\paperref{sec:v2}). What remains is a practical point: $F$ itself takes one small linear solve, so there is little reason to approximate it.
 
 \subsection{When to measure again}
 

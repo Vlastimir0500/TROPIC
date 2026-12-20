@@ -6,7 +6,7 @@ import matplotlib.pyplot as plt
 import numpy as np, pandas as pd
 from matplotlib.lines import Line2D
 from matplotlib.patches import FancyArrowPatch, Rectangle
-from matplotlib.ticker import FuncFormatter, NullFormatter
+from matplotlib.ticker import FuncFormatter, LogLocator, NullFormatter
 from tropic import model as M
 from tropic.design import DATA, ROOT, calibration
 
@@ -81,7 +81,7 @@ def fig02_predicted_observed():
     lim = (v[["tps", "proposed"]].min().min() * 0.8, v[["tps", "proposed"]].max().max() * 1.25)
     for ax, m, t in zip(axs, ["ideal_bottleneck", "proposed"], ["Textbook bottleneck", "Proposed model"]):
         ax.plot(lim, lim, color=INK, lw=0.8)
-        ax.fill_between(lim, [x / 1.1 for x in lim], [x * 1.1 for x in lim], color="#eeeeee", lw=0)
+        ax.fill_between(lim, [x / 1.1 for x in lim], [x * 1.1 for x in lim], color="#e6e6e6", lw=0, zorder=0)
         for s in COL:
             x = v[v.scheme == s]
             ax.scatter(x.tps, x[m], s=17, color=COL[s], marker=MARK[s], edgecolor="white", lw=0.4, label=NAME[s])
@@ -97,7 +97,7 @@ def fig02_predicted_observed():
 def fig03_regions():
     cal = calibration()
     v = pd.read_csv(RES / "configurations.csv")
-    pay, net = np.geomspace(32, 16384, 160), np.geomspace(5e7, 2e10, 160)
+    pay, net = np.geomspace(32, 16384, 700), np.geomspace(5e7, 2e10, 700)
     names, shades = ["net", "cpu", "rec", "sto"], ["#cfe0f7", "#fbd9c6", "#d9d9d9", "#e4d3ea"]
     fig, axs = plt.subplots(1, 2, figsize=(6.6, 3.1), sharey=True)
     for ax, ver, t in zip(axs, (0, 1), ("slower library", "faster library")):
@@ -107,9 +107,8 @@ def fig03_regions():
             size, stored = M.sizes(c)
             s = M.stages(cal, c, size, stored)
             z = M.vector(*s, 1024)
-            for i, b in enumerate(net):
-                zz = dict(z, net=max(8 * size / b, z["net"]))
-                Z[i, j] = names.index(max(zz, key=zz.get))
+            T = np.array([np.maximum(8 * size / net, z["net"]), *(np.full(len(net), z[n]) for n in names[1:])])
+            Z[:, j] = T.argmax(0)
         ax.contourf(pay, net, Z, levels=[-0.5, 0.5, 1.5, 2.5, 3.5], colors=shades)
         ax.contour(pay, net, Z, levels=[0.5, 1.5, 2.5], colors="#555555", linewidths=0.8)
         for k, n in enumerate(names):
@@ -118,7 +117,7 @@ def fig03_regions():
                 ax.text(pay[j], net[i], STAGE[n], ha="center", va="center", fontsize=10)
         ax.set(xscale="log", yscale="log", title=f"Falcon-512, {t}", xlabel="Payload (bytes)")
         ax.grid(False)
-        ax.set_xticks([32, 256, 2048, 16384]); plain(ax.xaxis); plain(ax.yaxis)
+        ax.set_xticks([32, 256, 2048, 16384], ["32", "256", "2048", "16384"]); ax.xaxis.set_minor_formatter(NullFormatter()); plain(ax.yaxis)
     axs[0].set_ylabel("Link bandwidth (bit/s)")
     save(fig, "fig03_regions", ["results/tropic/configurations.csv"], "Predicted limiting stage for Falcon-512, 4P+8E, blocks of 1024, storage 1 GB/s")
 
@@ -126,15 +125,19 @@ def fig03_regions():
 def fig04_crossovers():
     v = pd.read_csv(RES / "configurations.csv")
     v = v[v.group == "sweep"]
+    cal = calibration()
     fig, axs = plt.subplots(1, 3, figsize=(6.6, 2.7))
     for ax, s in zip(axs, COL):
         for ver, ls, fc in ((0, "--", "white"), (1, "-", COL[s])):
             x = v[(v.scheme == s) & (v.verifier == ver)].sort_values("net_bps")
-            ax.plot(x.net_bps, x.proposed, color=COL[s], ls=ls, lw=1.2)
+            c0, grid = x.iloc[0].to_dict(), np.geomspace(x.net_bps.min() * 0.9, x.net_bps.max() * 1.1, 200)
+            ax.plot(grid, [M.predict(cal, dict(c0, net_bps=b), *M.sizes(c0), "closed_form") for b in grid], color=COL[s], ls=ls, lw=1.2)
             ax.errorbar(x.net_bps, x.tps, [np.maximum(x.tps - x.lo, 0), np.maximum(x.hi - x.tps, 0)], ls="", marker=MARK[s], ms=4.5, color=COL[s], mfc=fc, mec=COL[s], elinewidth=0.8)
-        ax.set(xscale="log", yscale="log", title=NAME[s], xlabel="Link (bit/s)")
-        plain(ax.xaxis); plain(ax.yaxis)
-    axs[0].set_ylabel("Transactions per second")
+        ax.set(xscale="log", yscale="log", title=NAME[s], xlabel="Link (Gbit/s)")
+        for axis, div in ((ax.xaxis, 1e9), (ax.yaxis, 1e3)):
+            axis.set_major_locator(LogLocator(subs=(1, 2, 5))); axis.set_minor_locator(LogLocator(subs=()))
+            axis.set_major_formatter(FuncFormatter(lambda q, _, d=div: f"{q / d:g}"))
+    axs[0].set_ylabel("Transactions per second (1000)")
     axs[0].legend(handles=[Line2D([], [], color=MUTED, ls="--", marker="o", mfc="white", ms=4.5, label="slower library"), Line2D([], [], color=MUTED, marker="o", ms=4.5, label="faster library")], loc="lower right", fontsize=7.5)
     save(fig, "fig04_crossovers", ["results/tropic/configurations.csv"], "Bandwidth sweeps; lines are predictions, points are medians with 95 % intervals")
 
@@ -147,7 +150,7 @@ def fig05_gain():
     for s in COL:
         q = g[g.scheme == s]
         ax.scatter(q.ratio, q.gain, s=18, color=COL[s], marker=MARK[s], edgecolor="white", lw=0.4, label=f"{NAME[s]} (verifier ×{q.kappa.median():.1f})")
-    ax.axvspan(x[0], 1, color="#f3f3f3", lw=0)
+    ax.axvspan(x[0], 1, color="#f3f3f3", lw=0, zorder=0)
     ax.set(xscale="log", yscale="log", ylim=(0.8, g.gain.max() * 1.6), xlim=(x[0], x[-1]), xlabel="Verification time / largest other stage time, slower library ($A/\\mu$)", ylabel="Observed end-to-end gain")
     ax.set_yticks([1, 2, 3]); ax.yaxis.set_major_formatter(FuncFormatter(si)); ax.yaxis.set_minor_formatter(NullFormatter()); plain(ax.xaxis)
     ax.legend(loc="upper left")
@@ -193,11 +196,11 @@ def dots(names, title, name, meaning):
 
 
 def fig08_models():
-    dots(M.MODELS, "Absolute error (%): median with 95 % interval; tick marks the 90th percentile", "fig08_models", "Accuracy of five models on the held-out set")
+    dots(M.MODELS, "Absolute error (%): median, 95 % interval; tick: 90th percentile", "fig08_models", "Accuracy of five models on the held-out set")
 
 
 def fig09_ablation():
-    dots(["proposed"] + M.ABLATIONS, "Absolute error (%): median with 95 % interval; tick marks the 90th percentile", "fig09_ablation", "Accuracy after removing one component of the model")
+    dots(["proposed"] + M.ABLATIONS, "Absolute error (%): median, 95 % interval; tick: 90th percentile", "fig09_ablation", "Accuracy after removing one component of the model")
 
 
 def fig10_failures():
@@ -210,7 +213,7 @@ def fig10_failures():
         x = v[v.stage == s]
         if len(x):
             ax.scatter(x.margin, x.err, s=17, color=c[s], marker=mk[s], edgecolor="white", lw=0.4, label=f"{STAGE[s]} limits ({len(x)})")
-    ax.axhspan(-10, 10, color="#f0f0f0", lw=0); ax.axhline(0, color=INK, lw=0.8)
+    ax.axhspan(-10, 10, color="#f0f0f0", lw=0, zorder=0); ax.axhline(0, color=INK, lw=0.8, zorder=1)
     ax.set(xscale="log", xlabel="Largest / second-largest predicted stage time", ylabel="Signed error (%)"); plain(ax.xaxis); ax.legend(loc="best")
     save(fig, "fig10_failures", ["results/tropic/configurations.csv"], "Signed error against the distance from a regime boundary")
 
@@ -300,8 +303,8 @@ def fig15_policies():
         r = p.loc[k]
         x = max(r.cost_s, 0.03)
         ax.scatter(x, r.mdape, color=INK if k == "sentinel" else "#777777", s=36, zorder=3)
-        ax.annotate(t, (x, r.mdape), xytext=(6, 5), textcoords="offset points", fontsize=8)
-    ax.set(xscale="log", xlabel="Measuring time per epoch (s); 'never' is drawn at 0.03", ylabel="Median absolute error (%)", ylim=(0, None), xlim=(0.02, 60)); plain(ax.xaxis)
+        ax.annotate(t, (x, r.mdape), xytext={"sentinel": (-4, -14), "always_k": (6, 5)}.get(k, (6, 5)), textcoords="offset points", fontsize=8, ha="right" if k == "sentinel" else "left")
+    ax.set(xscale="log", xlabel="Measuring time per epoch (s); 'never' is drawn at 0.03", ylabel="Median absolute error (%)", ylim=(0, 10.8), xlim=(0.02, 60)); plain(ax.xaxis)
     save(fig, "fig15_policies", ["results/tropic/v2_evaluation_policies_summary.csv"], "Accuracy and measuring time of recalibration policies")
 
 

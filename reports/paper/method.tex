@@ -1,0 +1,119 @@
+\section{Experimental methodology}
+\label{sec:method}
+
+\textbf{Order of events.} (1) Calibrate isolated components. (2) Find programming errors on a development set of 24 configurations. (3) Generate the held-out design and the predictions from the calibration alone. (4) Commit design, predictions and decision rules. (5) Run. Part~II followed the same order with its own training and evaluation data: the fitted state model, all probe sets and the evaluation plans were committed before the first evaluation epoch. ``Preregistered'' here means a time-ordered local Git commit, not an entry in a public registry.
+
+\textbf{Rested and other states.} After each Part~I run the testbed idles for a third of the CPU time used (at most 8\,s). Part~I therefore describes a machine that is kept cool. Part~II drops this protection on purpose.
+
+\textbf{Held-out set, Part~I.} \val{v1.configs} configurations, each run in \val{v1.processes} processes in random order: \val{v1.runs} runs. The \val{v1.validation} configurations that score the models use payloads (256 and 4096 bytes) and worker sets (2P, 4E, 2P+4E, 4P+8E) that were never calibrated. The rest are slowed copies, sequential programs, scheduling policies and open arrivals.
+
+\textbf{Which stage really limits?} We do not ask the model. In 24 configurations we slow each stage in turn by a factor 1.25 and measure the elasticity $-\ln(Q_i/Q_0)/\ln1.25$. It is near 1 for a limiting stage and near 0 otherwise. A case is \emph{clear} if the largest is at least 0.6 and the second at most 0.3.
+
+\textbf{Training and evaluation, Part~II.} An \emph{epoch} brings the machine into a condition, takes all \val{v2.probes} probes once in random order and then runs pipelines. Training: 24 epochs in 3 processes; conditions rested, working (no rest periods), sustained (after 15\,s of full load) and recovering. Evaluation: \val{v2.epochs} epochs in 6 processes with \val{v2.runs} pipeline runs. Payloads (512, 2048, 8192 bytes) and worker sets (3P, 6E, 1P+3E, 3P+6E, 4P+2E) occur nowhere else in this study. Two evaluation conditions, in which Windows throttles the process for efficiency, do not occur in training. The throttling is a documented per-process setting; no system setting was changed.
+
+\textbf{Statistics.} Errors are absolute percentage errors. Intervals are 95\,\% percentile bootstrap intervals over configurations (Part~I) or epochs (Part~II), and $t$ intervals over processes for ratios in the factorial experiment. No correction for multiple comparisons was made.
+
+\section{Hardware and software environment}
+\label{sec:environment}
+
+One laptop: Intel Core Ultra 9 185H (6 P-cores with two threads each, 8 E-cores, 2 low-power E-cores), Windows~11, mains power, ``Balanced'' power plan. Code is Rust~1.98.1, optimised, one process per replicate. Every runner start waits for mains power and a background load below 8\,\%. Verification uses unmodified libraries: AWS-LC (aws-lc-rs~1.20.0) and ed25519-dalek~3.0.0 for Ed25519, PQClean (pqcrypto-falcon~0.4.1) and fn-dsa~0.2.0 for Falcon-512, and PQClean (pqcrypto-mldsa~0.1.2) and libcrux-ml-dsa~0.0.13 for ML-DSA-44. On Windows the PQClean build of ML-DSA has no AVX2 code, so its ratio to libcrux says nothing about the two projects in general.
+
+Timing starts with data in memory. ``Durable'' writes go through the file system with a flush to the device; ``buffered'' writes do not flush.
+
+\section{Results I: predictions for a rested machine}
+\label{sec:v1}
+
+All \val{v1.processes} replicates completed, none was rejected. \val{v1.tx} million signatures were verified with \val{v1.wrong} wrong verdicts. The median coefficient of variation of a configuration across processes was \val{v1.cv}\,\%.
+
+\begin{table}[htbp]
+\centering
+\caption{Preregistered hypotheses, Part I.}
+\label{tab:hypotheses}
+\small
+\begin{tabular}{@{}p{0.48\textwidth}lll@{}}
+\toprule
+Hypothesis & Result & 95\,\% interval & Verdict\\
+\midrule
+H1: median error of the proposed model below 10\,\% & \val{v1.mdape}\,\% & \val{v1.mdape_ci} & \val{v1.H1}\\
+H2: limiting stage right in at least 90\,\% of clear cases & \val{v1.h2} & \val{v1.h2_ci} & \val{v1.H2}\\
+H3: no gain (within 5\,\%) once another stage limits, in at least 90\,\% of pairs & \val{v1.h3} & \val{v1.h3_ci} & \val{v1.H3}\\
+H4: separate rates for P- and E-cores beat one mean rate (mean difference in points) & \val{v1.h4} & \val{v1.h4_ci} & \val{v1.H4}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+\centering\includegraphics[width=\textwidth]{fig02_predicted_observed}
+\caption{Predicted and observed throughput of the \val{v1.validation} held-out configurations. The band is $\pm10\,\%$.}
+\label{fig:predicted}
+\end{figure}
+
+\Cref{tab:hypotheses,fig:predicted} give the main result. All four hypotheses are supported. The perturbation test found all \val{v1.cases} cases clear, and the predicted stage was the observed one each time.
+
+\textbf{When is a faster verifier worth it?} \Cref{fig:gain} shows the answer for \val{v1.pairs} pairs that differ only in the library. In the \val{v1.saturated} pairs where another stage was predicted to limit, gains stayed between \val{v1.satmin} and \val{v1.satmax}. Where verification limited, a verification stage faster by a median factor of \val{v1.kappa} gave a median gain of \val{v1.cpugain}. Three pairs exceeded the bound $A/\mu$ by more than 5\,\%, the worst by \val{v1.boundmax}\,\%: the bound is exact for the model, but its inputs are measured.
+
+\begin{figure}[htbp]
+\centering\includegraphics[width=0.8\textwidth]{fig05_gain}
+\caption{Observed gain from the faster library against the predicted ratio of verification time to the next stage. In the shaded region another stage limits and no gain is predicted.}
+\label{fig:gain}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering\includegraphics[width=0.95\textwidth]{fig03_regions}
+\caption{Predicted limiting stage for Falcon-512 on 4P+8E, blocks of 1024, storage at 1\,GB/s. A faster library shrinks the region in which verification limits. Boundaries are curved, as explained in \cref{sec:bounds}.}
+\label{fig:regions}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering\includegraphics[width=\textwidth]{fig04_crossovers}
+\caption{Link sweeps. Lines are predictions, points medians with 95\,\% intervals.}
+\label{fig:crossovers}
+\end{figure}
+
+\textbf{Crossovers.} The bandwidth at which verification takes over was predicted \val{v1.crossmin} to \val{v1.crossmax}\,\% too high (\cref{fig:crossovers}), a consequence of two errors discussed in \cref{sec:negative}: optimism about verification and an emulated link that is slightly too slow.
+
+\section{Comparison against baseline models}
+\label{sec:baselines}
+
+\begin{table}[htbp]
+\centering
+\caption{Accuracy on \val{v1.validation} held-out configurations: absolute percentage error, and mean absolute and root mean square error in 1000 transactions per second. ``Stage'' counts correct limiting stages in \val{v1.cases} clear cases.}
+\label{tab:models}
+\small
+\input{generated/tropic_models}
+\end{table}
+
+\Cref{tab:models} compares five models. Counting only verification, as a microbenchmark invites one to do, is off by a factor of ten or more in a tenth of the cases. Adding all stages up, as for a sequential program, is too pessimistic.
+
+\textbf{Simple models are nearly as good.} The textbook bottleneck formula, with nominal rates and no contention, has a median error of \val{v1.ideal}\,\% against \val{v1.mdape}\,\%, and it names the right stage in \val{v1.idealstage} of \val{v1.cases} cases. Its weakness is the tail: its largest error is \val{v1.idealmax}\,\% against \val{v1.max}\,\%. The closed form of \cref{thm:rate} is as accurate as simulating the recurrences and over a hundred times faster to evaluate. We recommend the closed form. For \emph{gains}, the textbook formula has a median error of \val{v1.idealgain}\,\%, the proposed model \val{v1.gainerr}\,\%: a ratio of two predictions cancels much of the error.
+
+\textbf{Heterogeneous cores.} The homogeneous model is worse by \val{v1.h4} points on average, but where verification limits, its median error is \val{v1.homcpu}\,\% against \val{v1.procpu}\,\% (\cref{fig:heterogeneous}).
+
+\begin{figure}[htbp]
+\centering\includegraphics[width=0.75\textwidth]{fig06_heterogeneous}
+\caption{Median error by worker set. With 4P+8E the two models coincide.}
+\label{fig:heterogeneous}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering\includegraphics[width=0.75\textwidth]{fig07_error_distribution}
+\caption{Distribution of absolute errors. The proposed model and simple ones differ mainly in the tail.}
+\label{fig:distribution}
+\end{figure}
+
+\section{What produced the 3.16-fold speed-up?}
+\label{sec:factorial}
+
+An earlier version of this project measured about 190\,000 Falcon-512 verifications per second on 22 threads, and a revised one about 600\,000. The ratio, 3.16, looks like a better verifier. It is not: both call the same library function. The revision changed four things at once: persistent workers instead of threads started anew for every batch of 100 verifications with a shared lock; threads pinned to cores; Windows' execution-speed throttling switched off; and 256 distinct signatures instead of one repeated. We crossed all four factors in \val{f.processes} processes.
+
+\begin{figure}[htbp]
+\centering\includegraphics[width=\textwidth]{fig14_factorial}
+\caption{Throughput ratio of each change, applied in this order to the first version. Bars are 95\,\% intervals over processes.}
+\label{fig:factorial}
+\end{figure}
+
+At 22 threads the revised test was \val{f.total22} times as fast as the original code (interval \val{f.total22_ci}). The factor 3.16 lies inside this interval but is not reproduced as a typical value. Averaged over the other factors, persistent workers contribute \val{f.structure} (\val{f.structure_ci}) and pinning \val{f.placement} (\val{f.placement_ci}). Throttling has no detectable effect here (\val{f.throttling}, \val{f.throttling_ci}). Distinct inputs \emph{lower} throughput (\val{f.inputs}, \val{f.inputs_ci}), because a repeated signature flatters the branch predictor; the first version was too optimistic in this respect.
+
+The gain is thus \textbf{thread management and placement, not cryptography}. A real change of library, PQClean to fn-dsa, gives \val{f.library32} for 32-byte messages (\val{f.library32_ci}) and \val{f.library4096} for 4096 bytes, where both libraries spend more of their time hashing the message.
+
+\textbf{End to end.} We put the old and new worker designs into the pipeline (Falcon-512, 4P+8E). With no link limit, the new design with pinned threads is \val{w.0} times as fast (\val{w.0_ci}); the interval is wide because the old design is erratic. At 1\,Gbit/s the factor is \val{w.1e9} (\val{w.1e9_ci}), and at 100\,Mbit/s \val{w.1e8} (\val{w.1e8_ci}): no gain at all, as \cref{prop:gain} demands.

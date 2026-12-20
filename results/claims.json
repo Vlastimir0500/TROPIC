@@ -1,0 +1,594 @@
+{
+  "grid": [
+    {
+      "alg": "falcon-512",
+      "claim": "C1",
+      "claimed": 8.9,
+      "class": "not reproduced",
+      "imp": "pqclean-avx2",
+      "measured": {
+        "estimate": 29.84257803304892,
+        "hi": 29.95543654660757,
+        "lo": 29.72971951949027,
+        "runs": 15
+      },
+      "op": "verify"
+    },
+    {
+      "alg": "falcon-512",
+      "claim": "C1",
+      "claimed": 8.9,
+      "class": "not reproduced",
+      "imp": "pqclean-ref",
+      "measured": {
+        "estimate": 32.16445462071059,
+        "hi": 32.331472284453035,
+        "lo": 31.997436956968155,
+        "runs": 15
+      },
+      "op": "verify"
+    },
+    {
+      "alg": "falcon-padded-512",
+      "claim": "C1",
+      "claimed": 8.9,
+      "class": "approximately reproduced",
+      "imp": "pornin",
+      "measured": {
+        "estimate": 7.649441318369381,
+        "hi": 7.721938071086972,
+        "lo": 7.57694456565179,
+        "runs": 15
+      },
+      "op": "verify"
+    },
+    {
+      "alg": "falcon-padded-512",
+      "claim": "C1",
+      "claimed": 8.9,
+      "class": "not reproduced",
+      "imp": "pqclean-avx2",
+      "measured": {
+        "estimate": 30.42261323884656,
+        "hi": 30.655313585259417,
+        "lo": 30.1899128924337,
+        "runs": 15
+      },
+      "op": "verify"
+    },
+    {
+      "alg": "fn-dsa-512",
+      "claim": "C1",
+      "claimed": 8.9,
+      "class": "approximately reproduced",
+      "imp": "pornin",
+      "measured": {
+        "estimate": 7.644298095334193,
+        "hi": 7.804447312181503,
+        "lo": 7.4841488784868835,
+        "runs": 15
+      },
+      "op": "verify"
+    },
+    {
+      "alg": "ed25519",
+      "claim": "C2",
+      "claimed": 44.0,
+      "class": "not reproduced",
+      "imp": "aws-lc",
+      "measured": {
+        "estimate": 55.79784864839221,
+        "hi": 57.04070650426011,
+        "lo": 54.554990792524315,
+        "runs": 15
+      },
+      "op": "verify"
+    },
+    {
+      "alg": "ed25519",
+      "claim": "C2",
+      "claimed": 44.0,
+      "class": "not reproduced",
+      "imp": "dalek",
+      "measured": {
+        "estimate": 26.057180189747534,
+        "hi": 27.149284753961975,
+        "lo": 24.965075625533093,
+        "runs": 15
+      },
+      "op": "verify"
+    },
+    {
+      "alg": "ed25519/falcon-512",
+      "claim": "C3",
+      "claimed": 4.9,
+      "class": "not reproduced",
+      "imp": "dalek/pqclean-avx2",
+      "measured": {
+        "estimate": 0.870981596097519,
+        "hi": 0.9060155024688477,
+        "lo": 0.8373023846428782,
+        "runs": 15
+      },
+      "op": "verify"
+    },
+    {
+      "alg": "ed25519/falcon-512",
+      "claim": "C3",
+      "claimed": 4.9,
+      "class": "not reproduced",
+      "imp": "aws-lc/pqclean-avx2",
+      "measured": {
+        "estimate": 1.8684438460857482,
+        "hi": 1.9031199637523075,
+        "lo": 1.8343995504584336,
+        "runs": 15
+      },
+      "op": "verify"
+    },
+    {
+      "alg": "ed25519/falcon-512",
+      "claim": "C3",
+      "claimed": 4.9,
+      "class": "not reproduced",
+      "imp": "dalek/pqclean-ref",
+      "measured": {
+        "estimate": 0.8081230679550503,
+        "hi": 0.8393997031910179,
+        "lo": 0.7780118225899213,
+        "runs": 15
+      },
+      "op": "verify"
+    },
+    {
+      "alg": "ed25519/falcon-512",
+      "claim": "C3",
+      "claimed": 4.9,
+      "class": "not reproduced",
+      "imp": "aws-lc/pqclean-ref",
+      "measured": {
+        "estimate": 1.733598712034657,
+        "hi": 1.7687813950405318,
+        "lo": 1.6991158448381087,
+        "runs": 15
+      },
+      "op": "verify"
+    },
+    {
+      "alg": "ed25519/falcon-padded-512",
+      "claim": "C3",
+      "claimed": 4.9,
+      "class": "not reproduced",
+      "imp": "dalek/pornin",
+      "measured": {
+        "estimate": 3.3983179094569524,
+        "hi": 3.5326330074221746,
+        "lo": 3.269109638468522,
+        "runs": 15
+      },
+      "op": "verify"
+    },
+    {
+      "alg": "ed25519/falcon-padded-512",
+      "claim": "C3",
+      "claimed": 4.9,
+      "class": "not reproduced",
+      "imp": "aws-lc/pornin",
+      "measured": {
+        "estimate": 7.2901266954633845,
+        "hi": 7.403601493753889,
+        "lo": 7.178391122313228,
+        "runs": 15
+      },
+      "op": "verify"
+    },
+    {
+      "alg": "ed25519/falcon-padded-512",
+      "claim": "C3",
+      "claimed": 4.9,
+      "class": "not reproduced",
+      "imp": "dalek/pqclean-avx2",
+      "measured": {
+        "estimate": 0.8544318079172983,
+        "hi": 0.8892666444410767,
+        "lo": 0.8209615405508408,
+        "runs": 15
+      },
+      "op": "verify"
+    },
+    {
+      "alg": "ed25519/falcon-padded-512",
+      "claim": "C3",
+      "claimed": 4.9,
+      "class": "not reproduced",
+      "imp": "aws-lc/pqclean-avx2",
+      "measured": {
+        "estimate": 1.832940972066475,
+        "hi": 1.8620938318486473,
+        "lo": 1.8042445281850177,
+        "runs": 15
+      },
+      "op": "verify"
+    },
+    {
+      "alg": "ed25519/fn-dsa-512",
+      "claim": "C3",
+      "claimed": 4.9,
+      "class": "not reproduced",
+      "imp": "dalek/pornin",
+      "measured": {
+        "estimate": 3.4022792834091424,
+        "hi": 3.549672118625923,
+        "lo": 3.2610066325776312,
+        "runs": 15
+      },
+      "op": "verify"
+    },
+    {
+      "alg": "ed25519/fn-dsa-512",
+      "claim": "C3",
+      "claimed": 4.9,
+      "class": "not reproduced",
+      "imp": "aws-lc/pornin",
+      "measured": {
+        "estimate": 7.298624699113719,
+        "hi": 7.380413112545075,
+        "lo": 7.2177426502001225,
+        "runs": 15
+      },
+      "op": "verify"
+    },
+    {
+      "alg": "falcon-512",
+      "claim": "C1",
+      "claimed": 8.9,
+      "class": "not reproduced",
+      "imp": "pqclean-avx2",
+      "measured": {
+        "estimate": 30.10460091111614,
+        "hi": 30.265017887293716,
+        "lo": 29.944183934938565,
+        "runs": 15
+      },
+      "op": "verify_wire"
+    },
+    {
+      "alg": "falcon-512",
+      "claim": "C1",
+      "claimed": 8.9,
+      "class": "not reproduced",
+      "imp": "pqclean-ref",
+      "measured": {
+        "estimate": 32.29605207409533,
+        "hi": 32.43446059659018,
+        "lo": 32.15764355160048,
+        "runs": 15
+      },
+      "op": "verify_wire"
+    },
+    {
+      "alg": "falcon-padded-512",
+      "claim": "C1",
+      "claimed": 8.9,
+      "class": "not reproduced",
+      "imp": "pornin",
+      "measured": {
+        "estimate": 11.701484149709968,
+        "hi": 11.839148593834622,
+        "lo": 11.563819705585313,
+        "runs": 15
+      },
+      "op": "verify_wire"
+    },
+    {
+      "alg": "falcon-padded-512",
+      "claim": "C1",
+      "claimed": 8.9,
+      "class": "not reproduced",
+      "imp": "pqclean-avx2",
+      "measured": {
+        "estimate": 30.932856639969717,
+        "hi": 31.866052147501065,
+        "lo": 29.99966113243837,
+        "runs": 15
+      },
+      "op": "verify_wire"
+    },
+    {
+      "alg": "fn-dsa-512",
+      "claim": "C1",
+      "claimed": 8.9,
+      "class": "approximately reproduced",
+      "imp": "pornin",
+      "measured": {
+        "estimate": 10.272511749772358,
+        "hi": 10.494632356554531,
+        "lo": 10.050391142990184,
+        "runs": 15
+      },
+      "op": "verify_wire"
+    },
+    {
+      "alg": "ed25519",
+      "claim": "C2",
+      "claimed": 44.0,
+      "class": "not reproduced",
+      "imp": "aws-lc",
+      "measured": {
+        "estimate": 55.489645166161786,
+        "hi": 56.09351614274752,
+        "lo": 54.885774189576054,
+        "runs": 15
+      },
+      "op": "verify_wire"
+    },
+    {
+      "alg": "ed25519",
+      "claim": "C2",
+      "claimed": 44.0,
+      "class": "not reproduced",
+      "imp": "dalek",
+      "measured": {
+        "estimate": 29.112152271502442,
+        "hi": 29.71501542697145,
+        "lo": 28.509289116033433,
+        "runs": 15
+      },
+      "op": "verify_wire"
+    },
+    {
+      "alg": "ed25519/falcon-512",
+      "claim": "C3",
+      "claimed": 4.9,
+      "class": "not reproduced",
+      "imp": "dalek/pqclean-avx2",
+      "measured": {
+        "estimate": 0.9664607830086381,
+        "hi": 0.9879268234217464,
+        "lo": 0.9454611646827663,
+        "runs": 15
+      },
+      "op": "verify_wire"
+    },
+    {
+      "alg": "ed25519/falcon-512",
+      "claim": "C3",
+      "claimed": 4.9,
+      "class": "not reproduced",
+      "imp": "aws-lc/pqclean-avx2",
+      "measured": {
+        "estimate": 1.8429798021253117,
+        "hi": 1.8668716507138836,
+        "lo": 1.8193937166183962,
+        "runs": 15
+      },
+      "op": "verify_wire"
+    },
+    {
+      "alg": "ed25519/falcon-512",
+      "claim": "C3",
+      "claimed": 4.9,
+      "class": "not reproduced",
+      "imp": "dalek/pqclean-ref",
+      "measured": {
+        "estimate": 0.9008678955897953,
+        "hi": 0.9181514470563245,
+        "lo": 0.883909694752788,
+        "runs": 15
+      },
+      "op": "verify_wire"
+    },
+    {
+      "alg": "ed25519/falcon-512",
+      "claim": "C3",
+      "claimed": 4.9,
+      "class": "not reproduced",
+      "imp": "aws-lc/pqclean-ref",
+      "measured": {
+        "estimate": 1.7178982998012526,
+        "hi": 1.7326198523410168,
+        "lo": 1.7033018318891915,
+        "runs": 15
+      },
+      "op": "verify_wire"
+    },
+    {
+      "alg": "ed25519/falcon-padded-512",
+      "claim": "C3",
+      "claimed": 4.9,
+      "class": "not reproduced",
+      "imp": "dalek/pornin",
+      "measured": {
+        "estimate": 2.4868302882972877,
+        "hi": 2.539409011383022,
+        "lo": 2.4353402130461217,
+        "runs": 15
+      },
+      "op": "verify_wire"
+    },
+    {
+      "alg": "ed25519/falcon-padded-512",
+      "claim": "C3",
+      "claimed": 4.9,
+      "class": "reproduced",
+      "imp": "aws-lc/pornin",
+      "measured": {
+        "estimate": 4.742228627609407,
+        "hi": 4.785142413392795,
+        "lo": 4.699699698294472,
+        "runs": 15
+      },
+      "op": "verify_wire"
+    },
+    {
+      "alg": "ed25519/falcon-padded-512",
+      "claim": "C3",
+      "claimed": 4.9,
+      "class": "not reproduced",
+      "imp": "dalek/pqclean-avx2",
+      "measured": {
+        "estimate": 0.9417299539939945,
+        "hi": 0.9732070049095268,
+        "lo": 0.9112709852843451,
+        "runs": 15
+      },
+      "op": "verify_wire"
+    },
+    {
+      "alg": "ed25519/falcon-padded-512",
+      "claim": "C3",
+      "claimed": 4.9,
+      "class": "not reproduced",
+      "imp": "aws-lc/pqclean-avx2",
+      "measured": {
+        "estimate": 1.7958196698518478,
+        "hi": 1.8425812639677965,
+        "lo": 1.7502448058557725,
+        "runs": 15
+      },
+      "op": "verify_wire"
+    },
+    {
+      "alg": "ed25519/fn-dsa-512",
+      "claim": "C3",
+      "claimed": 4.9,
+      "class": "not reproduced",
+      "imp": "dalek/pornin",
+      "measured": {
+        "estimate": 2.834092852077158,
+        "hi": 2.903837822505266,
+        "lo": 2.7660230306061715,
+        "runs": 15
+      },
+      "op": "verify_wire"
+    },
+    {
+      "alg": "ed25519/fn-dsa-512",
+      "claim": "C3",
+      "claimed": 4.9,
+      "class": "approximately reproduced",
+      "imp": "aws-lc/pornin",
+      "measured": {
+        "estimate": 5.404436450557186,
+        "hi": 5.490263724626906,
+        "lo": 5.319950882704819,
+        "runs": 15
+      },
+      "op": "verify_wire"
+    },
+    {
+      "alg": "falcon-512/ed25519",
+      "claim": "C4",
+      "claimed": 16.3,
+      "class": "reproduced",
+      "imp": "pqclean-avx2",
+      "measured": {
+        "estimate": 16.166927083333334,
+        "hi": 16.166927083333334,
+        "lo": 16.166927083333334,
+        "runs": 0
+      },
+      "op": "pk+sig bytes"
+    },
+    {
+      "alg": "falcon-512/ed25519",
+      "claim": "C4",
+      "claimed": 16.3,
+      "class": "reproduced",
+      "imp": "pqclean-ref",
+      "measured": {
+        "estimate": 16.167118055555555,
+        "hi": 16.167118055555555,
+        "lo": 16.167118055555555,
+        "runs": 0
+      },
+      "op": "pk+sig bytes"
+    },
+    {
+      "alg": "falcon-padded-512/ed25519",
+      "claim": "C4",
+      "claimed": 16.3,
+      "class": "reproduced",
+      "imp": "pornin",
+      "measured": {
+        "estimate": 16.28125,
+        "hi": 16.28125,
+        "lo": 16.28125,
+        "runs": 0
+      },
+      "op": "pk+sig bytes"
+    },
+    {
+      "alg": "falcon-padded-512/ed25519",
+      "claim": "C4",
+      "claimed": 16.3,
+      "class": "reproduced",
+      "imp": "pqclean-avx2",
+      "measured": {
+        "estimate": 16.28125,
+        "hi": 16.28125,
+        "lo": 16.28125,
+        "runs": 0
+      },
+      "op": "pk+sig bytes"
+    }
+  ],
+  "headline": [
+    {
+      "alg": "falcon-512",
+      "claim": "C1",
+      "claimed": 8.9,
+      "class": "not reproduced",
+      "imp": "pqclean-avx2",
+      "measured": {
+        "estimate": 29.84257803304892,
+        "hi": 29.95543654660757,
+        "lo": 29.72971951949027,
+        "runs": 15
+      },
+      "op": "verify"
+    },
+    {
+      "alg": "ed25519",
+      "claim": "C2",
+      "claimed": 44.0,
+      "class": "not reproduced",
+      "imp": "dalek",
+      "measured": {
+        "estimate": 26.057180189747534,
+        "hi": 27.149284753961975,
+        "lo": 24.965075625533093,
+        "runs": 15
+      },
+      "op": "verify"
+    },
+    {
+      "alg": "ed25519/falcon-512",
+      "claim": "C3",
+      "claimed": 4.9,
+      "class": "not reproduced",
+      "imp": "dalek/pqclean-avx2",
+      "measured": {
+        "estimate": 0.870981596097519,
+        "hi": 0.9060155024688477,
+        "lo": 0.8373023846428782,
+        "runs": 15
+      },
+      "op": "verify"
+    },
+    {
+      "alg": "falcon-512/ed25519",
+      "claim": "C4",
+      "claimed": 16.3,
+      "class": "reproduced",
+      "imp": "pqclean-avx2",
+      "measured": {
+        "estimate": 16.166927083333334,
+        "hi": 16.166927083333334,
+        "lo": 16.166927083333334,
+        "runs": 0
+      },
+      "op": "pk+sig bytes"
+    }
+  ]
+}

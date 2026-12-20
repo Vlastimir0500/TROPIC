@@ -16,6 +16,9 @@ Defects found in this project's own framework. Each has a guard that fails if th
 | B10 | Calibration and runs heated the machine, so later measurements described another state than earlier ones | Same verification 39 to 79 us within 40 s of full load | Rest of one third of the CPU time used after each run | `rest` in `src/bin/tropic.rs` |
 | B11 | Event simulation and recurrence broke ties between simultaneously free workers differently | Exact comparison failed on some random systems | One documented rule: lowest index first | `test_event_simulation_equals_recurrences_exactly` |
 | B12 | The pairwise selection objective counted an interaction of a probe with itself, so its exact search and its heuristic disagreed and the search did not terminate | None in results; found by the unit test before any use | Diagonal set to zero | `test_selectors_against_enumeration` |
+| B13 | The emulated link starts each transmission when the source thread returns from the previous one, not when it should have ended | About 1.2 us lost per transaction; delivered rate 97 % of the configured one in the median, 86 % at worst, in link-limited runs. Predictions were not corrected and are too optimistic there | **Not fixed**: the data were taken with it. Quantified in `results/tropic/link_overhead.json` and reported in the paper | `tropic/link_overhead.py` |
+| B14 | Pipeline tests ran in parallel on the same pinned cores | The pacing test failed in 8 of 8 parallel runs and 1 of 8 serial runs | Tests take a lock; the median of three runs is judged | `alone` in `tests/pipeline.rs` |
+| B15 | The pacing test assumed that verification is much faster than the emulated limit, which is false in a debug build (about 430 transactions per second) | The test failed in every debug run; no effect on data, which come from optimised builds | Debug builds test a tenth of the limits | `pacing_delivers_the_configured_limits` |
 
 ## Behaviour of third-party libraries
 

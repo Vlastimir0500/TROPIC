@@ -1,0 +1,109 @@
+\section{Ablation studies}
+\label{sec:ablation}
+
+\begin{table}[htbp]
+\centering
+\caption{Part~I: the proposed model with one component removed. Extra error is the mean paired difference in absolute percentage error, with its 95\,\% interval.}
+\label{tab:ablation}
+\small
+\input{generated/tropic_ablation}
+\end{table}
+
+\Cref{tab:ablation} removes one component at a time. Contention between cores of a class matters: without it the median error rises from \val{v1.mdape} to \val{v1.nocontention}\,\%. The fixed cost of a file write does not change the median but prevents errors of up to \val{v1.nofixedmax}\,\%. Copy and record costs and the event recurrence contribute nothing measurable; a reader who wants the simplest adequate model should drop both.
+
+For Part~II the ablation concerns the state model (\cref{tab:stateablation}). The shared ``warm'' direction is the important addition; splitting verification from the clock loop without it did not help. This table was computed after the main results had been seen and is exploratory.
+
+\begin{table}[htbp]
+\centering
+\caption{Part~II, exploratory: four probes chosen and interpreted with reduced state models. Absolute percentage error on the evaluation set.}
+\label{tab:stateablation}
+\small
+\input{generated/tropic_stateablation}
+\end{table}
+
+\section{Results II: few measurements on a changing machine}
+\label{sec:v2}
+
+\begin{figure}[htbp]
+\centering\includegraphics[width=0.95\textwidth]{fig11_drift}
+\caption{Falcon-512 verification time under repeated load, three runs per duty cycle, and the first observation that prompted this part.}
+\label{fig:drift}
+\end{figure}
+
+\begin{table}[htbp]
+\centering
+\caption{Preregistered hypotheses, Part II, with four probes. Differences are in percentage points of absolute error; positive means that the proposed method is better, except in H5.}
+\label{tab:hypotheses2}
+\small
+\begin{tabular}{@{}p{0.50\textwidth}lll@{}}
+\toprule
+Hypothesis & Result & 95\,\% interval & Verdict\\
+\midrule
+H5: median error within 2 points of all \val{v2.probes} probes & \val{v2.h5} & \val{v2.h5_ci} & \val{v2.H5}\\
+H6: beats the old calibration when the machine is not rested & \val{v2.h6} & \val{v2.h6_ci} & \val{v2.H6}\\
+H7: beats six rules, of which four ignore the limiting stage & \val{v2.h7} & see \cref{tab:selectors} & \val{v2.H7}\\
+H8: pairwise graph objective is no better, margin 0.5 points & \val{v2.h8} & \val{v2.h8_ci} & \val{v2.H8}\\
+H9: limiting stage found as often as with all probes & \val{v2.acc4} / \val{v2.accfull}\,\% & --- & \val{v2.H9}\\
+H10: sentinel rule saves time at no more than 1 point & \val{v2.sent} / \val{v2.p4}\,\% & --- & \val{v2.H10}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+All six evaluation processes completed and none was rejected: \val{v2.epochs} epochs, \val{v2.runs} pipeline runs, workloads and worker sets not used before.
+
+\textbf{Few probes are enough.} Four probes take \val{v2.cost4}\,s of measuring, \val{v2.costshare}\,\% of the full pool, and reach a median error of \val{v2.p4}\,\% against \val{v2.full}\,\% (\cref{tab:hypotheses2,fig:budget}). The chosen four are verification on all cores at once, a durable write, and one verification each on a P- and an E-core. More is not always better: with seven or eight probes the error rises slightly, a sign that the state model is imperfect.
+
+\begin{figure}[htbp]
+\centering\includegraphics[width=0.95\textwidth]{fig12_budget}
+\caption{Median error on the evaluation set against the number of fresh probes.}
+\label{fig:budget}
+\end{figure}
+
+\textbf{When are fresh measurements needed?} \Cref{fig:conditions} answers this more sharply than the hypothesis does. When Windows throttles the process, the old calibration has a median error of \val{x.ecov1}\,\%, and four probes reduce it to \val{x.ecop4}\,\%, although training never contained this state. In the ordinary working, loaded and recovering states the old calibration has \val{x.seenv1}\,\% and four probes \val{x.seenp4}\,\%; the mean gain there is \val{x.seendiff} points with an interval of \val{x.seendiff_ci}, which includes zero. \emph{The large average gain in H6 comes from throttling.} This split was not preregistered.
+
+\begin{figure}[htbp]
+\centering\includegraphics[width=0.95\textwidth]{fig13_conditions}
+\caption{Median error by machine condition. Conditions marked * did not occur in training.}
+\label{fig:conditions}
+\end{figure}
+
+Knowing only the average warm state, without any measurement, gives \val{v2.warm}\,\%. Four probes are better by \val{v2.nomeas} points on average (\val{v2.nomeas_ci}).
+
+\textbf{Which rule should choose the probes?}
+
+\begin{table}[htbp]
+\centering
+\caption{Selection rules at four probes, all with the same state model. The difference is the mean paired absolute error, rule minus proposed, in points. Rules marked $\dagger$ use no information about the pipeline.}
+\label{tab:selectors}
+\small
+\input{generated/tropic_selectors}
+\end{table}
+
+The proposed rule beats \val{v2.beaten}. It does not beat the D-optimal design, which has the lower median, and it is indistinguishable from mRMR (\cref{tab:selectors}). \emph{The hypothesis that knowledge of the limiting stage is needed to choose good measurements is therefore not established.} Random probes are a strong baseline too: four random ones give a median error of \val{v2.rand4}\,\% on average, eight give \val{v2.rand8}\,\%. Once the state model is good, the choice of probes matters less than having a few fresh ones.
+
+\textbf{The graph objective.} The quadratic objective predicts a set that is \val{v2.qj} times worse in $J$ than ours at four probes. The measured difference is \val{v2.h8} points (\val{v2.h8_ci}). We cannot exclude that the graph rule is better by more than the 0.5 points we had fixed, so H8 is not supported. \Cref{prop:quadratic} is true, but its practical weight here is small, and $J$ is not a reliable guide to differences of this size.
+
+\textbf{Recalibration policy.} The sentinel rule recalibrated in \val{v2.sentrate}\,\% of epochs and cut measuring time from \val{v2.cost4} to \val{v2.sentcost}\,s per epoch at an error of \val{v2.sent}\,\% (\cref{fig:policies}). A fixed schedule, every third epoch, has a 90th percentile of \val{v2.thirdp90}\,\% against \val{v2.sentp90}\,\%: it misses the changes that matter.
+
+\begin{figure}[htbp]
+\centering\includegraphics[width=0.72\textwidth]{fig15_policies}
+\caption{Recalibration policies, replayed on the evaluation epochs.}
+\label{fig:policies}
+\end{figure}
+
+\section{Sensitivity analysis}
+\label{sec:sensitivity}
+
+\begin{table}[htbp]
+\centering
+\caption{Which quantities matter? Share of the expected squared error of the predictions that comes from each group of cells before measuring, and the median size of the change that group showed in evaluation epochs that were not rested.}
+\label{tab:influence}
+\small
+\input{generated/tropic_influence}
+\end{table}
+
+\Cref{tab:influence} ranks hardware quantities by influence on the predictions for our target workloads. Verification time on P-cores comes first, then durable writes and verification on E-cores. Copy times change by a third and still carry no weight, since copying never limits these workloads: a quantity can be variable and irrelevant. The ranking is computed from the fitted model and depends on the chosen workloads.
+
+By the model's account, four probes remove \val{x.after4}\,\% of the expected squared error and all \val{v2.probes} remove \val{x.afterall}\,\%. After the four, no single further probe would remove another 1\,\% of the initial error. In this sense \val{v2.rest} of \val{v2.probes} calibration measurements can be left out, at the measured price of \val{v2.h5} points in median error.
+
+\textbf{Cost of computing.} Choosing four probes takes \val{v2.tsel}\,s once, after fitting; exhaustive search over three probes takes \val{v2.texact}\,s and improves the expected error by \val{v2.exactgain}\,\%. A prediction takes under a millisecond.

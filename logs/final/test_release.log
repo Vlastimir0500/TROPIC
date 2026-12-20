@@ -1,0 +1,295 @@
+   Compiling pqc-chain-bench v0.1.0 (C:\Users\annoy\Caltech-PQC-Research)
+    Finished `release` profile [optimized] target(s) in 46.89s
+     Running unittests src\lib.rs (target-tropic\release\deps\pqcbench-cbd7b39b06b73049.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src\bin\analyze.rs (target-tropic\release\deps\analyze-3563240948d8fc1a.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src\bin\bench.rs (target-tropic\release\deps\bench-22d66bc4904716eb.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src\bin\bench_v0.rs (target-tropic\release\deps\bench_v0-75ce96fc7c5d2a3b.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src\bin\coldstart.rs (target-tropic\release\deps\coldstart-68ac3dc35915678a.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src\bin\concurrent.rs (target-tropic\release\deps\concurrent-93aeb8d765c71310.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src\bin\engineering.rs (target-tropic\release\deps\engineering-723a85cd27c5237f.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src\bin\memprobe.rs (target-tropic\release\deps\memprobe-4eb422d1f2d74390.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src\bin\model.rs (target-tropic\release\deps\model-266cc8fa350d51b2.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src\bin\tropic.rs (target-tropic\release\deps\tropic-2651771e0885bc84.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\framework.rs (target-tropic\release\deps\framework-2636a16299c2bae0.exe)
+
+running 17 tests
+test block_limits_match_hand_calculation ... ok
+test inline_projection_matches_hand_calculation ... ok
+test paired_ratio_is_exact_for_constant_ratio_and_antisymmetric ... ok
+test percentiles_need_enough_observations ... ok
+test registration_is_never_free_and_break_even_is_consistent ... ok
+test run_interval_matches_worked_example ... ok
+test scaling_order_visits_each_core_before_smt_siblings ... ok
+test transaction_round_trip_and_rejection ... ok
+test workload_rng_is_reproducible ... ok
+test unit_conversions ... ok
+test registered_projection_charges_key_reference_and_state ... ok
+test descriptive_statistics_match_hand_calculation ... ok
+test t_critical_values_match_published_tables ... ok
+test b2_default_fixture_uses_many_distinct_signatures ... ok
+test b1_cells_stay_on_the_pinned_core_with_throttling_disabled ... ok
+test bench_output_schema ... ok
+test cell_order_is_randomised_and_reproducible_from_the_seed ... ok
+
+test result: ok. 17 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.28s
+
+     Running tests\functional.rs (target-tropic\release\deps\functional-b0331bfabfbe34ec.exe)
+
+running 162 tests
+test ed25519_dalek_lib::rejects_malformed_encodings ... ok
+test ed25519_dalek_lib::sizes_match_specification ... ok
+test ed25519_dalek_lib::rejects_modified_message_signature_and_wrong_key ... ok
+test ed25519_dalek_lib::round_trip_and_message_lengths ... ok
+test falcon512_avx2::rejects_malformed_encodings ... ok
+test deterministic_schemes_repeat_and_hedged_schemes_do_not ... ok
+test falcon1024_avx2::rejects_modified_message_signature_and_wrong_key ... ok
+test falcon512_avx2::round_trip_and_message_lengths ... ok
+test ed25519_dalek_lib::repeated_and_concurrent_execution_is_consistent ... ok
+test falcon512_avx2::rejects_modified_message_signature_and_wrong_key ... ok
+test falcon1024_avx2::sizes_match_specification ... ok
+test ed25519_aws::sizes_match_specification ... ok
+test ed25519_aws::rejects_malformed_encodings ... ok
+test falcon1024_avx2::rejects_malformed_encodings ... ok
+test falcon512_avx2::sizes_match_specification ... ok
+test ed25519_aws::rejects_modified_message_signature_and_wrong_key ... ok
+test ed25519_aws::round_trip_and_message_lengths ... ok
+test falcon1024_avx2::round_trip_and_message_lengths ... ok
+test falcon512_ref::rejects_modified_message_signature_and_wrong_key ... ok
+test falcon1024_ref::sizes_match_specification ... ok
+test falcon512_avx2::repeated_and_concurrent_execution_is_consistent ... ok
+test falcon1024_avx2::repeated_and_concurrent_execution_is_consistent ... ok
+test falcon512_ref::rejects_malformed_encodings ... ok
+test falcon512_ref::repeated_and_concurrent_execution_is_consistent ... ok
+test ed25519_aws::repeated_and_concurrent_execution_is_consistent ... ok
+test falcon_padded1024_rust::round_trip_and_message_lengths ... ok
+test falcon1024_ref::round_trip_and_message_lengths ... ok
+test falcon_padded1024_rust::rejects_malformed_encodings ... ok
+test falcon1024_ref::rejects_malformed_encodings ... ok
+test falcon_padded512_avx2::sizes_match_specification ... ok
+test falcon_padded512_avx2::rejects_malformed_encodings ... ok
+test falcon1024_ref::rejects_modified_message_signature_and_wrong_key ... ok
+test falcon_padded512_avx2::round_trip_and_message_lengths ... ok
+test falcon512_ref::sizes_match_specification ... ok
+test falcon_padded512_rust::rejects_modified_message_signature_and_wrong_key ... ok
+test falcon_padded512_rust::rejects_malformed_encodings ... ok
+test falcon_padded1024_avx2::sizes_match_specification ... ok
+test falcon_padded512_avx2::rejects_modified_message_signature_and_wrong_key ... ok
+test falcon_padded1024_avx2::round_trip_and_message_lengths ... ok
+test falcon_padded1024_avx2::rejects_malformed_encodings ... ok
+test falcon_padded512_avx2::repeated_and_concurrent_execution_is_consistent ... ok
+test falcon512_ref::round_trip_and_message_lengths ... ok
+test falcon_padded1024_rust::rejects_modified_message_signature_and_wrong_key ... ok
+test falcon_padded1024_rust::sizes_match_specification ... ok
+test falcon1024_ref::repeated_and_concurrent_execution_is_consistent ... ok
+test falcon_padded1024_avx2::repeated_and_concurrent_execution_is_consistent ... ok
+test falcon_padded1024_rust::repeated_and_concurrent_execution_is_consistent ... ok
+test falcon_padded512_rust::sizes_match_specification ... ok
+test falcon_padded512_rust::round_trip_and_message_lengths ... ok
+test fndsa512::sizes_match_specification ... ok
+test fndsa1024::rejects_malformed_encodings ... ok
+test fndsa512::rejects_malformed_encodings ... ok
+test fndsa512::round_trip_and_message_lengths ... ok
+test falcon_padded1024_avx2::rejects_modified_message_signature_and_wrong_key ... ok
+test fndsa512::rejects_modified_message_signature_and_wrong_key ... ok
+test fndsa1024::sizes_match_specification ... ok
+test fndsa1024::round_trip_and_message_lengths ... ok
+test fndsa512::repeated_and_concurrent_execution_is_consistent ... ok
+test falcon_padded512_rust::repeated_and_concurrent_execution_is_consistent ... ok
+test interop_ed25519 ... ok
+test fndsa1024::repeated_and_concurrent_execution_is_consistent ... ok
+test fndsa1024::rejects_modified_message_signature_and_wrong_key ... ok
+test mldsa44_aws::rejects_malformed_encodings ... ok
+test mldsa44_aws::rejects_modified_message_signature_and_wrong_key ... ok
+test mldsa44_libcrux::rejects_malformed_encodings ... ok
+test mldsa44_aws::sizes_match_specification ... ok
+test mldsa44_libcrux::rejects_modified_message_signature_and_wrong_key ... ok
+test mldsa44_libcrux::sizes_match_specification ... ok
+test mldsa44_ref::rejects_malformed_encodings ... ok
+test mldsa44_libcrux::round_trip_and_message_lengths ... ok
+test mldsa44_ref::rejects_modified_message_signature_and_wrong_key ... ok
+test mldsa44_aws::round_trip_and_message_lengths ... ok
+test mldsa44_ref::sizes_match_specification ... ok
+test mldsa44_ref::round_trip_and_message_lengths ... ok
+test mldsa44_libcrux::repeated_and_concurrent_execution_is_consistent ... ok
+test mldsa44_rust::rejects_malformed_encodings ... ok
+test mldsa44_rust::rejects_modified_message_signature_and_wrong_key ... ok
+test mldsa44_aws::repeated_and_concurrent_execution_is_consistent ... ok
+test interop_p256 ... ok
+test mldsa44_rust::sizes_match_specification ... ok
+test mldsa65_aws::rejects_malformed_encodings ... ok
+test interop_secp256k1 ... ok
+test mldsa44_ref::repeated_and_concurrent_execution_is_consistent ... ok
+test mldsa65_libcrux::rejects_malformed_encodings ... ok
+test mldsa65_aws::sizes_match_specification ... ok
+test mldsa65_aws::rejects_modified_message_signature_and_wrong_key ... ok
+test mldsa65_libcrux::rejects_modified_message_signature_and_wrong_key ... ok
+test mldsa65_libcrux::round_trip_and_message_lengths ... ok
+test mldsa44_rust::round_trip_and_message_lengths ... ok
+test mldsa65_aws::round_trip_and_message_lengths ... ok
+test mldsa44_rust::repeated_and_concurrent_execution_is_consistent ... ok
+test interop_falcon_padded512 ... ok
+test mldsa65_libcrux::repeated_and_concurrent_execution_is_consistent ... ok
+test mldsa65_libcrux::sizes_match_specification ... ok
+test mldsa65_ref::rejects_malformed_encodings ... ok
+test mldsa65_ref::sizes_match_specification ... ok
+test interop_mldsa44 ... ok
+test mldsa65_rust::rejects_malformed_encodings ... ok
+test mldsa65_rust::sizes_match_specification ... ok
+test mldsa65_rust::rejects_modified_message_signature_and_wrong_key ... ok
+test mldsa87_aws::rejects_malformed_encodings ... ok
+test mldsa65_aws::repeated_and_concurrent_execution_is_consistent ... ok
+test mldsa65_ref::rejects_modified_message_signature_and_wrong_key ... ok
+test mldsa65_ref::round_trip_and_message_lengths ... ok
+test mldsa87_libcrux::rejects_malformed_encodings ... ok
+test mldsa87_aws::sizes_match_specification ... ok
+test mldsa87_aws::rejects_modified_message_signature_and_wrong_key ... ok
+test mldsa87_libcrux::sizes_match_specification ... ok
+test mldsa87_ref::rejects_malformed_encodings ... ok
+test mldsa87_libcrux::rejects_modified_message_signature_and_wrong_key ... ok
+test mldsa87_aws::round_trip_and_message_lengths ... ok
+test mldsa87_libcrux::round_trip_and_message_lengths ... ok
+test mldsa65_rust::round_trip_and_message_lengths ... ok
+test mldsa65_rust::repeated_and_concurrent_execution_is_consistent ... ok
+test mldsa87_libcrux::repeated_and_concurrent_execution_is_consistent ... ok
+test mldsa87_ref::sizes_match_specification ... ok
+test mldsa65_ref::repeated_and_concurrent_execution_is_consistent ... ok
+test mldsa87_rust::rejects_malformed_encodings ... ok
+test mldsa87_rust::sizes_match_specification ... ok
+test mldsa87_ref::round_trip_and_message_lengths ... ok
+test p256_aws::rejects_malformed_encodings ... ok
+test mldsa87_ref::rejects_modified_message_signature_and_wrong_key ... ok
+test p256_aws::sizes_match_specification ... ok
+test p256_rust::rejects_malformed_encodings ... ok
+test p256_aws::rejects_modified_message_signature_and_wrong_key ... ok
+test p256_aws::round_trip_and_message_lengths ... ok
+test mldsa87_aws::repeated_and_concurrent_execution_is_consistent ... ok
+test mldsa87_rust::rejects_modified_message_signature_and_wrong_key ... ok
+test interop_mldsa65 ... ok
+test p256_rust::round_trip_and_message_lengths ... ok
+test p256_rust::rejects_modified_message_signature_and_wrong_key ... ok
+test p256_aws::repeated_and_concurrent_execution_is_consistent ... ok
+test mldsa87_rust::round_trip_and_message_lengths ... ok
+test interop_falcon512 ... ok
+test p256_rust::sizes_match_specification ... ok
+test secp256k1_c::rejects_malformed_encodings ... ok
+test secp256k1_c::rejects_modified_message_signature_and_wrong_key ... ok
+test pre_draft_fndsa_is_not_round3_falcon ... ok
+test secp256k1_c::sizes_match_specification ... ok
+test secp256k1_rust::rejects_malformed_encodings ... ok
+test p256_rust::repeated_and_concurrent_execution_is_consistent ... ok
+test secp256k1_rust::rejects_modified_message_signature_and_wrong_key ... ok
+test secp256k1_rust::sizes_match_specification ... ok
+test secp256k1_c::round_trip_and_message_lengths ... ok
+test mldsa87_ref::repeated_and_concurrent_execution_is_consistent ... ok
+test secp256k1_rust::round_trip_and_message_lengths ... ok
+test slh128f::rejects_malformed_encodings ... ok
+test secp256k1_c::repeated_and_concurrent_execution_is_consistent ... ok
+test interop_mldsa87 ... ok
+test mldsa87_rust::repeated_and_concurrent_execution_is_consistent ... ok
+test secp256k1_rust::repeated_and_concurrent_execution_is_consistent ... ok
+test slh128f::sizes_match_specification ... ok
+test slh128f::rejects_modified_message_signature_and_wrong_key ... ok
+test slh128f::round_trip_and_message_lengths ... ok
+test interop_falcon_padded1024 ... ok
+test slh128f::repeated_and_concurrent_execution_is_consistent ... ok
+test interop_falcon1024 ... ok
+test slh128s::sizes_match_specification ... ok
+test slh128s::rejects_modified_message_signature_and_wrong_key ... ok
+test slh128s::rejects_malformed_encodings ... ok
+test slh128s::repeated_and_concurrent_execution_is_consistent ... ok
+test slh128s::round_trip_and_message_lengths ... ok
+
+test result: ok. 162 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 4.12s
+
+     Running tests\kat.rs (target-tropic\release\deps\kat-b83d836343374db0.exe)
+
+running 12 tests
+test rfc6979_p256_signatures_match ... ok
+test rfc8032_ed25519_signatures_match ... ok
+test acvp_slhdsa_sigver ... ok
+test acvp_mldsa_keygen ... ok
+test falcon_round3_kat_verify ... ok
+test wycheproof_ed25519 ... ok
+test wycheproof_secp256k1_bitcoin_rules ... ok
+test acvp_mldsa_sigver ... ok
+test acvp_mldsa_siggen ... ok
+test wycheproof_p256 ... ok
+test acvp_slhdsa_keygen ... ok
+test wycheproof_mldsa ... ok
+
+test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.84s
+
+     Running tests\memory.rs (target-tropic\release\deps\memory-70142d727dc9636e.exe)
+
+running 1 test
+test probes_report_known_usage ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+     Running tests\pipeline.rs (target-tropic\release\deps\pipeline-5c3af76fbc97218b.exe)
+
+running 5 tests
+test recurrence_matches_hand_calculation ... ok
+test recurrence_grows_at_the_bottleneck_rate ... ok
+test every_mode_records_each_transaction_once_with_the_right_verdict ... ok
+test pacing_delivers_the_configured_limits ... ok
+test paired_libraries_agree_on_every_transaction ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 12.33s
+
+   Doc-tests pqcbench
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

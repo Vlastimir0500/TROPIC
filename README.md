@@ -1,43 +1,35 @@
-# Post-quantum signature benchmarks and blockchain authentication cost
+# TROPIC: when does faster signature verification make a blockchain node faster?
 
-Preliminary research by Rattan Deep, University of Arizona, December 2026. Prepared for discussion with Professor Tony Yue Yu's cryptography research group. Not peer reviewed or endorsed, and not a Caltech publication.
+Preliminary research by Rattan Deep, University of Arizona, December 2026. Prepared for discussion with Professor Tony Yue Yu's research group. Not peer reviewed, not endorsed by that group, and not a Caltech publication.
 
-The project measures Ed25519, ECDSA (secp256k1, P-256), Falcon, ML-DSA and SLH-DSA in several implementations under one harness, tests four earlier performance claims, and projects the cost of signatures on a ledger.
+TROPIC predicts the throughput of an authentication pipeline (link, verification workers, recorder, storage) from isolated measurements, and says when a faster post-quantum verifier helps. It also chooses a few fresh measurements when the state of the machine has changed.
 
-**Start here:** [`reports/PQC_Blockchain_Research_Report.pdf`](reports/PQC_Blockchain_Research_Report.pdf), then [`reports/MEETING_BRIEF.md`](reports/MEETING_BRIEF.md).
+**Start here:** [`reports/EXECUTIVE_SUMMARY.md`](reports/EXECUTIVE_SUMMARY.md), then [`reports/TROPIC_Research_Paper.pdf`](reports/TROPIC_Research_Paper.pdf).
+
+## Use
+
+```
+python reproduce.py check     validate the delivered results from raw data (about five minutes)
+python reproduce.py report    rebuild tables, figures and PDFs
+python reproduce.py all       repeat the study on an idle machine on mains power (about 3.5 hours)
+```
+
+Requirements are in [`REPRODUCE.md`](REPRODUCE.md).
 
 ## Layout
 
 | Path | Content |
 |---|---|
-| `src/schemes.rs` | One adapter per implementation; no primitive is modified |
-| `src/harness.rs`, `platform.rs`, `memory.rs`, `stats.rs` | Timing, core control, allocation and stack probes, statistics |
-| `src/model.rs` | Storage, bandwidth, block and CPU cost model |
-| `src/harness_v0.rs` | The first harness, kept as the baseline for comparison |
-| `src/bin/` | `bench`, `concurrent`, `memprobe`, `coldstart`, `engineering`, `analyze`, `model` |
-| `benches/` | Criterion cross-check |
-| `tests/` | Known-answer, functional, framework and regression tests; vectors with provenance |
-| `config/` | Earlier claims, pre-registered design, model assumptions |
-| `data/raw/` | Every timed sample, one file per process, and the run schedule |
-| `results/` | Tables computed from raw data (`data/processed/` explains the split) |
-| `figures/` | PDF, SVG, PNG and `MANIFEST.json` (dataset and hash behind each figure) |
-| `scripts/` | Campaign runner, independent Python validation, figures, LaTeX tables, final checks |
-| `reports/` | Report source and PDF, bug report, corrections, test results, meeting documents |
+| `reports/` | Paper, mathematical model, defence document, summaries, bug report, `VERIFICATION.json` (source of every number) |
+| `research/` | Model, proofs, preregistration, related work, novelty audit, audit of the earlier study |
+| `tropic/` | Model, state model, probe selection, campaign runner, scoring, figures, checks (Python) |
+| `src/pipeline.rs`, `src/bin/tropic.rs` | The testbed (Rust) |
+| `src/` (rest), `benches/`, `run_all.ps1` | The earlier benchmark of signature libraries, which supplied the harness |
+| `tests/` | Known-answer, functional and regression tests |
+| `data/tropic/`, `results/tropic/` | Raw data, frozen predictions and scores; `superseded/` holds discarded data with reasons |
+| `data/raw/`, `results/` | Raw data and results of the earlier benchmark |
+| `reports/superseded_draft/` | Unfinished draft about the earlier benchmark |
 
-## Use
+Git tags `tropic-v1-frozen` and `tropic-v2-frozen` mark the states committed before the corresponding evaluation runs.
 
-```powershell
-pwsh ./run_all.ps1 -SkipBenchmarks   # tests, analysis, figures and PDF from the recorded data
-pwsh ./run_all.ps1                   # everything, about two hours on an idle machine on mains power
-./target/release/bench.exe --out x.jsonl --run 0 --seed 1 --imps falcon-512,ed25519 --ops verify,verify_wire
-```
-
-See [`REPRODUCE.md`](REPRODUCE.md) for requirements and [`docs/METHODOLOGY.md`](docs/METHODOLOGY.md) for the measurement method.
-
-## Reading the numbers
-
-* Latencies describe particular library versions on one laptop. They do not rank algorithms in general.
-* `verify` starts from parsed inputs; `verify_wire` starts from bytes and is the figure to compare between libraries.
-* Storage, bandwidth and block figures are projections from a model. No blockchain was run.
-* Falcon is not yet a NIST standard, and the FN-DSA rows follow a library author's guess at a future draft.
-* This is benchmark code. Do not use the adapters in production.
+No cryptographic code is modified. The testbed is not a blockchain, and its link and storage limits are emulated.

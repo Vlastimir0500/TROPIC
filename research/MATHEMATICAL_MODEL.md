@@ -136,7 +136,7 @@ A *cell* is one elementary time: parse-and-verify for a library, payload, core c
 
     l = l_ref + d,    d ~ N(0, K),    K = sum_e s_e A_e.
 
-`l_ref` is the rested state. Each `A_e` is a 0/1 matrix stating which cells share an effect: all cells, cells of one core class, of one class at one load level, of one library, of one library on one class, copies, writes, and the cell alone. The variances `s_e` are fitted on training epochs. After probes `S` with log readings `y`, `l` is Gaussian with the usual mean `l^` and covariance `K_S` [S].
+`l_ref` is the rested state. Most `A_e` are 0/1 matrices stating which cells share an effect: all cells, all verifications, all clock loops, cells of one core class, of one class at one load level, of one library, of one library on one class, copies, writes, and the cell alone. The last is `u u^T`, with `u` the mean shift of training epochs that were not rested. The variances `s_e` are fitted on training epochs. A first version without the separate verification and clock effects and without `u` failed on the training data; see the amendments in `PREREGISTRATION.md`. After probes `S` with log readings `y`, `l` is Gaussian with the usual mean `l^` and covariance `K_S` [S].
 
 ## 10. The max-plus model in logarithmic cells
 

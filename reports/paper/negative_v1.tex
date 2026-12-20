@@ -1,0 +1,22 @@
+\section{Negative results and model failures}
+\label{sec:negative}
+
+\textbf{The model is too optimistic when verification limits.} There its median error is \val{v1.procpu}\,\%, twice the overall figure, and \val{v1.cpuover} configurations are overpredicted, by a median of \val{v1.cpubias}\,\%. For 2P+4E the median is \val{v1.mixbias}\,\%. Calibration never loaded both core classes together, so shared power and cache are missing from the model. This also shifts the predicted crossovers.
+
+\textbf{Durable writes are the worst case.} The largest error, \val{v1.durmax}\,\%, belongs to a durable write; with storage in memory the largest is \val{v1.memmax}\,\% (\cref{fig:failures}). The time of a flush depends on the state of the device, which a short calibration does not capture.
+
+\begin{figure}[htbp]
+\centering\includegraphics[width=0.78\textwidth]{fig10_failures}
+\caption{Signed error against the distance from a regime boundary. The band is $\pm10\,\%$.}
+\label{fig:failures}
+\end{figure}
+
+\textbf{The emulated link is slower than it claims.} After the evaluation we found that the testbed loses about \val{l.us}\,µs per transaction between two emulated transmissions. In link-limited runs the delivered rate was \val{l.median}\,\% of the configured one in the median and \val{l.min}\,\% at worst. The frozen predictions assume an exact link, so this counts as model error throughout. As an exploratory check we estimated the constant from Part~I and applied it unchanged to the Part~II evaluation runs. Where the link limits, the median error falls from \val{l.p2a} to \val{l.p2b}\,\%; over all runs it falls from \val{l.p2alla} to \val{l.p2allb}\,\%. We do not use the corrected figures elsewhere.
+
+\textbf{Parts of the model earn nothing.} The event recurrence, the copy and the record costs do not improve accuracy on this machine (\cref{sec:ablation}).
+
+\textbf{Two calibrations had to be thrown away.} In the first the link, recorder and writer cores were idle, and development predictions were 10--37\,\% too high. The second heated the machine, so its later values described another state than its earlier ones. Both data sets are kept.
+
+\textbf{The drift that started Part~II is not a constant.} The first observation was \val{drift.first} to \val{drift.last}\,µs in one 40\,s run. In three repetitions under continuous load the peak was \val{drift.pmin} to \val{drift.pmax} times the initial value on P-cores and \val{drift.emin} to \val{drift.emax} times on E-cores, and it was not monotone (\cref{fig:drift}). With pauses that leave 15\,\% load there was no trend. A correction by elapsed time would therefore fail.
+
+\textbf{The first selection method failed.} Its state model tied verification to the clock loop. On the training epochs its four probes gave a median error of 18.5\,\%, worse than four random probes (9.8\,\%) and worse than the old calibration (13.5\,\%). It chose clock loops and file writes: cheap, precise and beside the point. The correction in \cref{sec:selection} was made from training data, before any evaluation epoch existed.

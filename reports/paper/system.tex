@@ -1,7 +1,7 @@
 \section{System architecture}
 \label{sec:system}
 
-\begin{figure}[t]
+\begin{figure}[htbp]
 \centering
 \includegraphics[width=\textwidth]{fig01_architecture}
 \caption{The testbed. Copying, parsing, verification, recording and file writes are executed. Link and storage \emph{limits} are emulated by pacing inside the process.}
@@ -12,7 +12,7 @@
 
 Every transaction holds a payload, a public key and a signature made with local test keys; 512 distinct ones are cycled, and one in 128 is invalid. The recorder checks every verdict. For each scheme two unmodified libraries verify \emph{the same bytes} (\cref{tab:libraries}), so that a change of library changes the verification time and nothing else.
 
-\begin{table}[t]
+\begin{table}[htbp]
 \centering
 \caption{Libraries. Service times are medians for a 1024-byte payload with one worker, including parsing.}
 \label{tab:libraries}
