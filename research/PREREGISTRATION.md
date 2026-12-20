@@ -16,10 +16,10 @@ A development set (24 configurations with calibrated payloads and core sets) may
 
 * Payloads 256 and 4096 bytes: never calibrated.
 * Worker sets 2P, 4E, 2P+4E, 4P+8E: never calibrated. The mixed sets are the reserved hardware configurations: no calibration run uses both core classes at once.
-* *Stratified* group: 4 configurations per scheme and worker set, balanced over the predicted limiting stage. *Sweep* group: link bandwidth through the predicted crossovers, 10 points per scheme. Every configuration is run with both verification libraries.
-* *Perturbed* group: 30 randomly chosen stratified configurations with each stage slowed by 25 % in turn.
+* *Stratified* group: 3 configurations per scheme and worker set, balanced over the predicted limiting stage. *Sweep* group: link bandwidth through the predicted crossovers, 8 points per scheme. Every configuration is run with both verification libraries.
+* *Perturbed* group: 24 randomly chosen stratified configurations with each stage slowed by 25 % in turn.
 
-**Unit of analysis.** One process runs the whole design once in random order. The result for a configuration is the median over processes. Ten processes are planned. If fewer complete on mains power, the number is reported and the criteria stay the same.
+**Unit of analysis.** One process runs the whole design once in random order. The result for a configuration is the median over processes. Six processes are planned. If fewer complete on mains power, the number is reported and the criteria stay the same.
 
 **Throughput.** Transactions recorded between the end of the first retained block and the end of the last block, divided by that time; the first quarter of the blocks (at least two) is start-up.
 
@@ -58,6 +58,15 @@ Verification only; sequential sum; textbook bottleneck `min(C, B/S, D/S)` with n
 * Isolated copy costs may underestimate cache traffic in the full pipeline.
 * Durable writes vary by device state; they may dominate the maximum error.
 
+**Machine state.** After every run the testbed idles for a third of the CPU time the run used. In a pilot this kept service times within about 1 % for a minute (3 % on P-cores), while continuous load slowed P-cores by more than 1.5 times. All hypotheses above concern this *rested* state. Other states are the subject of Part II below.
+
 ## Changes after the development set
 
-(filled in before the held-out run)
+Made before any held-out run; superseded data are kept in `data/tropic/superseded/`.
+
+1. Calibration window could shrink to zero when a thread started late. Fixed; calibration repeated.
+2. With idle link, recorder and writer cores, calibrated P-core times were too short (development predictions 10-37 % too fast). Calibration now runs while those cores poll as they do in the pipeline.
+3. Sustained load changed the machine during calibration itself. Rest periods added; calibration and development set repeated.
+4. Run length 0.4 s instead of 0.6 s, design reduced as stated above, to keep one process below ten minutes.
+
+After these changes the median error on the development set was 2.4 %. The development set is not evidence for H1.

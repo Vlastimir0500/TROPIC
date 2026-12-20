@@ -123,3 +123,57 @@ The measured map in `(S, B)` therefore has curved boundaries, and is drawn and d
 Proposition 6.9 of Yu (arXiv:1407.8444) says: tropical curves of a fixed *combinatorial type* are parametrised by an open convex polyhedron cut out by finitely many strict linear inequalities, and its closure is the union of strata of degenerate types. Proposition 5 has the same *form*: the type is the set of attaining stages, the stratum is a polyhedral cone, and degenerations are ties.
 
 The resemblance stops there. Our statement follows in a few lines from linear inequalities. It uses no tropical curves, Berkovich spaces or moduli, and none of Yu's theorems applies to or is needed for it. The same idea in performance analysis, with congestion phases as cells of a polyhedral complex, is due to Allamigeon, Boeuf, Boyet and Gaubert, in far greater generality.
+
+---
+
+# Part II. Which measurements does a prediction need?
+
+Part I takes the component times as known. On a real machine they move: under sustained load the same verification on the same core took 39 µs and, 40 s later, 79 µs. A full calibration is out of date before it is finished. Part II treats the machine state as unknown and asks which few measurements determine the throughput.
+
+## 9. State, cells and probes
+
+A *cell* is one elementary time: parse-and-verify for a library, payload, core class and load level; a clock loop; a copy; a block write. `l` is the vector of the logarithms of all `n` cell times in the present state. A *probe* `m` is a short measurement that returns the cells `R_m` (one or two) with independent noise of variance `v`.
+
+    l = l_ref + d,    d ~ N(0, K),    K = sum_e s_e A_e.
+
+`l_ref` is the rested state. Each `A_e` is a 0/1 matrix stating which cells share an effect: all cells, cells of one core class, of one class at one load level, of one library, of one library on one class, copies, writes, and the cell alone. The variances `s_e` are fitted on training epochs. After probes `S` with log readings `y`, `l` is Gaussian with the usual mean `l^` and covariance `K_S` [S].
+
+## 10. The max-plus model in logarithmic cells
+
+For workload `x` let `tau_i(x, l)` be the logarithm of stage time `i`, and `Y(x, l) = max_i tau_i(x, l)`: minus the log throughput of Theorem 1.
+
+**Proposition 6 [D] (sensitivities).** With `c` running over core classes, `n_c` workers and service time `t_c`,
+
+    d tau_cpu = sum_c s_c d log t_c,    s_c = (n_c/t_c) / sum_c' (n_c'/t_c').
+
+The sensitivity to a core class is its share of the verified transactions. Every hardware stage satisfies `sum_k d tau_i / d l_k = 1`; an emulated link or disk has gradient 0. Where the maximum is unique, `dY = d tau_{i*}`: only the limiting stage matters.
+
+**Proposition 7 [D] (error bound).** For any estimate `l^`,
+
+    |Y(x, l^) - Y(x, l)| <= max_{i in A} |tau_i(x, l^) - tau_i(x, l)|,
+
+`A` holding one stage that attains the maximum at `l` and one that does so at `l^`. Errors in other stages, of any size that keeps them below the maximum, cost nothing.
+
+**Corollary.** If no limiting stage is emulated, a change that multiplies all cells by `e^g` multiplies every interval by `e^g`. One probe of any cell then restores all predictions, up to its noise.
+
+## 11. Value of a set of probes
+
+To first order the squared error of the predicted log throughput, averaged over target workloads, is
+
+    J(S) = tr(W K_S),    W = mean over x of E[ g_x(l) g_x(l)^T ],    g_x = grad_l Y(x, l).
+
+`W` carries the max-plus structure. A stage that never limits a target workload contributes nothing to it, and a stage that limits half of the time gets half the weight. This is the goal-oriented (V- or c-optimal) design criterion [S]; what is specific here is `W`, computed from the limiting stages by sampling the prior.
+
+**Proposition 8 [D] (eliminable probes).** Probe `m` is worthless given `S`, `J(S + m) = J(S)`, if and only if `W Cov(l, l_m | S) = 0`. In particular this holds for every probe whose cells are uncorrelated, given `S`, with all cells of stages that can limit a target workload.
+
+**Proposition 9 [D] (what a quadratic graph objective loses).** Let `F(S) = J(0) - J(S)`, `a_m = F({m})`, `q_{mm'} = F({m,m'}) - a_m - a_{m'}`, and let `Q(S) = sum a_m + sum q_{mm'}` be the objective with node weights `a` and edge weights `q`. This is the relevance-minus-redundancy form used in graph-based feature selection and in QUBO formulations. Then `Q = F` whenever `|S| <= 2`. For larger sets `Q - F` is minus the sum of all interactions of order three and more, and it is unbounded relative to `F`: for `k` noise-free copies of one probe `F = a` but `Q = k a - k(k-1)a/2`, which is 0 at `k = 3` and negative beyond.
+
+So a pairwise graph objective counts the same redundancy once per pair. Probes of one machine state are highly redundant, which is exactly the bad case. A better solver cannot repair this, quantum or classical: it would return the maximiser of `Q`, not of `F`. Evaluating `F` itself costs one small linear solve, so there is no reason to approximate it.
+
+## 12. When to calibrate again
+
+Let `l^` be the current estimate and let a *sentinel* probe return `y`. Condition on `y` with the prior `K` around `l^` and recompute the predictions. Recalibrate if
+
+    median over target workloads of |Y(x, l^_new) - Y(x, l^)| > log 1.05.
+
+The trigger is expressed in predicted throughput, not in temperature or clock rate. A change that does not move a limiting stage does not fire it.

@@ -1,0 +1,12 @@
+calibration 1/5 load=6% 101s
+calibration 2/5 load=3% 100s
+calibration 3/5 load=8% 100s
+calibration 4/5 load=3% 101s
+calibration 5/5 load=12% 100s
+finished
+24 configurations, expected 0.2 minutes per replicate
+Counter({None: 24}) Counter({'cpu': 20, 'sto': 2, 'net': 2})
+development 1/3 load=6% 44s
+development 2/3 load=8% 44s
+development 3/3 load=7% 44s
+finished

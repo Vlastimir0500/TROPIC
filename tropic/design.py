@@ -6,7 +6,7 @@ from tropic import model as M
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 DATA = ROOT / "data/tropic"
 SCHEMES = ["ed25519", "falcon-512", "ml-dsa-44"]
-SECS, LONGEST = 0.6, 4.0
+SECS, LONGEST = 0.4, 3.0
 
 
 def calibration():
@@ -29,7 +29,7 @@ def development(cal):
     out, rng = [], random.Random(11)
     cores = [(1, 0), (4, 0), (0, 1), (0, 8)]
     while len(out) < 24:
-        c = {"scheme": SCHEMES[len(out) % 3], "verifier": rng.randint(0, 1), "payload": rng.choice([32, 1024, 16384]),
+        c = {"secs": SECS, "scheme": SCHEMES[len(out) % 3], "verifier": rng.randint(0, 1), "payload": rng.choice([32, 1024, 16384]),
              "block": rng.choice([32, 512, 2048]), "net_bps": rng.choice([0, 0, 1e9, 1e10]),
              "storage": rng.choice(["memory", "memory", "emulated", "durable"])}
         c["p"], c["e"] = rng.choice(cores)
@@ -54,11 +54,11 @@ def heldout(cal):
     # A. Stratified sample: each scheme x worker set, balanced over the predicted limiting stage.
     for s in SCHEMES:
         for mix in MIXES:
-            want = ["cpu", "net", "sto", "any"]
+            want = ["cpu", "net", "sto"]
             tries = 0
             while want:
                 tries += 1
-                c = {"scheme": s, "payload": rng.choice([256, 4096]), "p": mix[0], "e": mix[1],
+                c = {"secs": SECS, "scheme": s, "payload": rng.choice([256, 4096]), "p": mix[0], "e": mix[1],
                      "block": rng.choice([32, 128, 512, 2048, 8192]), "net_bps": rng.choice([0, 1e8, 1e9, 1e10]),
                      "storage": rng.choice(["memory", "emulated", "buffered", "durable"]),
                      "persist": rng.choice(["full", "full", "full", "pruned"])}
@@ -74,11 +74,11 @@ def heldout(cal):
                     want[0] = "any"
     # B. Bandwidth sweeps through the predicted verification/link crossover of both libraries.
     for s in SCHEMES:
-        c = {"scheme": s, "payload": 256, "p": 2, "e": 4, "block": 512, "storage": "memory"}
+        c = {"secs": SECS, "scheme": s, "payload": 256, "p": 2, "e": 4, "block": 512, "storage": "memory"}
         size, stored = M.sizes(c)
         cross = [8 * size / M.vector(*M.stages(cal, dict(c, verifier=v), size, stored), 512)["cpu"] for v in (0, 1)]
         lo, hi = min(cross), max(cross)
-        grid = [lo * f for f in (0.5, 0.8, 0.95, 1.05, 1.25)] + [hi * f for f in (0.8, 0.95, 1.05, 1.25, 2.0)]
+        grid = [lo * f for f in (0.5, 0.8, 0.95, 1.2)] + [hi * f for f in (0.85, 1.05, 1.25, 2.0)]
         for b in grid:
             add(dict(c, net_bps=round(b)), "sweep")
     out = [(dict(c, verifier=v), g) for c, g in pairs for v in (0, 1)]
@@ -90,7 +90,7 @@ def perturbations(cal, held):
     rng = random.Random(7)
     pool = [c for c in held if c["group"] == "stratified" and c["verifier"] == 1]
     out = []
-    for c in rng.sample(pool, 30):
+    for c in rng.sample(pool, 24):
         for slow in ["net", "cpu", "rec", "sto"]:
             if slow == "sto" and c["storage"] == "memory":
                 continue  # there is no storage stage to slow
@@ -102,7 +102,7 @@ def extras(cal):
     """Reported separately, not part of the hypothesis tests."""
     out = []
     for s in SCHEMES:
-        base = {"scheme": s, "payload": 256, "block": 512, "storage": "memory"}
+        base = {"secs": SECS, "scheme": s, "payload": 256, "block": 512, "storage": "memory"}
         for v in (0, 1):
             b = dict(base, verifier=v)
             for mix in [(2, 4), (4, 8)]:
@@ -118,12 +118,12 @@ def extras(cal):
     # First-version worker design and placement inside the pipeline (Falcon-512, fast library).
     for net in (0, 1e9, 1e8):
         for policy, placement, throttling in [("spawn", "os", "os"), ("shared", "os", "os"), ("spawn", "reserved", "off"), ("shared", "reserved", "off")]:
-            out.append({"scheme": "falcon-512", "payload": 256, "block": 512, "storage": "memory", "verifier": 1, "p": 4, "e": 8,
+            out.append({"secs": SECS, "scheme": "falcon-512", "payload": 256, "block": 512, "storage": "memory", "verifier": 1, "p": 4, "e": 8,
                         "net_bps": net, "policy": policy, "placement": placement, "throttling": throttling,
                         "id": f"worker.{policy}.{placement}.{net:g}", "group": "worker"})
     # Open arrivals at fractions of the predicted capacity (latency).
     for f in (0.3, 0.6, 0.8, 0.9, 0.95, 1.1):
-        c = {"scheme": "falcon-512", "payload": 256, "block": 128, "storage": "memory", "verifier": 1, "p": 2, "e": 4}
+        c = {"secs": SECS, "scheme": "falcon-512", "payload": 256, "block": 128, "storage": "memory", "verifier": 1, "p": 2, "e": 4}
         c["rate"] = round(f * M.predict(cal, c, *M.sizes(c), "closed_form"))
         out.append(dict(c, id=f"rate.{f}", group="latency"))
     return out

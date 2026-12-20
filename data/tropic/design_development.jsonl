@@ -1,0 +1,24 @@
+{"secs": 0.4, "scheme": "ed25519", "verifier": 1, "payload": 16384, "block": 512, "net_bps": 10000000000.0, "storage": "memory", "p": 4, "e": 0, "id": "dev00"}
+{"secs": 0.4, "scheme": "falcon-512", "verifier": 1, "payload": 32, "block": 32, "net_bps": 0, "storage": "durable", "p": 0, "e": 8, "id": "dev01"}
+{"secs": 0.4, "scheme": "ml-dsa-44", "verifier": 0, "payload": 16384, "block": 32, "net_bps": 0, "storage": "memory", "p": 1, "e": 0, "id": "dev02"}
+{"secs": 0.4, "scheme": "ed25519", "verifier": 0, "payload": 32, "block": 2048, "net_bps": 0, "storage": "durable", "p": 0, "e": 1, "id": "dev03"}
+{"secs": 0.4, "scheme": "falcon-512", "verifier": 1, "payload": 16384, "block": 32, "net_bps": 0, "storage": "emulated", "p": 0, "e": 8, "disk_bps": 50000000.0, "id": "dev04"}
+{"secs": 0.4, "scheme": "ml-dsa-44", "verifier": 0, "payload": 1024, "block": 2048, "net_bps": 1000000000.0, "storage": "durable", "p": 1, "e": 0, "id": "dev05"}
+{"secs": 0.4, "scheme": "ed25519", "verifier": 1, "payload": 1024, "block": 32, "net_bps": 1000000000.0, "storage": "memory", "p": 1, "e": 0, "id": "dev06"}
+{"secs": 0.4, "scheme": "falcon-512", "verifier": 0, "payload": 1024, "block": 32, "net_bps": 1000000000.0, "storage": "durable", "p": 1, "e": 0, "id": "dev07"}
+{"secs": 0.4, "scheme": "ml-dsa-44", "verifier": 0, "payload": 16384, "block": 32, "net_bps": 0, "storage": "memory", "p": 1, "e": 0, "id": "dev08"}
+{"secs": 0.4, "scheme": "ed25519", "verifier": 1, "payload": 1024, "block": 2048, "net_bps": 10000000000.0, "storage": "durable", "p": 1, "e": 0, "id": "dev09"}
+{"secs": 0.4, "scheme": "falcon-512", "verifier": 0, "payload": 16384, "block": 512, "net_bps": 1000000000.0, "storage": "memory", "p": 0, "e": 1, "id": "dev10"}
+{"secs": 0.4, "scheme": "ml-dsa-44", "verifier": 1, "payload": 32, "block": 512, "net_bps": 0, "storage": "memory", "p": 4, "e": 0, "id": "dev11"}
+{"secs": 0.4, "scheme": "ed25519", "verifier": 0, "payload": 32, "block": 32, "net_bps": 10000000000.0, "storage": "durable", "p": 4, "e": 0, "id": "dev12"}
+{"secs": 0.4, "scheme": "falcon-512", "verifier": 0, "payload": 1024, "block": 2048, "net_bps": 0, "storage": "memory", "p": 0, "e": 8, "id": "dev13"}
+{"secs": 0.4, "scheme": "ml-dsa-44", "verifier": 1, "payload": 32, "block": 512, "net_bps": 10000000000.0, "storage": "memory", "p": 1, "e": 0, "id": "dev14"}
+{"secs": 0.4, "scheme": "ed25519", "verifier": 1, "payload": 16384, "block": 512, "net_bps": 0, "storage": "memory", "p": 4, "e": 0, "id": "dev15"}
+{"secs": 0.4, "scheme": "falcon-512", "verifier": 0, "payload": 1024, "block": 512, "net_bps": 0, "storage": "emulated", "p": 0, "e": 1, "disk_bps": 200000000.0, "id": "dev16"}
+{"secs": 0.4, "scheme": "ml-dsa-44", "verifier": 0, "payload": 32, "block": 32, "net_bps": 0, "storage": "memory", "p": 1, "e": 0, "id": "dev17"}
+{"secs": 0.4, "scheme": "ed25519", "verifier": 1, "payload": 1024, "block": 2048, "net_bps": 10000000000.0, "storage": "memory", "p": 0, "e": 8, "id": "dev18"}
+{"secs": 0.4, "scheme": "falcon-512", "verifier": 0, "payload": 1024, "block": 32, "net_bps": 0, "storage": "emulated", "p": 4, "e": 0, "disk_bps": 1000000000.0, "id": "dev19"}
+{"secs": 0.4, "scheme": "ml-dsa-44", "verifier": 0, "payload": 16384, "block": 32, "net_bps": 0, "storage": "memory", "p": 0, "e": 8, "id": "dev20"}
+{"secs": 0.4, "scheme": "ed25519", "verifier": 1, "payload": 16384, "block": 32, "net_bps": 10000000000.0, "storage": "memory", "p": 1, "e": 0, "id": "dev21"}
+{"secs": 0.4, "scheme": "falcon-512", "verifier": 0, "payload": 32, "block": 2048, "net_bps": 1000000000.0, "storage": "memory", "p": 0, "e": 8, "id": "dev22"}
+{"secs": 0.4, "scheme": "ml-dsa-44", "verifier": 1, "payload": 1024, "block": 2048, "net_bps": 10000000000.0, "storage": "emulated", "p": 4, "e": 0, "disk_bps": 1000000000.0, "id": "dev23"}

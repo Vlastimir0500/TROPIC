@@ -147,7 +147,8 @@ pub struct Config {
     pub slow: String,
     #[serde(default = "one")]
     pub slow_by: f64,
-    /// `off` disables Windows execution-speed throttling; `os` leaves the decision to Windows.
+    /// `off` disables Windows execution-speed throttling, `on` requests it for this process only,
+    /// `os` leaves the decision to Windows.
     #[serde(default = "off")]
     pub throttling: String,
     #[serde(default = "secs")]
@@ -224,8 +225,9 @@ struct BlockBuf(UnsafeCell<Vec<u8>>);
 // SAFETY: the recorder owns buffer `m % BUFFERS` until `filled = m + 1`; the writer until `stored = m + 1`.
 unsafe impl Sync for BlockBuf {}
 
+/// Polling wait used by every pipeline thread: spins briefly, then offers the core to others.
 #[inline]
-fn wait(mut ready: impl FnMut() -> bool) {
+pub fn wait(mut ready: impl FnMut() -> bool) {
     let mut n = 0u32;
     while !ready() {
         n += 1;
@@ -364,13 +366,18 @@ impl Writer {
     }
 }
 
+pub fn throttling(s: &str) -> Option<bool> {
+    match s {
+        "off" => Some(false),
+        "on" => Some(true),
+        _ => None,
+    }
+}
+
 /// Run one configuration. `pool` must come from `scheme(&c.scheme).transactions(_, c.payload, _)`.
 pub fn run(c: &Config, pool: &[Tx], hz: f64, scratch: &Path) -> Outcome {
     assert!(c.block > 0 && c.p + c.e > 0 && c.slow_by >= 1.0);
-    set_power_throttling(match c.throttling.as_str() {
-        "off" => Some(false),
-        _ => None,
-    });
+    set_power_throttling(throttling(&c.throttling));
     let verify: Verifier = match c.verifier {
         2 => |_, _, _| true,
         v => scheme(&c.scheme).verifiers[v].1,
