@@ -116,7 +116,7 @@ def fig04():
     d = prim(main[main.op == "verify_wire"])
     for y, a in enumerate(ORDER):
         r = d.loc[a]
-        v, lo, hi = 1e6 / r.mean_us, 1e6 / r.mean_hi, 1e6 / r.mean_lo
+        v, lo, hi = 1e6 / r.mean_us, 1e6 / r.mean_hi, 1e6 / max(r.mean_lo, 0.1 * r.mean_us)
         ax.barh(y, v, height=0.6, color=FAM[fam(a)][0])
         ax.errorbar(v, y, xerr=[[v - lo], [hi - v]], color=INK, capsize=2.5, lw=1)
         ax.annotate(f"{v:,.0f}", (hi, y), xytext=(5, 0), textcoords="offset points", va="center", fontsize=8)
@@ -180,13 +180,14 @@ def fig08():
         c, m = FAM[fam(r.alg)]
         if PRIM.get(r.alg) != r.imp:
             ax.plot(r.mean_us, r.auth_mean, marker=m, ms=5, mfc="white", mec=c, ls="", zorder=3)
-    off = {"ecdsa-secp256k1": (-8, -3, "right"), "ecdsa-p256": (8, 5, "left"), "ed25519": (-2, -14, "center"), "falcon-512": (8, -11, "left"), "falcon-1024": (8, -11, "left")}
+    off = {"ecdsa-secp256k1": (-8, -3, "right"), "ecdsa-p256": (8, 5, "left"), "ed25519": (-2, -14, "center"), "falcon-512": (8, -11, "left"), "falcon-1024": (8, -11, "left"),
+           "ml-dsa-44": (-7, 4, "right"), "ml-dsa-65": (-7, 4, "right"), "ml-dsa-87": (-7, 4, "right"), "slh-dsa-sha2-128s": (2, 9, "center"), "slh-dsa-sha2-128f": (-9, -3, "right")}
     for a in ORDER:
         r, (c, m) = d[(d.alg == a) & (d.imp == PRIM[a])].iloc[0], FAM[fam(a)]
         ax.plot(r.mean_us, r.auth_mean, marker=m, ms=8, color=c, mec="white", ls="", zorder=4)
         x, y, ha = off.get(a, (8, 5, "left"))
         ax.annotate(NAME[a], (r.mean_us, r.auth_mean), xytext=(x, y), textcoords="offset points", ha=ha, fontsize=8.2)
-    ax.set(xscale="log", yscale="log", xlabel="Verification latency from encoded bytes (µs, log scale)", ylabel="Public key plus signature (bytes, log scale)")
+    ax.set(xscale="log", yscale="log", xlabel="Verification latency from encoded bytes (µs, log scale)", ylabel="Public key plus signature (bytes, log scale)", ylim=(55, 30000))
     ax.xaxis.set_major_formatter(FuncFormatter(si)); ax.yaxis.set_major_formatter(FuncFormatter(si))
     ax.xaxis.set_minor_formatter(FuncFormatter(lambda v, _: si(v) if f"{v:.0e}"[0] in "25" else "")); ax.tick_params(axis="x", which="minor", labelsize=8)
     h = [Line2D([], [], color=FAM[f][0], marker=FAM[f][1], ls="", ms=6, label=FAMNAME[f]) for f in FAM] + [Line2D([], [], color=MUTED, marker="o", mfc="white", ls="", ms=5, label="Non-primary")]
@@ -204,6 +205,7 @@ def volume_fig(number, name, col, ylabel):
         d = P[(P["mode"] == mode) & (P.payload == 250) & (P.sigs_per_tx == 1)]
         if mode == "registered":
             d = d[d.new_fraction == 0.05]
+        d = d.assign(chain_tb_year=d.chain_gb_year / 1000)
         for a in LINES:
             e, (c, m) = d[d.alg == a].sort_values("tps"), FAM[fam(a)]
             ax.plot(e.tps, e[col], color=c, marker=m, ms=5, mec="white", ls="--" if a == "ml-dsa-87" else "-", label=NAME[a])
@@ -320,8 +322,7 @@ def fig16():
             ax.barh(y, r.variant_mean / 1e3, height=0.55, color=FAM["classical"][0])
             ax.annotate(f"{r.variant_mean / 1e3:,.0f}  ({r.ratio:.2f}×, {r.ratio_lo:.2f}–{r.ratio_hi:.2f})", (r.variant_mean / 1e3, y), xytext=(4, 0), textcoords="offset points", va="center", fontsize=7.6)
         ax.set_title(t, fontsize=9.5)
-        ax.margins(x=0.62)
-        ax.set_xlim(0, d.variant_mean.max() / 1e3 * 1.75)
+        ax.set_xlim(0, d.variant_mean.max() / 1e3 * 2.15)
         ax.grid(axis="y", visible=False)
         ax.set_xlabel("Thousand verifications per second")
     axes[0].set_yticks(range(5), ["First version (v0)", *ENG.values()])
@@ -341,7 +342,7 @@ def fig17():
     ax.set_xscale("log", base=2)
     ax.set_xticks([1, 4, 16, 64, 256, 1024], ["1", "4", "16", "64", "256", "1024"])
     ax.set(xlabel="Distinct signatures cycled through by the benchmark", ylabel="Median latency relative\nto one repeated signature")
-    ax.legend(loc="upper left")
+    fig.legend(loc="outside upper center", ncols=2)
     save(fig, 17, "input_diversity", ["summary"], "Effect of input diversity on measured verification latency")
 
 
@@ -378,7 +379,7 @@ size_fig(5, "pk", "public_key_size", "Encoded public key (bytes, log scale)")
 size_fig(6, "sig_mean", "signature_size", "Encoded signature (bytes, log scale); thick line: observed range")
 fig07(); fig08()
 volume_fig(9, "daily_storage", "chain_gb_day", "Chain growth (GB per day)")
-volume_fig(10, "annual_storage", "chain_gb_year", "Chain growth (GB per year)")
+volume_fig(10, "annual_storage", "chain_tb_year", "Chain growth (TB per year)")
 volume_fig(11, "bandwidth", "total_mbit_s", "Transaction data rate (Mbit/s)")
 fig12(); fig13(); fig14(); fig15(); fig16(); fig17(); fig18()
 (FIG / "MANIFEST.json").write_text(json.dumps(manifest, indent=2) + "\n", newline="\n")
