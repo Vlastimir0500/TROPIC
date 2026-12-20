@@ -46,6 +46,7 @@ libc = "0.2"
 
 [dev-dependencies]
 criterion = { version = "0.8", default-features = false }
+hex = "0.4"
 
 [profile.release]
 opt-level = 3
