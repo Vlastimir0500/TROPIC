@@ -11,6 +11,8 @@ Written by `python reproduce.py check`.
 | raw data complete: evaluation | pass | 6 of 6 processes |
 | no wrong verdict in any pipeline run | pass | 65156640 transactions |
 | schedule: rejected attempts | pass | 0 rejected of 47 attempts, including superseded campaigns |
+| data/raw matches the redaction record | pass | 158 files |
+| originals are in the Git history | pass | tag baseline-data |
 | frozen files unchanged since tropic-v1-frozen | pass | data/tropic/calibration, data/tropic/design_heldout.jsonl, data/tropic/predictions_heldout.json |
 | tropic-v1-frozen committed before the first heldout run | pass | 3 s earlier |
 | frozen files unchanged since tropic-v2-frozen | pass | data/tropic/design_v2.json, data/tropic/plans_evaluation, tropic/evaluate_v2.py, tropic/state.py, tropic/select.py |
@@ -29,3 +31,5 @@ Written by `python reproduce.py check`.
 | tropic.explore_v2 reproduces its stored result | pass | identical |
 | tropic.link_overhead reproduces its stored result | pass | identical |
 | every number in the documents has a source | pass | 126 numbers |
+| README agrees with the results | pass | regenerated and compared |
+| README links exist | pass | 31 links |
