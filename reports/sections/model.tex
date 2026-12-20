@@ -1,0 +1,89 @@
+\section{Blockchain authentication cost model}\label{sec:model}
+\textbf{Everything in this section and the next two is a projection.} Measured sizes and latencies go in; no blockchain was run. The model answers ``what would these bytes and microseconds add up to'', not ``what would this ledger achieve''.
+
+\begin{table}[ht]\centering\small
+\caption{Model variables. Chosen values are assumptions, not measurements, and can be changed in \texttt{config/model.json}.}\label{tab:vars}
+\begin{tabular}{l>{\raggedright}p{78mm}>{\raggedright\arraybackslash}p{48mm}}
+\toprule
+Symbol & Meaning & Value \\
+\midrule
+$P$, $S$ & Encoded public key; mean encoded signature (bytes) & measured (\cref{tab:sizes}) \\
+$t_v$ & Mean verification time from encoded bytes, one P-core & measured (\cref{tab:latency}) \\
+$k$ & Signatures per transaction & 1, 2, 4 \\
+$B$ & Other transaction bytes & 100, 250 (default), 1,000 \\
+$r$ & Account reference replacing a registered key & 20 bytes \\
+$h$ & Extra framing in a registering transaction & 8 bytes \\
+$e$ & State per registered key besides the key & 28 bytes \\
+$f$ & Share of signatures by not-yet-registered accounts & 0 to 1 (default 0.05) \\
+$\lambda$ & Transactions per second & 100 to 100,000 \\
+$u$ & Target utilisation per core & 0.5 \\
+$\phi$ & Share of a block interval available for verification, on one core & 0.1 \\
+$B_b$, $H$, $T$ & Block size, header, block interval & 1--32\,MB; 1,000 bytes; 1--600\,s \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Authentication data per signature with the key included is
+\begin{equation}\label{eq:auth} A = P + S . \end{equation}
+Relative verification performance of scheme $x$ against reference $y$, and the size overhead, are
+\begin{equation}\label{eq:rel} R_{x} = \frac{t_{y}}{t_{x}}, \qquad O_{x} = \frac{A_{x}}{A_{y}} . \end{equation}
+When keys are registered once, a fraction $f$ of signatures carries the full key with its framing and the rest carry a reference. The expected authentication data per transaction is
+\begin{equation}\label{eq:tx}
+A_{\mathrm{tx}} = \begin{cases} k\,(P+S) & \text{key in every transaction}\\ k\,\bigl(S + f(P+h) + (1-f)\,r\bigr) & \text{registered keys,}\end{cases}
+\qquad L_{\mathrm{tx}} = B + A_{\mathrm{tx}} ,
+\end{equation}
+and authentication takes the share $A_{\mathrm{tx}}/L_{\mathrm{tx}}$ of a transaction. Chain growth over $D$ days in bytes, account-state growth, and bandwidth for one copy of the data in bits per second are
+\begin{equation}\label{eq:storage} G = 86{,}400\,D\,\lambda\,L_{\mathrm{tx}}, \qquad G_{\mathrm{state}} = 86{,}400\,D\,\lambda\,k f (P + e) , \end{equation}
+\begin{equation}\label{eq:bw} W = 8\,\lambda\,L_{\mathrm{tx}} . \end{equation}
+Verification demand in cores, and the whole cores needed at utilisation $u$, are
+\begin{equation}\label{eq:cpu} C = \lambda\,k\,t_v , \qquad N = \lceil C/u \rceil . \end{equation}
+A block holds the smaller of what fits and what can be verified:
+\begin{equation}\label{eq:block} n_{\mathrm{block}} = \min\left\{ \left\lfloor \frac{B_b - H}{L_{\mathrm{tx}}} \right\rfloor,\ \left\lfloor \frac{\phi\,T}{k\,t_v} \right\rfloor \right\} . \end{equation}
+An account that signs $n$ times over its lifetime pays, per signature, the amortised key cost
+\begin{equation}\label{eq:amort} K(n) = \frac{P + h + (n-1)\,r}{n} , \end{equation}
+and registration saves bytes once $n\,P$ exceeds $n\,K(n)$, or $n\,K(n) + P + e$ if state is counted.
+
+Units are decimal (1\,GB $=10^9$ bytes), a month is 30 days and a year 365. The model omits gossip duplication, pruning, erasure coding, database amplification, batch verification and signature aggregation. The implementation is checked against hand-calculated cases and against a second implementation in Python.
+
+\section{Storage and bandwidth projections}
+\Cref{tab:projection} evaluates the model at 1,000 transactions per second, and \cref{fig:daily,fig:annual,fig:bandwidth} vary the rate. At that rate, Ed25519 transactions of \val{proj.inline.ed25519.1000.tx} bytes grow the chain by \val{proj.inline.ed25519.1000.year}\,TB a year. Falcon-512 raises this to \val{proj.inline.falcon-512.1000.year}\,TB, ML-DSA-44 to \val{proj.inline.ml-dsa-44.1000.year}\,TB and SLH-DSA-128s to \val{proj.inline.slh-dsa-sha2-128s.1000.year}\,TB. Authentication is \val{proj.inline.ed25519.1000.share}\,\% of an Ed25519 transaction but \val{proj.inline.falcon-512.1000.share}\,\% of a Falcon-512 one and \val{proj.inline.ml-dsa-44.1000.share}\,\% of an ML-DSA-44 one: with post-quantum signatures, a simple payment ledger mostly stores signatures.
+
+The $O_x$ of \cref{tab:sizes} overstates the effect on a ledger, because the payload does not grow. Falcon-512 carries \val{size.falcon-512.x} times the authentication data of Ed25519 but enlarges a 250-byte-payload transaction only 5-fold.
+
+\begin{table}[ht]\centering\small
+\caption{Projected cost at 1,000 transactions per second, $B=250$, $k=1$. ``State'' is account-state growth in TB per year. ``CPU cores'' is $C$ of \cref{eq:cpu}, at full utilisation.}\label{tab:projection}
+\widetab{projection}
+\end{table}
+
+\begin{figure}[ht]\centering\fig{fig09_daily_storage.pdf}\caption{Projected chain growth per day ($B=250$, $k=1$). Both axes are logarithmic.}\label{fig:daily}\end{figure}
+\begin{figure}[ht]\centering\fig{fig10_annual_storage.pdf}\caption{Projected chain growth per year, same assumptions.}\label{fig:annual}\end{figure}
+\begin{figure}[ht]\centering\fig{fig11_bandwidth.pdf}\caption{Projected data rate for one copy of each transaction. Gossip protocols send several.}\label{fig:bandwidth}\end{figure}
+
+\textbf{Blocks.} \Cref{tab:blocks} applies \cref{eq:block} to 2\,MB blocks every 12\,s. Across all \val{block.n} combinations of scheme, key mode, block size and interval, verification is the binding limit in \val{block.cpu}. For the post-quantum schemes it binds in \val{block.pq.cpu} of \val{block.pq.n}, and for the classical schemes in \val{block.cl.cpu} of \val{block.cl.n}; these are the cases that combine large blocks with short intervals. In the rest, bytes run out first, even though only a tenth of one core is allowed for verification.
+
+\begin{table}[ht]\centering\small
+\caption{Projected block capacity for 2\,MB blocks every 12\,s ($B=250$, $k=1$, $f=0.05$).}\label{tab:blocks}
+\widetab{blocks}
+\end{table}
+
+\textbf{Multiple signatures.} Extra signatures multiply the authentication part only (\cref{tab:multisig}).
+
+\begin{table}[ht]\centering\small
+\caption{Projected transaction size with several signatures, key included each time ($B=250$).}\label{tab:multisig}
+\tab{multisig}
+\end{table}
+
+\section{Public key reuse analysis}
+Registering a key once and referring to it afterwards removes most of the key bytes but none of the signature bytes, so the benefit depends on how a scheme divides $A$ between the two (\cref{tab:reuse,fig:reuse}). With 5\,\% of signatures from new accounts, registration saves \val{reuse.falcon-512.save}\,\% of Falcon-512's authentication data, where the key is the larger part, \val{reuse.ml-dsa-44.save}\,\% of ML-DSA-44's, and nothing worth having for SLH-DSA, whose keys are already 32 bytes.
+
+\begin{table}[ht]\centering\small
+\caption{Projected effect of key registration. Break-even is the smallest number of signatures at which registration uses fewer bytes: first without, then with, the account-state copy of the key. The last column is the saving in authentication data at $f=0.05$.}\label{tab:reuse}
+\widetab{reuse}
+\end{table}
+
+\begin{figure}[ht]\centering\fig{fig12_key_reuse.pdf}\caption{Projected sensitivity to key reuse. Left: expected authentication bytes against the share of new accounts. Right: key bytes per signature against signatures per account.}\label{fig:reuse}\end{figure}
+
+For large keys registration pays off from the second signature in chain bytes, and by the \val{be.falcon-512.state}rd if the state copy is counted. The cost moves to a different place, however: the key must now be available to every validator from fast storage. At 1,000 transactions per second and $f=0.05$ the state grows by \val{proj.registered.falcon-512.1000.state}\,GB a year for Falcon-512 and \val{proj.registered.ml-dsa-44.1000.state}\,GB for ML-DSA-44, against \val{proj.registered.ed25519.1000.state}\,GB for Ed25519. State that cannot be pruned is usually the more expensive kind of storage, so the byte saving overstates the benefit.
+
+Ledgers that recover the public key from an ECDSA signature already avoid sending it: they carry a 65-byte recoverable signature and no key. Against that design the 33-byte key in \cref{eq:auth} should be left out, which raises the relative overhead of every post-quantum scheme. Falcon has a key-recovery mode with a longer signature~\cite{falconspec}; it was not measured.
+\FloatBarrier

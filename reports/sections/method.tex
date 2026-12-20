@@ -1,0 +1,53 @@
+\section{Experimental environment}
+All measurements were made on one laptop (\cref{tab:env}). Its processor has three kinds of core, which is now common and matters below: six performance cores (P) with two hardware threads each, eight efficiency cores (E) and two low-power efficiency cores (LP-E). Other programs were left running; background CPU use was recorded before every process (median \val{sched.load}\,\%, maximum \val{sched.loadmax}\,\%).
+
+\begin{table}[ht]\centering\small
+\caption{Experimental environment, captured by script.}\label{tab:env}
+\begin{tabular}{l>{\raggedright\arraybackslash}p{105mm}}
+\toprule
+Processor & \val{env.cpu}, \val{env.cores} cores, \val{env.threads} hardware threads \\
+Vector extensions & AVX2 (no AVX-512) \\
+Memory & \val{env.ram}\,GiB \\
+Operating system & \val{env.os}, version \val{env.build}; virtualisation-based security \val{env.vbs} \\
+Power & ``\val{env.power}'' plan; mains power unless stated otherwise \\
+Compilers & rustc \val{env.rustc} (windows-gnu), GCC \val{env.gcc} \\
+Build & Release profile: optimisation level 3, thin link-time optimisation, one codegen unit, baseline x86-64 with run-time feature detection \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Benchmarking methodology}\label{sec:method}
+\textbf{Timing boundaries.} Each operation is timed at two boundaries. \emph{Operation only} starts from keys and signatures already parsed into the library's own types. \emph{Wire} starts from encoded bytes and ends with accept or reject. Libraries do different amounts of work while parsing (one decompresses a curve point, another expands a matrix, a third copies bytes), so operation-only figures are not strictly comparable between libraries. A validating node receives bytes, so the cost model uses the wire figure.
+
+\textbf{Timer.} One sample is one operation, timed with the processor's timestamp counter between serialising instructions. Percentiles are therefore percentiles of operations, not of batch averages. Parsing steps shorter than about a microsecond are batched and have no percentiles.
+
+\textbf{Inputs.} Each benchmark cycles through 256 distinct signed messages, for the reason given in \cref{sec:bugs}. SLH-DSA signs too slowly to prepare that many and uses fewer; the number is recorded with every result.
+
+\textbf{Control.} Threads are pinned to one P-core at high priority, and Windows power throttling is disabled for the process. The core clock is estimated before and after every cell. Runs are accepted only on mains power.
+
+\textbf{Repetition and order.} The independent unit is a fresh process, following the argument of Georges et al.~\cite{georges2007} and Kalibera and Jones~\cite{kalibera2013} that repetition belongs at the level where variation arises. The main campaign has \val{main.runs} processes. All \val{sched.n} processes of all campaigns ran in one shuffled order with a recorded seed, and the order of measurements inside each process was shuffled too, because layout and order can bias results~\cite{mytkowicz2009}. In total the study holds \val{total.samples} million timed samples in \val{total.cells} combinations of scheme, implementation, operation, length and condition.
+
+\textbf{Outliers.} No sample was removed. Interrupts inflate means, maxima and standard deviations, so medians are reported as well.
+
+\section{Functional correctness and interoperability}
+Speed is meaningless if the code under test does not compute the right function. Before any timing, the suite in \cref{tab:tests} checks all implementations through the same interface the benchmark uses. It passes in debug and release builds on Windows and in release builds on Linux.
+
+\begin{table}[ht]\centering\small
+\caption{Correctness tests. Sources and SHA-256 hashes of all vectors are stored with the project.}\label{tab:tests}
+\begin{tabular}{>{\raggedright}p{42mm}>{\raggedright\arraybackslash}p{108mm}}
+\toprule
+Group & Content \\
+\midrule
+Known answers, classical & RFC 8032 Ed25519 and RFC 6979 P-256 signatures, byte for byte; Wycheproof~\cite{wycheproof} sets for Ed25519, secp256k1 and P-256, in two libraries each \\
+Known answers, ML-DSA & NIST ACVP~\cite{acvp} key generation (three libraries), signature generation (byte for byte, libcrux) and verification (four libraries); Wycheproof verification (four libraries) \\
+Known answers, others & ACVP key generation and verification for SLH-DSA; 80 known answers from the Falcon round-3 submission, verified by both PQClean versions and, where the padded length allows, by the fn-dsa crate \\
+Behaviour, every implementation & Round trips for 18 message lengths from 0 to 65,536 bytes (5 for SLH-DSA); rejection of altered messages, signatures at 24 positions, wrong keys and malformed encodings; eight concurrent threads \\
+Interoperability & Every pair of implementations sharing an encoding, in both directions \\
+Framework & Statistics, unit conversion and cost model against hand-calculated values; output schema; one regression test per corrected bug \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+One test asserts a \emph{negative}: a round-3 Falcon signature must not verify in the pre-draft FN-DSA mode. The two are different functions and are never pooled in this report.
+
+Independently of the Rust code, a Python program recomputes every derived number from the raw samples: \val{val.n} comparisons across \val{val.files} raw files, with \val{val.bad} disagreements.
