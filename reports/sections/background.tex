@@ -1,0 +1,41 @@
+\section{Introduction}
+Every blockchain transaction carries proof that its sender authorised it, and every validating node checks that proof. Today the proof is almost always an elliptic-curve signature: a public key of 32 or 33 bytes and a signature of 64 bytes. Shor's algorithm would break these schemes on a sufficiently large quantum computer, and NIST has set out a timetable for moving away from them~\cite{ir8547}. The replacements, lattice-based and hash-based signatures, differ from elliptic-curve signatures in two ways that matter to a ledger. Their keys and signatures are tens to hundreds of times larger, and their verification cost depends strongly on the implementation.
+
+This report measures both effects on one machine, checks four figures from an earlier investigation against new data, and feeds the measurements into a simple cost model of a ledger. It also documents how the benchmark itself went wrong along the way, because several of those errors were larger than the differences being measured.
+
+\section{Research motivation}
+The earlier investigation produced four figures: Falcon-512 verification in about \us{8.9}, Ed25519 verification in about \us{44}, hence a ratio of about $4.9\times$ in Falcon's favour, and combined key and signature data about $16.3\times$ larger for Falcon-512 than for Ed25519. No raw data, library version, hardware description or definition of the timed region was available for them. They are treated here as hypotheses.
+
+They deserve checking because of the argument they support: that a post-quantum ledger would gain verification speed and pay in bytes. If the speed advantage belongs to one implementation, one timing boundary or one power setting rather than to the algorithm, that argument changes.
+
+\section{Research questions}
+\begin{description}[style=nextline,leftmargin=10mm]
+\item[RQ1 Reproducibility.] Do the four earlier figures hold under controlled measurement, and what explains any difference?
+\item[RQ2 Performance.] How do current implementations of Ed25519, ECDSA, Falcon, ML-DSA and SLH-DSA compare in key generation, signing, verification and concurrent verification?
+\item[RQ3 Measurement.] Which properties of a benchmark change the conclusion, and by how much?
+\item[RQ4 Ledger cost.] What do measured sizes and latencies imply for transaction size, storage, bandwidth and verification CPU, and when does one resource bind before another?
+\item[RQ5 Key reuse.] How much of the overhead disappears when public keys are registered once and then referenced?
+\end{description}
+
+\section{Background and related work}
+\textbf{Standards.} ML-DSA (FIPS 204~\cite{fips204}) and SLH-DSA (FIPS 205~\cite{fips205}) are published standards, as are ECDSA and EdDSA (FIPS 186-5~\cite{fips186}, RFC 8032~\cite{rfc8032}). Falcon~\cite{falconspec} was selected by NIST but is \emph{not} yet a standard: NIST states that it ``is developing a FIPS'' derived from it~\cite{ir8547}, and no draft was available on 20 December 2026. All Falcon results here concern the round-3 submission. Results labelled FN-DSA concern a library whose author calls its choices a best guess at the future draft~\cite{fndsacrate}.
+
+\textbf{Security levels.} The classical schemes target about 128-bit classical security and have no NIST post-quantum category. Falcon-512 and the SLH-DSA-128 sets claim category 1, ML-DSA-44 category 2, ML-DSA-65 category 3, and Falcon-1024 and ML-DSA-87 category 5. Falcon-512 and ML-DSA-44 are often compared as the smallest member of each family; they are not claimed to be equally strong.
+
+\textbf{Published performance.} The Falcon specification reports 27,933 Falcon-512 verifications per second at 2.3\,GHz, about 82,000 cycles each~\cite{falconspec}, which agrees with Pornin's 2019 figure on Skylake~\cite{pornin2019}. The documentation of Pornin's newer Rust code reports 63,300 cycles per verification, or 46,800 for each further signature under an already decoded key~\cite{fndsacrate}. At 4\,GHz these three figures correspond to 21, 16 and \us{12}. An \us{8.9} result therefore requires either fewer cycles than any of them or a faster clock, which makes it worth testing.
+
+\textbf{Blockchain studies.} Reviews have surveyed post-quantum options for ledgers~\cite{fernandez2020}, and PQFabric integrated hybrid signatures in Hyperledger Fabric~\cite{pqfabric}. Schemitt et al.\ benchmarked signature schemes from liboqs on several machines and modelled blocks, finding that some post-quantum schemes verify faster than ECDSA at the highest security level~\cite{schemitt2025}. Mallick et al.\ analysed seven blockchains and found that larger signatures leave only part of baseline throughput under fixed block limits~\cite{mallick2025}. Jain built a prototype ledger with Falcon and ML-DSA~\cite{jain2026}. On Ethereum, Sie found that the price of calldata, not verification, sets the cost of post-quantum signatures~\cite{sie2026}. Draft proposals would add ML-DSA and Falcon verification to the Ethereum virtual machine~\cite{eip8051,eip8052}. The last four items are preprints or proposals.
+
+The finding that signature \emph{size} tends to bind before verification is therefore not new. What this report adds is a comparison of several implementations of each scheme under one harness, with the effect of the harness itself quantified.
+
+\section{Algorithm and implementation selection}
+\Cref{tab:impl} lists the implementations. One per scheme was named the \emph{primary} implementation before the main campaign, by role: the library deployed by a major ledger (libsecp256k1), the optimised code that liboqs also uses for Falcon~\cite{liboqsdocs}, or the library whose vector code is compiled on the test platform. Primary implementations represent their scheme in the figures and the cost model; the others are reported beside them. No primitive was modified.
+
+\begin{table}[p]\centering\small
+\caption{Implementations measured. The primary implementation of each scheme is in bold.}\label{tab:impl}
+\widetab{implementations}
+\end{table}
+
+\textbf{Silent fallback to portable code.} Two of the libraries contain AVX2 code for ML-DSA that is not compiled on Windows. The build script of \texttt{pqcrypto-mldsa} disables it there, and AWS-LC enables its x86-64 ML-DSA backend only for Linux and Apple targets; the liboqs documentation lists the same restriction~\cite{liboqsdocs}. AWS-LC gates its fastest Curve25519 code in the same way. Nothing at run time reveals the substitution. A benchmark that records only the library name would attribute the resulting slowdown to the algorithm. The backend column of \cref{tab:impl} was established by reading build scripts and headers, and the Linux measurements in \cref{sec:env} confirm it.
+
+\textbf{Encodings.} ECDSA public keys use the 33-byte compressed form. Falcon has two signature encodings: variable-length (``compressed'') and padded to a fixed 666 or 1,280 bytes. The primary implementation uses the first. A signature is the detached signature without algorithm identifier or length field.
