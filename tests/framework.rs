@@ -294,11 +294,10 @@ fn bench_output_schema() {
     );
     assert!(h["tsc_hz"].as_f64().unwrap() > 1e8 && h["timer_overhead_ticks"].as_u64().unwrap() > 0);
     let cells: Vec<_> = r.iter().filter(|v| v["type"] == "cell").collect();
-    assert_eq!(
-        cells.len(),
-        5 * 4,
-        "ed25519:dalek plus four ML-DSA-44 implementations, four operations"
-    );
+    // The set of ML-DSA-44 backends depends on the platform, so the count comes from the registry.
+    let imps = 1 + all().iter().filter(|b| b.info().alg == "ml-dsa-44").count();
+    assert!(imps >= 5);
+    assert_eq!(cells.len(), imps * 4, "four operations per implementation");
     for c in &cells {
         let t = c["ticks"].as_array().unwrap();
         assert!(t.len() >= 10 && t.iter().all(|x| x.as_u64().unwrap() > 0));
@@ -308,9 +307,9 @@ fn bench_output_schema() {
         }
     }
     let seqs: Vec<u64> = cells.iter().map(|c| c["seq"].as_u64().unwrap()).collect();
-    assert_eq!(seqs, (0..20).collect::<Vec<_>>());
+    assert_eq!(seqs, (0..cells.len() as u64).collect::<Vec<_>>());
     let z: Vec<_> = r.iter().filter(|v| v["type"] == "sizes").collect();
-    assert_eq!(z.len(), 5);
+    assert_eq!(z.len(), imps);
     assert!(z.iter().all(|z| z["sig"].as_array().unwrap().len() == 200));
 }
 

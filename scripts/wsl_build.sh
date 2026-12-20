@@ -15,5 +15,5 @@ for d in Cargo.toml Cargo.lock .cargo src benches tests config; do
 done
 cd "$PQC_LINUX_HOME/src"
 cargo build --release --locked --bins
-cargo test --release --locked
+cargo test --release --locked --no-fail-fast
 rustc -vV

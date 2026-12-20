@@ -1,5 +1,5 @@
 {
-  "source": "Preliminary figures supplied by the author from an earlier investigation. No raw data, hardware description, library version or timing boundary survives for them.",
+  "source": "Preliminary figures supplied by the author from an earlier investigation. No raw data, hardware description, library version or timing boundary was available to this project.",
   "rules": {
     "reproduced": "claimed value lies inside the measured 95% interval, or within 5% of the estimate",
     "approximately_reproduced": "within 20% of the estimate",

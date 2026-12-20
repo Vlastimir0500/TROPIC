@@ -1,0 +1,400 @@
+cargo:rerun-if-env-changed=CRATE_CC_NO_DEFAULTS
+CRATE_CC_NO_DEFAULTS = None
+cargo:rerun-if-env-changed=CPPFLAGS
+CPPFLAGS = None
+cargo:rerun-if-env-changed=HOST_CPPFLAGS
+HOST_CPPFLAGS = None
+cargo:rerun-if-env-changed=CPPFLAGS_x86_64_unknown_linux_gnu
+CPPFLAGS_x86_64_unknown_linux_gnu = None
+cargo:rerun-if-env-changed=CPPFLAGS_x86_64-unknown-linux-gnu
+CPPFLAGS_x86_64-unknown-linux-gnu = None
+cargo:rerun-if-env-changed=CFLAGS
+CFLAGS = None
+cargo:rerun-if-env-changed=HOST_CFLAGS
+HOST_CFLAGS = None
+cargo:rerun-if-env-changed=CFLAGS_x86_64_unknown_linux_gnu
+CFLAGS_x86_64_unknown_linux_gnu = None
+cargo:rerun-if-env-changed=CFLAGS_x86_64-unknown-linux-gnu
+CFLAGS_x86_64-unknown-linux-gnu = None
+    Updating crates.io index
+ Downloading crates ...
+  Downloaded autocfg v1.5.2
+  Downloaded itoa v1.0.19
+  Downloaded find-msvc-tools v0.1.18
+  Downloaded cfg-if v1.0.5
+  Downloaded base16ct v1.0.0
+  Downloaded cpubits v0.1.1
+  Downloaded crypto-common v0.2.2
+  Downloaded subtle v2.6.1
+  Downloaded curve25519-dalek-derive v0.1.1
+  Downloaded block-buffer v0.12.3
+  Downloaded zmij v1.0.23
+  Downloaded libcrux-macros v0.0.5
+  Downloaded digest v0.11.3
+  Downloaded dunce v1.0.5
+  Downloaded fn-dsa v0.2.0
+  Downloaded libcrux-platform v0.0.5
+  Downloaded unicode-ident v1.0.27
+  Downloaded pqcrypto-traits v0.3.5
+  Downloaded rustc_version v0.4.1
+  Downloaded zeroize_derive v1.5.0
+  Downloaded rfc6979 v0.6.0
+  Downloaded wnaf v0.14.1
+  Downloaded spki v0.8.1
+  Downloaded signature v3.0.0
+  Downloaded sponge-cursor v0.1.0
+  Downloaded cpufeatures v0.2.17
+  Downloaded ed25519 v3.0.0
+  Downloaded untrusted v0.7.1
+  Downloaded glob v0.3.4
+  Downloaded cpufeatures v0.3.2
+  Downloaded keccak v0.2.4
+  Downloaded ff v0.14.0
+  Downloaded base64ct v1.8.3
+  Downloaded jobserver v0.1.36
+  Downloaded libcrux-intrinsics v0.0.11
+  Downloaded libcrux-secrets v0.0.9
+  Downloaded tls_codec_derive v0.5.0
+  Downloaded paste v1.0.15
+  Downloaded pem-rfc7468 v1.0.0
+  Downloaded quote v1.0.47
+  Downloaded shlex v2.0.1
+  Downloaded primefield v0.14.0
+  Downloaded primeorder v0.14.0
+  Downloaded rand_chacha v0.9.0
+  Downloaded rand_core v0.6.4
+  Downloaded rand_core v0.10.1
+  Downloaded serdect v0.4.3
+  Downloaded zeroize v1.9.2
+  Downloaded cmov v0.5.4
+  Downloaded ecdsa v0.17.1
+  Downloaded hybrid-array v0.4.16
+  Downloaded sec1 v0.8.1
+  Downloaded chacha20 v0.10.2
+  Downloaded cmake v0.1.58
+  Downloaded ctutils v0.4.9
+  Downloaded fn-dsa-vrfy v0.2.0
+  Downloaded getrandom v0.2.17
+  Downloaded group v0.14.0
+  Downloaded hmac v0.13.0
+  Downloaded libcrux-traits v0.0.11
+  Downloaded module-lattice v0.2.7
+  Downloaded once_cell v1.21.4
+  Downloaded pkcs8 v0.11.0
+  Downloaded getrandom v0.3.4
+  Downloaded pkg-config v0.3.34
+  Downloaded ppv-lite86 v0.2.21
+  Downloaded rand_core v0.9.5
+  Downloaded semver v1.0.28
+  Downloaded sha2 v0.11.3
+  Downloaded slh-dsa v0.2.0
+  Downloaded tls_codec v0.5.0
+  Downloaded const-oid v0.10.3
+  Downloaded getrandom v0.4.4
+  Downloaded serde_core v1.0.230
+  Downloaded serde_derive v1.0.230
+  Downloaded ml-dsa v0.1.3
+  Downloaded pqcrypto-internals v0.2.11
+  Downloaded proc-macro2 v1.0.107
+  Downloaded zerocopy-derive v0.8.66
+  Downloaded typenum v1.20.1
+  Downloaded elliptic-curve v0.14.3
+  Downloaded libcrux-sha3 v0.0.13
+  Downloaded p256 v0.14.0
+  Downloaded num-traits v0.2.19
+  Downloaded syn v2.0.119
+  Downloaded serde v1.0.230
+  Downloaded k256 v0.14.0
+  Downloaded fn-dsa-comm v0.2.0
+  Downloaded fn-dsa-kgen v0.2.0
+  Downloaded memchr v2.8.4
+  Downloaded rand v0.9.5
+  Downloaded ed25519-dalek v3.0.0
+  Downloaded secp256k1 v0.33.1
+  Downloaded syn v3.0.10
+  Downloaded rand v0.10.5
+  Downloaded zerocopy v0.8.66
+  Downloaded der v0.8.3
+  Downloaded libcrux-ml-dsa v0.0.13
+  Downloaded serde_json v1.0.157
+  Downloaded cc v1.15.0
+  Downloaded fn-dsa v0.4.0
+  Downloaded fn-dsa-sign v0.2.0
+  Downloaded fn-dsa-vrfy v0.4.0
+  Downloaded aws-lc-rs v1.20.0
+  Downloaded fn-dsa-comm v0.4.0
+  Downloaded fn-dsa-sign v0.4.0
+  Downloaded fn-dsa-kgen v0.4.0
+  Downloaded crypto-bigint v0.7.12
+  Downloaded curve25519-dalek v5.1.0
+  Downloaded shake v0.1.0
+  Downloaded sha3 v0.11.0
+  Downloaded libc v0.2.192
+  Downloaded secp256k1-sys v0.14.1
+  Downloaded pqcrypto-falcon v0.4.1
+  Downloaded pqcrypto-mldsa v0.1.2
+  Downloaded aws-lc-sys v0.48.0
+   Compiling libc v0.2.192
+   Compiling proc-macro2 v1.0.107
+   Compiling quote v1.0.47
+   Compiling unicode-ident v1.0.27
+   Compiling cfg-if v1.0.5
+   Compiling subtle v2.6.1
+   Compiling rand_core v0.10.1
+   Compiling cmov v0.5.4
+   Compiling typenum v1.20.1
+   Compiling getrandom v0.4.4
+   Compiling const-oid v0.10.3
+   Compiling find-msvc-tools v0.1.18
+   Compiling shlex v2.0.1
+   Compiling autocfg v1.5.2
+   Compiling dunce v1.0.5
+   Compiling base64ct v1.8.3
+   Compiling cpufeatures v0.3.2
+   Compiling cpubits v0.1.1
+   Compiling base16ct v1.0.0
+   Compiling glob v0.3.4
+   Compiling getrandom v0.3.4
+   Compiling pkg-config v0.3.34
+   Compiling semver v1.0.28
+   Compiling cpufeatures v0.2.17
+   Compiling serde_core v1.0.230
+   Compiling libcrux-intrinsics v0.0.11
+   Compiling zmij v1.0.23
+   Compiling zerocopy v0.8.66
+   Compiling ff v0.14.0
+   Compiling rand v0.10.5
+   Compiling libcrux-sha3 v0.0.13
+   Compiling sponge-cursor v0.1.0
+   Compiling ctutils v0.4.9
+   Compiling group v0.14.0
+   Compiling pem-rfc7468 v1.0.0
+   Compiling rustc_version v0.4.1
+   Compiling libcrux-secrets v0.0.9
+   Compiling paste v1.0.15
+   Compiling num-traits v0.2.19
+   Compiling serde v1.0.230
+   Compiling pqcrypto-traits v0.3.5
+   Compiling serde_json v1.0.157
+   Compiling libcrux-ml-dsa v0.0.13
+   Compiling curve25519-dalek v5.1.0
+   Compiling aws-lc-rs v1.20.0
+   Compiling untrusted v0.7.1
+   Compiling itoa v1.0.19
+   Compiling libcrux-traits v0.0.11
+   Compiling memchr v2.8.4
+   Compiling keccak v0.2.4
+   Compiling syn v2.0.119
+   Compiling syn v3.0.10
+   Compiling jobserver v0.1.36
+   Compiling getrandom v0.2.17
+   Compiling libcrux-platform v0.0.5
+   Compiling rand_core v0.6.4
+   Compiling cc v1.15.0
+   Compiling fn-dsa-comm v0.4.0
+   Compiling fn-dsa-comm v0.2.0
+   Compiling fn-dsa-vrfy v0.4.0
+   Compiling fn-dsa-vrfy v0.2.0
+   Compiling cmake v0.1.58
+   Compiling pqcrypto-internals v0.2.11
+   Compiling secp256k1-sys v0.14.1
+   Compiling pqcrypto-falcon v0.4.1
+   Compiling pqcrypto-mldsa v0.1.2
+   Compiling aws-lc-sys v0.48.0
+   Compiling serde_derive v1.0.230
+   Compiling libcrux-macros v0.0.5
+   Compiling zeroize_derive v1.5.0
+   Compiling curve25519-dalek-derive v0.1.1
+   Compiling zerocopy-derive v0.8.66
+   Compiling zeroize v1.9.2
+   Compiling hybrid-array v0.4.16
+   Compiling der v0.8.3
+   Compiling fn-dsa-kgen v0.2.0
+   Compiling fn-dsa-sign v0.2.0
+   Compiling crypto-common v0.2.2
+   Compiling block-buffer v0.12.3
+   Compiling crypto-bigint v0.7.12
+   Compiling module-lattice v0.2.7
+   Compiling fn-dsa-sign v0.4.0
+   Compiling digest v0.11.3
+   Compiling spki v0.8.1
+   Compiling signature v3.0.0
+   Compiling hmac v0.13.0
+   Compiling sec1 v0.8.1
+   Compiling sha2 v0.11.3
+   Compiling pkcs8 v0.11.0
+   Compiling shake v0.1.0
+   Compiling ed25519 v3.0.0
+   Compiling fn-dsa-kgen v0.4.0
+   Compiling sha3 v0.11.0
+   Compiling ml-dsa v0.1.3
+   Compiling fn-dsa v0.4.0
+   Compiling fn-dsa v0.2.0
+   Compiling ed25519-dalek v3.0.0
+   Compiling elliptic-curve v0.14.3
+   Compiling primefield v0.14.0
+   Compiling rfc6979 v0.6.0
+   Compiling wnaf v0.14.1
+   Compiling slh-dsa v0.2.0
+   Compiling primeorder v0.14.0
+   Compiling ecdsa v0.17.1
+   Compiling p256 v0.14.0
+   Compiling k256 v0.14.0
+   Compiling secp256k1 v0.33.1
+   Compiling pqc-chain-bench v0.1.0 (/home/rattan_0500/.pqc-bench-linux/src)
+    Finished `release` profile [optimized] target(s) in 2m 22s
+ Downloading crates ...
+  Downloaded page_size v0.6.0
+  Downloaded ciborium-io v0.2.2
+  Downloaded clap_lex v1.1.2
+  Downloaded cast v0.3.0
+  Downloaded same-file v1.0.6
+  Downloaded ciborium-ll v0.2.2
+  Downloaded hex v0.4.3
+  Downloaded alloca v0.4.0
+  Downloaded walkdir v2.5.1
+  Downloaded anes v0.1.6
+  Downloaded either v1.19.0
+  Downloaded anstyle v1.0.15
+  Downloaded criterion-plot v0.8.2
+  Downloaded oorandom v11.1.5
+  Downloaded ciborium v0.2.2
+  Downloaded tinytemplate v1.2.1
+  Downloaded clap v4.6.10
+  Downloaded half v2.7.1
+  Downloaded aho-corasick v1.1.5
+  Downloaded criterion v0.8.2
+  Downloaded itertools v0.13.0
+  Downloaded clap_builder v4.6.10
+  Downloaded regex v1.13.2
+  Downloaded regex-syntax v0.8.12
+  Downloaded regex-automata v0.4.19
+   Compiling serde_core v1.0.230
+   Compiling zerocopy v0.8.66
+   Compiling num-traits v0.2.19
+   Compiling serde v1.0.230
+   Compiling clap_lex v1.1.2
+   Compiling regex-syntax v0.8.12
+   Compiling either v1.19.0
+   Compiling alloca v0.4.0
+   Compiling ciborium-io v0.2.2
+   Compiling anstyle v1.0.15
+   Compiling same-file v1.0.6
+   Compiling cast v0.3.0
+   Compiling page_size v0.6.0
+   Compiling anes v0.1.6
+   Compiling oorandom v11.1.5
+   Compiling hex v0.4.3
+   Compiling walkdir v2.5.1
+   Compiling itertools v0.13.0
+   Compiling clap_builder v4.6.10
+   Compiling crypto-bigint v0.7.12
+   Compiling module-lattice v0.2.7
+   Compiling ml-dsa v0.1.3
+   Compiling regex-automata v0.4.19
+   Compiling criterion-plot v0.8.2
+   Compiling clap v4.6.10
+   Compiling serde_json v1.0.157
+   Compiling regex v1.13.2
+   Compiling primefield v0.14.0
+   Compiling elliptic-curve v0.14.3
+   Compiling rfc6979 v0.6.0
+   Compiling wnaf v0.14.1
+   Compiling tinytemplate v1.2.1
+   Compiling primeorder v0.14.0
+   Compiling ecdsa v0.17.1
+   Compiling p256 v0.14.0
+   Compiling k256 v0.14.0
+   Compiling slh-dsa v0.2.0
+   Compiling half v2.7.1
+   Compiling ciborium-ll v0.2.2
+   Compiling ciborium v0.2.2
+   Compiling pqc-chain-bench v0.1.0 (/home/rattan_0500/.pqc-bench-linux/src)
+   Compiling criterion v0.8.2
+    Finished `release` profile [optimized] target(s) in 2m 02s
+     Running unittests src/lib.rs (target/release/deps/pqcbench-92dc729abb219e35)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/bin/analyze.rs (target/release/deps/analyze-7e15f0c8e4c16573)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/bin/bench.rs (target/release/deps/bench-3f818a0e7e34979c)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/bin/bench_v0.rs (target/release/deps/bench_v0-ff6d5040637f81fc)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/bin/concurrent.rs (target/release/deps/concurrent-f5882d5e808221c6)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/bin/engineering.rs (target/release/deps/engineering-ce7d99730b1a9c2f)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/bin/memprobe.rs (target/release/deps/memprobe-3d00346864c14474)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/bin/model.rs (target/release/deps/model-b617e66d1c6562c5)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/framework.rs (target/release/deps/framework-aedee2df3dc1cd61)
+
+running 17 tests
+test block_limits_match_hand_calculation ... ok
+test inline_projection_matches_hand_calculation ... ok
+test descriptive_statistics_match_hand_calculation ... ok
+test paired_ratio_is_exact_for_constant_ratio_and_antisymmetric ... ok
+test percentiles_need_enough_observations ... ok
+test registered_projection_charges_key_reference_and_state ... ok
+test registration_is_never_free_and_break_even_is_consistent ... ok
+test scaling_order_visits_each_core_before_smt_siblings ... ok
+test run_interval_matches_worked_example ... ok
+test transaction_round_trip_and_rejection ... ok
+test unit_conversions ... ok
+test workload_rng_is_reproducible ... ok
+test t_critical_values_match_published_tables ... ok
+test b2_default_fixture_uses_many_distinct_signatures ... ok
+test b1_cells_stay_on_the_pinned_core_with_throttling_disabled ... ok
+test bench_output_schema ... FAILED
+test cell_order_is_randomised_and_reproducible_from_the_seed ... ok
+
+failures:
+
+---- bench_output_schema stdout ----
+
+thread 'bench_output_schema' (8272) panicked at tests/framework.rs:297:5:
+assertion `left == right` failed: ed25519:dalek plus four ML-DSA-44 implementations, four operations
+  left: 24
+ right: 20
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    bench_output_schema
+
+test result: FAILED. 16 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.16s
+
+error: test failed, to rerun pass `--test framework`
