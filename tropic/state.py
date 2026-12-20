@@ -61,11 +61,14 @@ class Space:
 
 
 # ------------------------------------------------------------------ covariance of the state change
-EFFECTS = ["global", "class", "load", "library", "library_class", "transport", "write", "rest_cpu", "rest_other"]
+# `service` and `clock` separate verification from the integer loop: verification can slow down while the
+# clock loop does not. `warm` is the mean shift of epochs that are not rested, as one shared direction.
+EFFECTS = ["global", "service", "clock", "class", "load", "library", "library_class", "transport", "write", "rest_cpu", "rest_other", "warm"]
+FIRST_VERSION = [k for k in EFFECTS if k not in ("service", "clock", "warm")]
 
 
-def masks(space):
-    """One 0/1 matrix per variance component."""
+def masks(space, warm=None):
+    """One matrix per variance component: 0/1 for shared effects, an outer product for `warm`."""
     n = len(space.cells)
     A = {k: np.zeros((n, n)) for k in EFFECTS}
     info = []
@@ -82,6 +85,8 @@ def masks(space):
         for j, b in enumerate(info):
             moving = a["kind"] != "wr" and b["kind"] != "wr"
             A["global"][i, j] = moving
+            A["service"][i, j] = a["lib"] is not None and b["lib"] is not None
+            A["clock"][i, j] = a["kind"] == b["kind"] == "cpu" and a["lib"] is None and b["lib"] is None
             A["class"][i, j] = moving and a["cls"] == b["cls"]
             A["load"][i, j] = a["kind"] == b["kind"] == "cpu" and a["cls"] == b["cls"] and a["load"] == b["load"]
             same = a["lib"] is not None and a["lib"] == b["lib"]
@@ -90,15 +95,18 @@ def masks(space):
             A["transport"][i, j] = a["kind"] == b["kind"] == "trn" and a["sub"] == b["sub"]
             A["write"][i, j] = a["kind"] == b["kind"] == "wr" and a["sub"] == b["sub"]
         A["rest_cpu" if a["kind"] == "cpu" else "rest_other"][i, i] = 1
+    if warm is not None:
+        A["warm"] = np.outer(warm, warm)
     return A
 
 
 class StateModel:
     """Gaussian model of l - l_ref. `noise` is the variance of one probe around the current state."""
-    def __init__(self, space, reference, noise, variances, use=None):
+    def __init__(self, space, reference, noise, variances, use=None, warm=None):
+        self.warm = warm
         self.space, self.ref, self.noise = space, reference, noise
         self.var = dict(zip(EFFECTS, variances))
-        A = masks(space)
+        A = masks(space, warm)
         self.K = sum(self.var[k] * A[k] for k in EFFECTS if use is None or k in use)
 
     def posterior(self, rows, y):
@@ -114,7 +122,17 @@ class StateModel:
         return self.posterior(rows, self.ref[rows])[1]
 
 
-def fit(space, training):
+def likelihood(x, D, M, noise):
+    """Penalised negative log likelihood of the rows of D, and its gradient in the log variances."""
+    v = np.exp(x)
+    P = np.linalg.inv(sum(a * m for a, m in zip(v, M)) + np.diag(noise))
+    Z = D @ P
+    f = -0.5 * len(D) * np.linalg.slogdet(P)[1] + 0.5 * (Z * D).sum() + 0.005 * ((x + 5) ** 2).sum()
+    g = np.array([0.5 * a * (len(D) * (P * m).sum() - ((Z @ m) * Z).sum()) for a, m in zip(v, M)]) + 0.01 * (x + 5)
+    return f, g
+
+
+def fit(space, training, use=EFFECTS):
     """Reference, noise and variance components from training epochs (dicts with a "rested" flag)."""
     L = np.array([space.vector(e) for e in training])
     rested = np.array([e["rested"] for e in training])
@@ -129,17 +147,13 @@ def fit(space, training):
         r = R[:, ix] - np.median(R[:, ix], 1, keepdims=True)
         noise[ix] = max((1.4826 * np.median(np.abs(r))) ** 2, 1e-5)
     D = L[~rested] - ref
-    A = masks(space)
-    M = [A[k] for k in EFFECTS]
+    warm = D.mean(0)
+    A = masks(space, warm)
+    M = [A[k] for k in use]
 
-    def nll(x):
-        K = sum(np.exp(v) * m for v, m in zip(x, M)) + np.diag(noise)
-        c = np.linalg.cholesky(K)
-        z = np.linalg.solve(c, D.T)
-        return len(D) * np.log(np.diag(c)).sum() + 0.5 * (z**2).sum() + 0.005 * ((x + 5) ** 2).sum()
-
-    best = minimize(nll, np.full(len(M), -5.0), method="L-BFGS-B", bounds=[(-14, 1)] * len(M))
-    return StateModel(space, ref, noise, np.exp(best.x)), {"nll": float(best.fun), "variances": dict(zip(EFFECTS, map(float, np.exp(best.x)))), "epochs": len(D)}
+    best = minimize(likelihood, np.full(len(M), -5.0), args=(D, M, noise), jac=True, method="L-BFGS-B", bounds=[(-14, 1)] * len(M))
+    var = dict.fromkeys(EFFECTS, 0.0) | dict(zip(use, map(float, np.exp(best.x))))
+    return StateModel(space, ref, noise, [var[k] for k in EFFECTS], warm=warm), {"nll": float(best.fun), "variances": var, "epochs": len(D)}
 
 
 # ------------------------------------------------------------------ max-plus model on log cells

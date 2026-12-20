@@ -75,6 +75,8 @@ After these changes the median error on the development set was 2.4 %. The devel
 
 # Part II. Few measurements on a machine whose state changes (TROPIC v2)
 
+*Amended on 20 December 2026 after the training epochs and before any evaluation epoch; see "Amendments" at the end.*
+
 Written while the Part I held-out runs were in progress and before any Part II training or evaluation epoch was recorded. Committed, with the frozen probe sets, before the first evaluation epoch.
 
 **Data.** An *epoch* brings the machine into a condition, takes each of the 102 candidate probes once in random order, then runs pipelines. Conditions: rested, working (no rest periods), sustained (after 15 s of all-core load), recovering (load, then 6 s idle), eco (execution-speed throttling of the process), eco-sustained.
@@ -103,3 +105,14 @@ Written while the Part I held-out runs were in progress and before any Part II t
 **Observed limiting stage (H9).** The stage whose thread was busy at least 90 % of the time; the link if no stage was busy 80 % and the link is limited; otherwise the case is unclear and not scored. This is weaker evidence than the slowdown test of Part I.
 
 **Expected failures.** Eco conditions may move E-cores in a way training never showed. `W` is built for the Part I workloads, so probes for the new core sets may be chosen poorly. Within an epoch the machine keeps changing, which limits even the full measurement.
+
+## Amendments made after training, before evaluation
+
+The text above said that training pipelines would be used only to find programming errors. They were also used to choose the state model. The evaluation epochs did not exist at that time.
+
+1. **The first state model failed.** On the training epochs it chose the clock loop and file writes, and its four probes (median error 18.5 %) did worse than four random probes (9.8 %). Reason: it assumed that the integer clock loop and verification slow down together and that shifts average to zero. In the data, verification on P-cores was often 20-30 % slower while the clock loop was unchanged, and copies and writes were systematically faster than in the rested state.
+2. **Model changed.** Separate effects for verification and for the clock loop, and one direction `warm`, the mean shift of the training epochs that were not rested. Chosen among four variants by leaving one training process out (`tropic/crossval.py`, `results/tropic/v2_crossval.csv`). The four variants differ little in the likelihood of unseen cells, where the chosen one is not the best; it was chosen for the lowest pipeline error of the proposed method averaged over 1, 2, 4 and 8 probes.
+3. **Proposed selector.** Greedy followed by exchange, at one unit of cost per probe, because the budget counts probes. The first version optimised per second. All other selectors use the same unit cost. Plain greedy is kept for comparison.
+4. **New baseline without measurements.** `warm_mean`: reference plus the average warm shift, no probes. If four probes do not beat it (interval of the mean difference above 0), the paper says that the probes are not worth taking.
+5. **The sentinel** is the best single probe.
+6. **What can be expected for H7 and H8.** Relevance ranking, mRMR and the graph objective also receive the stage-aware weights `W`; only stage-blind V-optimal, D-optimal, forward selection and random ignore the limiting stages. Where one of them picks the same set as the proposed method, the difference is zero and H7 cannot be fully supported. The rules stay as they are.
