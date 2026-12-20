@@ -1,0 +1,22 @@
+== 13:50:03 cargo build --release --bin tropic --example clock
+   Compiling pqc-chain-bench v0.1.0 (C:\Users\annoy\Caltech-PQC-Research)
+    Finished `release` profile [optimized] target(s) in 2m 26s
+== 13:54:00 bash scripts/drift.sh
+== 14:10:09 python -m tropic.campaign factorial 8
+factorial 1/8 load=3% 149s
+factorial 2/8 load=2% 145s
+factorial 3/8 load=4% 147s
+factorial 4/8 load=1% 146s
+factorial 5/8 load=4% 146s
+factorial 6/8 load=5% 147s
+factorial 7/8 load=5% 147s
+factorial 8/8 load=4% 147s
+finished
+== 14:29:57 .venv/Scripts/python -m tropic.plans training
+3 plans, 24 epochs, 48 pipeline runs
+== 14:30:28 python -m tropic.campaign training 3
+training 1/3 load=4% 251s
+training 2/3 load=2% 262s
+training 3/3 load=2% 250s
+finished
+== 14:43:18 stage two finished
