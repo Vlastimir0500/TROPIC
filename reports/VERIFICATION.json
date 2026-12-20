@@ -1,5 +1,5 @@
 {
- "git_revision": "bf8bdebe491b9ee38bbad494d5bb8f2bb9e62089",
+ "git_revision": "59b5df8cb9c092ae0da332ebc1c4c49a81de661e",
  "status": "pass",
  "incomplete": [],
  "checks": [
@@ -37,6 +37,16 @@
    "check": "schedule: rejected attempts",
    "status": "pass",
    "detail": "0 rejected of 47 attempts, including superseded campaigns"
+  },
+  {
+   "check": "data/raw matches the redaction record",
+   "status": "pass",
+   "detail": "158 files"
+  },
+  {
+   "check": "originals are in the Git history",
+   "status": "pass",
+   "detail": "tag baseline-data"
   },
   {
    "check": "frozen files unchanged since tropic-v1-frozen",
@@ -127,6 +137,16 @@
    "check": "every number in the documents has a source",
    "status": "pass",
    "detail": "126 numbers"
+  },
+  {
+   "check": "README agrees with the results",
+   "status": "pass",
+   "detail": "regenerated and compared"
+  },
+  {
+   "check": "README links exist",
+   "status": "pass",
+   "detail": "31 links"
   }
  ],
  "numbers": {
@@ -2638,6 +2658,7 @@
   "data/tropic/plans_training/plan_01.jsonl": "63083cbbd059f14fcb319ff028e771b8e5b8b79abe1b60c54ab592785aff9fd0",
   "data/tropic/plans_training/plan_02.jsonl": "57ee6a6f42bc8985ee5ce0544337d35220a2d065e74cd5248bd3edeb63a7a063",
   "data/tropic/predictions_heldout.json": "ce2df148f0d1b5f1e79703955519ea394fa6dbbee52e6c8f7883b243b1d6065b",
+  "data/tropic/README.md": "ece59e079bf2f7c6de8fd88e139f8d5929a5aacd2c47b4c7225c0454e5021965",
   "data/tropic/schedule.jsonl": "844d69b5e255070a149ccb13a505cf1dec655366a1b87bc520e0c53c1abe72ea",
   "data/tropic/training/run_00.jsonl": "325647c8acc747e9a928d37c0e019f2c74e2219b7edb1492053a942e300fa239",
   "data/tropic/training/run_01.jsonl": "aefb6be8bb07fe7a8bd8939c6376aac86e2aeaebd1a68714270f28d0e073bd63",
