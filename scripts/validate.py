@@ -48,7 +48,7 @@ def paired(a, b):
 # ---------------------------------------------------------------- raw data
 cells, comps, sizes = collections.defaultdict(dict), collections.defaultdict(list), {}
 files = 0
-for d in ("main", "sweep", "pool", "cores", "placement", "builds", "wsl"):
+for d in ("main", "sweep", "pool", "cores", "placement", "builds", "power", "wsl"):
     for p in sorted(glob.glob(str(RAW / d / "*.jsonl"))):
         files += 1
         rows = jsonl(p)

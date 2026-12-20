@@ -314,6 +314,8 @@ pub trait Bench {
     /// Build the fixture for a message length; replaces any previous fixture.
     fn prepare(&mut self, msg_len: usize, seed: u64, pool: usize);
     fn measure(&mut self, op: Op, budget: &Budget) -> Samples;
+    /// See [`Fixture::distinct_inputs`].
+    fn distinct_inputs(&self) -> (usize, usize);
     fn sizes(&self, n: usize, seed: u64) -> Sizes;
     /// Verify in a loop from wire bytes until `stop`; returns completed operations.
     fn verify_until(&self, stop: &std::sync::atomic::AtomicBool, offset: usize) -> u64;
@@ -334,6 +336,9 @@ impl<I: Imp> Bench for Runner<I> {
     }
     fn measure(&mut self, op: Op, budget: &Budget) -> Samples {
         measure(self.0.as_mut().expect("prepare() first"), op, budget)
+    }
+    fn distinct_inputs(&self) -> (usize, usize) {
+        self.0.as_ref().expect("prepare() first").distinct_inputs()
     }
     fn sizes(&self, n: usize, seed: u64) -> Sizes {
         let mut rng = Rng(seed);

@@ -5,7 +5,10 @@ python scripts/run_campaign.py [--only main,pool] [--scale 1.0] [--out data/raw]
 Every entry in the schedule is one fresh process. Processes of different campaigns are
 interleaved at random so slow drift (temperature, background work) is not confounded
 with a campaign. Background CPU load and power source are logged before each process.
-No run is ever discarded: failures are recorded and stop the script.
+Runs are only accepted when the laptop stays on the requested power source for the whole
+process (battery operation caps the clock). A run during which the source changed is moved
+to <out>/power_changed/ and repeated; it is kept and logged, not deleted. Any other failure
+is recorded and stops the script.
 """
 import argparse, ctypes, json, pathlib, platform, random, subprocess, sys, tempfile, time
 
@@ -41,7 +44,23 @@ def on_mains():
     return {"ac": s.ac == 1, "battery_percent": s.pct}
 
 
-def schedule(cfg, exe_dir, scale, win):
+def wait_for(source):
+    """Block until the machine is on the requested power source. Returns seconds waited."""
+    t0 = time.time()
+    while source != "any":
+        p = on_mains()
+        if p is None or p["ac"] == (source == "ac"):
+            break
+        if time.time() - t0 < 1:
+            print(f"waiting: power source is not '{source}'", flush=True)
+        time.sleep(10)
+    waited = time.time() - t0
+    if waited > 5:
+        time.sleep(60)  # let the clock and temperature settle after a change
+    return round(waited, 1)
+
+
+def schedule(cfg, exe_dir, scale, win, power):
     c, prim = cfg["campaigns"], cfg["primary"]
     prims = ",".join(f"{a}:{i}" for a, i in prim.items())
     fast = ",".join(f"{a}:{i}" for a, i in prim.items() if not a.startswith("slh"))
@@ -78,6 +97,9 @@ def schedule(cfg, exe_dir, scale, win):
             for r in range(n("builds")):
                 add("builds", f"{build}_run_{r:02}", [str(d / f"bench{EXE}"), "--run", str(r), *b("builds"),
                     "--tag", f"build-{build}", "--ops", "sign,verify", "--imps", vset])
+        for r in range(n("power")):
+            add("power", f"{power}_run_{r:02}", [bench, "--run", str(r), *b("power"), "--tag", f"power-{power}",
+                "--ops", "sign,verify,verify_wire", "--imps", vset])
     for r in range(n("concurrent")):
         add("concurrent", f"run_{r:02}", [str(exe_dir / f"concurrent{EXE}"), "--run", str(r),
             "--secs", str(c["concurrent"]["secs"]), "--imps", prims + ",falcon-padded-512:pornin"])
@@ -95,6 +117,7 @@ def extras(a, rnd):
         rnd.shuffle(jobs)
         lines = [run(cold, "--imp", j.replace("_", ":"), "--dir", d) for j in jobs]
     (a.out / "coldstart.jsonl").write_text("".join(lines), newline="\n")
+    wait_for(a.power)
     run(a.exe_dir / f"engineering{EXE}", "--out", a.out / "engineering.jsonl", "--reps", max(3, round(12 * a.scale)))
     print("extras done", flush=True)
 
@@ -105,11 +128,12 @@ def main():
     ap.add_argument("--scale", type=float, default=1.0)
     ap.add_argument("--out", type=pathlib.Path, default=ROOT / "data" / "raw")
     ap.add_argument("--exe-dir", type=pathlib.Path, default=ROOT / "target" / "release")
+    ap.add_argument("--power", choices=("ac", "battery", "any"), default="ac")
     ap.add_argument("--seed", type=int, default=20261223)
     a = ap.parse_args()
     cfg = json.loads((ROOT / "config" / "experiment.json").read_text())
     win = platform.system() == "Windows"
-    jobs = schedule(cfg, a.exe_dir, a.scale, win)
+    jobs = schedule(cfg, a.exe_dir, a.scale, win, a.power)
     if a.only == "extras":
         return extras(a, random.Random(a.seed))
     if a.only:
@@ -122,13 +146,23 @@ def main():
         for i, j in enumerate(jobs):
             d = a.out / j["campaign"]
             d.mkdir(exist_ok=True)
-            out, seed = d / f"{j['name']}.jsonl", rnd.getrandbits(48)
-            load, power, start = background_load(), on_mains(), time.time()
-            p = subprocess.run([*j["cmd"], "--seed", str(seed), "--out", str(out)], capture_output=True, text=True)
-            log.write(json.dumps({"i": i, "campaign": j["campaign"], "name": j["name"], "seed": seed,
-                                  "background_load": round(load, 4), "power": power, "start_unix": round(start, 1),
-                                  "seconds": round(time.time() - start, 2), "exit": p.returncode}) + "\n")
-            log.flush()
+            out, attempt = d / f"{j['name']}.jsonl", 0
+            while True:
+                seed, waited = rnd.getrandbits(48), wait_for(a.power)
+                load, before, start = background_load(), on_mains(), time.time()
+                p = subprocess.run([*j["cmd"], "--seed", str(seed), "--out", str(out)], capture_output=True, text=True)
+                after = on_mains()
+                ok = a.power == "any" or before is None or before["ac"] == after["ac"] == (a.power == "ac")
+                log.write(json.dumps({"i": i, "campaign": j["campaign"], "name": j["name"], "attempt": attempt, "seed": seed,
+                                      "background_load": round(load, 4), "power": before, "power_after": after, "accepted": ok and not p.returncode,
+                                      "waited_s": waited, "start_unix": round(start, 1), "seconds": round(time.time() - start, 2), "exit": p.returncode}) + "\n")
+                log.flush()
+                if ok or p.returncode:
+                    break
+                bad = a.out / "power_changed"
+                bad.mkdir(exist_ok=True)
+                out.replace(bad / f"{j['campaign']}_{j['name']}_attempt{attempt}.jsonl")
+                attempt += 1
             if p.returncode:
                 sys.exit(f"{j['campaign']}/{j['name']} failed ({p.returncode}): {p.stderr[-2000:]}")
             print(f"[{i + 1}/{len(jobs)}] {j['campaign']}/{j['name']} load={load:.0%} {time.time() - start:.1f}s "

@@ -301,6 +301,7 @@ fn bench_output_schema() {
     for c in &cells {
         let t = c["ticks"].as_array().unwrap();
         assert!(t.len() >= 10 && t.iter().all(|x| x.as_u64().unwrap() > 0));
+        assert_eq!(c["distinct_inputs"], serde_json::json!([8, 8]));
         assert!(c["ghz_pre"].as_f64().unwrap() > 0.2 && c["ghz_post"].as_f64().unwrap() < 10.0);
         for k in ["alg", "imp", "op"] {
             assert!(c[k].is_string());

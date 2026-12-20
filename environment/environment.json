@@ -1,0 +1,33 @@
+{
+  "captured_utc": "2026-12-20T04:19:05.7115423Z",
+  "cpu": {
+    "model": "Intel(R) Core(TM) Ultra 9 185H",
+    "physical_cores": 16,
+    "logical_processors": 22,
+    "nominal_mhz": 2500,
+    "l2_kb": 18432,
+    "l3_kb": 24576
+  },
+  "memory": {
+    "total_bytes": 33685741568,
+    "modules": 8,
+    "configured_mt_s": 7467
+  },
+  "os": {
+    "name": "Microsoft Windows 11 Home Single Language",
+    "version": "10.0.26300",
+    "build": "26300"
+  },
+  "virtualization_based_security": true,
+  "power": {
+    "scheme": "Balanced",
+    "on_mains": false
+  },
+  "rustc": "rustc 1.98.1 (48a229cea 2026-09-01)\nbinary: rustc\ncommit-hash: 48a229ceaefd4985c50990b14116b6d856af0985\ncommit-date: 2026-09-01\nhost: x86_64-pc-windows-gnu\nrelease: 1.98.1\nLLVM version: 22.1.8",
+  "cargo": "cargo 1.98.1 (797e8a9bc 2026-08-05)",
+  "c_compiler": "gcc.exe (Rev3, Built by MSYS2 project) 16.2.0",
+  "python": "Python 3.11.9",
+  "git_commit": "9d7ef53fc555d77f8db298559b8d03cf12e189aa",
+  "git_dirty": true,
+  "release_profile": "opt-level=3, lto=thin, codegen-units=1, target-cpu=x86-64 (baseline) with run-time feature dispatch"
+}
