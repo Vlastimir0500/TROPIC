@@ -1,0 +1,34 @@
+{"step": "idle", "secs": 12}
+{"step": "probe", "epoch": 0, "throttling": "off", "rested": true}
+{"step": "run", "epoch": 0, "rested": true, "config": {"scheme": "falcon-512", "verifier": 1, "payload": 16384, "p": 1, "e": 0, "block": 256, "net_bps": 5000000000.0, "storage": "durable", "persist": "full", "secs": 0.35, "id": "t2.0.0", "throttling": "off"}}
+{"step": "run", "epoch": 0, "rested": true, "config": {"scheme": "ed25519", "verifier": 0, "payload": 1024, "p": 4, "e": 8, "block": 256, "net_bps": 0, "storage": "buffered", "persist": "full", "secs": 0.35, "id": "t2.0.1", "throttling": "off"}}
+{"step": "load", "secs": 12, "throttling": "off"}
+{"step": "idle", "secs": 6}
+{"step": "probe", "epoch": 1, "throttling": "off", "rested": false}
+{"step": "run", "epoch": 1, "rested": false, "config": {"scheme": "falcon-512", "verifier": 1, "payload": 16384, "p": 1, "e": 0, "block": 1024, "net_bps": 0, "storage": "memory", "persist": "full", "secs": 0.35, "id": "t2.1.0", "throttling": "off"}}
+{"step": "run", "epoch": 1, "rested": false, "config": {"scheme": "falcon-512", "verifier": 1, "payload": 32, "p": 0, "e": 8, "block": 1024, "net_bps": 5000000000.0, "storage": "memory", "persist": "full", "secs": 0.35, "id": "t2.1.1", "throttling": "off"}}
+{"step": "idle", "secs": 8}
+{"step": "probe", "epoch": 2, "throttling": "off", "rested": false}
+{"step": "run", "epoch": 2, "rested": false, "config": {"scheme": "falcon-512", "verifier": 0, "payload": 32, "p": 4, "e": 0, "block": 1024, "net_bps": 0, "storage": "emulated", "persist": "pruned", "secs": 0.35, "disk_bps": 400000000.0, "id": "t2.2.0", "throttling": "off"}}
+{"step": "run", "epoch": 2, "rested": false, "config": {"scheme": "falcon-512", "verifier": 0, "payload": 16384, "p": 4, "e": 0, "block": 256, "net_bps": 0, "storage": "memory", "persist": "pruned", "secs": 0.35, "id": "t2.2.1", "throttling": "off"}}
+{"step": "idle", "secs": 8}
+{"step": "probe", "epoch": 3, "throttling": "off", "rested": false}
+{"step": "run", "epoch": 3, "rested": false, "config": {"scheme": "ed25519", "verifier": 1, "payload": 32, "p": 1, "e": 0, "block": 64, "net_bps": 0, "storage": "durable", "persist": "full", "secs": 0.35, "id": "t2.3.0", "throttling": "off"}}
+{"step": "run", "epoch": 3, "rested": false, "config": {"scheme": "ml-dsa-44", "verifier": 1, "payload": 32, "p": 2, "e": 4, "block": 4096, "net_bps": 5000000000.0, "storage": "buffered", "persist": "full", "secs": 0.35, "id": "t2.3.1", "throttling": "off"}}
+{"step": "load", "secs": 15, "throttling": "off"}
+{"step": "probe", "epoch": 4, "throttling": "off", "rested": false}
+{"step": "run", "epoch": 4, "rested": false, "config": {"scheme": "falcon-512", "verifier": 1, "payload": 16384, "p": 4, "e": 0, "block": 256, "net_bps": 0, "storage": "memory", "persist": "pruned", "secs": 0.35, "id": "t2.4.0", "throttling": "off"}}
+{"step": "run", "epoch": 4, "rested": false, "config": {"scheme": "ed25519", "verifier": 1, "payload": 32, "p": 4, "e": 8, "block": 256, "net_bps": 500000000.0, "storage": "durable", "persist": "pruned", "secs": 0.35, "id": "t2.4.1", "throttling": "off"}}
+{"step": "load", "secs": 15, "throttling": "off"}
+{"step": "probe", "epoch": 5, "throttling": "off", "rested": false}
+{"step": "run", "epoch": 5, "rested": false, "config": {"scheme": "ml-dsa-44", "verifier": 0, "payload": 32, "p": 1, "e": 0, "block": 256, "net_bps": 500000000.0, "storage": "memory", "persist": "pruned", "secs": 0.35, "id": "t2.5.0", "throttling": "off"}}
+{"step": "run", "epoch": 5, "rested": false, "config": {"scheme": "ed25519", "verifier": 1, "payload": 32, "p": 0, "e": 8, "block": 4096, "net_bps": 5000000000.0, "storage": "durable", "persist": "pruned", "secs": 0.35, "id": "t2.5.1", "throttling": "off"}}
+{"step": "idle", "secs": 12}
+{"step": "probe", "epoch": 6, "throttling": "off", "rested": true}
+{"step": "run", "epoch": 6, "rested": true, "config": {"scheme": "ml-dsa-44", "verifier": 0, "payload": 32, "p": 0, "e": 1, "block": 64, "net_bps": 500000000.0, "storage": "memory", "persist": "pruned", "secs": 0.35, "id": "t2.6.0", "throttling": "off"}}
+{"step": "run", "epoch": 6, "rested": true, "config": {"scheme": "ml-dsa-44", "verifier": 0, "payload": 32, "p": 0, "e": 8, "block": 64, "net_bps": 2500000000.0, "storage": "buffered", "persist": "full", "secs": 0.35, "id": "t2.6.1", "throttling": "off"}}
+{"step": "load", "secs": 12, "throttling": "off"}
+{"step": "idle", "secs": 6}
+{"step": "probe", "epoch": 7, "throttling": "off", "rested": false}
+{"step": "run", "epoch": 7, "rested": false, "config": {"scheme": "ml-dsa-44", "verifier": 0, "payload": 32, "p": 4, "e": 0, "block": 64, "net_bps": 0, "storage": "emulated", "persist": "full", "secs": 0.35, "disk_bps": 400000000.0, "id": "t2.7.0", "throttling": "off"}}
+{"step": "run", "epoch": 7, "rested": false, "config": {"scheme": "falcon-512", "verifier": 0, "payload": 32, "p": 4, "e": 0, "block": 64, "net_bps": 2500000000.0, "storage": "memory", "persist": "pruned", "secs": 0.35, "id": "t2.7.1", "throttling": "off"}}
