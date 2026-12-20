@@ -45,3 +45,9 @@
 {"campaign": "training", "run": 0, "seed": 20261220500, "start": 1797757230.613304, "seconds": 251.3, "background_load": 0.0402, "accepted": true, "returncode": 0}
 {"campaign": "training", "run": 1, "seed": 20261220501, "start": 1797757483.9174936, "seconds": 262.1, "background_load": 0.0233, "accepted": true, "returncode": 0}
 {"campaign": "training", "run": 2, "seed": 20261220502, "start": 1797757748.062441, "seconds": 250.0, "background_load": 0.0214, "accepted": true, "returncode": 0}
+{"campaign": "evaluation", "run": 0, "seed": 20261220600, "start": 1797759168.643869, "seconds": 291.7, "background_load": 0.0573, "accepted": true, "returncode": 0}
+{"campaign": "evaluation", "run": 1, "seed": 20261220601, "start": 1797759462.311658, "seconds": 274.9, "background_load": 0.0507, "accepted": true, "returncode": 0}
+{"campaign": "evaluation", "run": 2, "seed": 20261220602, "start": 1797759739.2560427, "seconds": 281.0, "background_load": 0.005, "accepted": true, "returncode": 0}
+{"campaign": "evaluation", "run": 3, "seed": 20261220603, "start": 1797760022.2804058, "seconds": 272.9, "background_load": 0.0084, "accepted": true, "returncode": 0}
+{"campaign": "evaluation", "run": 4, "seed": 20261220604, "start": 1797760297.192772, "seconds": 286.9, "background_load": 0.0111, "accepted": true, "returncode": 0}
+{"campaign": "evaluation", "run": 5, "seed": 20261220605, "start": 1797760586.0629861, "seconds": 289.5, "background_load": 0.0412, "accepted": true, "returncode": 0}
