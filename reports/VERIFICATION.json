@@ -1,6 +1,6 @@
 {
- "git_revision": "261f5438293f177691d06f5c250b120c7378c2b6",
- "status": "fail",
+ "git_revision": "bf8bdebe491b9ee38bbad494d5bb8f2bb9e62089",
+ "status": "pass",
  "incomplete": [],
  "checks": [
   {
@@ -85,8 +85,8 @@
   },
   {
    "check": "Rust tests, release, Linux (WSL2)",
-   "status": "fail",
-   "detail": "196 passed, 1 failed"
+   "status": "pass",
+   "detail": "197 passed, 0 failed"
   },
   {
    "check": "cargo fmt",
