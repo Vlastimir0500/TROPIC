@@ -13,12 +13,12 @@
     "slh-dsa-sha2-128f": "rustcrypto"
   },
   "primary_rationale": {
-    "ed25519": "Most widely used Rust implementation; the language of the framework.",
+    "ed25519": "Widely used native Rust implementation; the language of the framework.",
     "ecdsa-secp256k1": "The library used by Bitcoin Core.",
     "ecdsa-p256": "Assembly-optimised general-purpose library.",
     "falcon": "PQClean AVX2 code, the source liboqs also uses for Falcon.",
     "ml-dsa": "The only candidate whose AVX2 backend is compiled on Windows.",
-    "slh-dsa": "The only maintained Rust implementation evaluated."
+    "slh-dsa": "The only SLH-DSA implementation evaluated."
   },
   "campaigns": {
     "main": {"runs": 15, "budget_ms": 300, "msg": 32},
