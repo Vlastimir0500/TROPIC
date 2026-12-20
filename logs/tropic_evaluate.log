@@ -1,0 +1,100 @@
+== 13:49:38 .venv/Scripts/python -m tropic.evaluate
+{
+ "processes": 6,
+ "configurations": 287,
+ "runs": 1722,
+ "H1": {
+  "mdape": 4.966140987760454,
+  "ci": [
+   3.2462443366621243,
+   7.102325947701235
+  ],
+  "verdict": "supported"
+ },
+ "H2": {
+  "cases": 24,
+  "clear": 24,
+  "correct": 24,
+  "proportion": 1.0,
+  "ci": [
+   0.8575264022774186,
+   1.0
+  ],
+  "all_cases_correct": 24,
+  "observed_counts": {
+   "net": 12,
+   "sto": 7,
+   "cpu": 5
+  },
+  "other_models": {
+   "ideal": 23,
+   "homogeneous": 24,
+   "verification_only": 5
+  },
+  "verdict": "supported"
+ },
+ "H3": {
+  "pairs": 60,
+  "saturated": 29,
+  "within_5_percent": 29,
+  "proportion": 1.0,
+  "ci": [
+   0.8805551309302788,
+   1.0
+  ],
+  "median_gain_saturated": 0.9999634415775153,
+  "max_gain_saturated": 1.0137714271780567,
+  "median_gain_cpu_bound": 1.9211234104458028,
+  "median_library_speedup_cpu_bound": 2.0991147925778537,
+  "verdict": "supported"
+ },
+ "H4": {
+  "mean_difference": 4.182944374434131,
+  "ci": [
+   2.394623876074973,
+   6.484714985407747
+  ],
+  "verdict": "supported",
+  "homogeneous_mdape": 6.449971698900745,
+  "by_mix": {
+   "0P+4E": [
+    6.271204697687644,
+    1.1843484008075194
+   ],
+   "2P+0E": [
+    1.033563070995842,
+    0.9399681959958707
+   ],
+   "2P+4E": [
+    10.609645372254462,
+    7.102325947701235
+   ],
+   "4P+8E": [
+    3.389269321842697,
+    3.3777584145611907
+   ]
+  },
+  "cpu_bound": [
+   18.994830982865928,
+   9.772972430904815
+  ]
+ },
+ "crossover": {
+  "median_abs_error_percent": 10.687796427147177,
+  "max_abs_error_percent": 14.986071960362079
+ },
+ "bound_exceeded": {
+  "over_5_percent": 3,
+  "max_ratio": 1.0938264839327445
+ }
+}
+                           mdape      p90_ape       max_ape bias_percent extra_error
+verification_only      65.732486  1020.390228  13163.590173   489.907666  483.479545
+sequential             25.174775    42.980187     61.552142   -26.051312   19.509707
+ideal_bottleneck        6.718556    25.087868    174.429559    12.622435    5.744473
+homogeneous             6.449972    25.316205     72.028752    10.137387    4.182944
+proposed                4.966141    14.506137     44.136254      6.42613         NaN
+no_contention           6.724442    22.971111     72.104615    10.065931    3.187969
+no_handoff              4.966141    14.506042     44.136254      6.42614    0.000013
+no_fixed_storage_cost   4.966141     14.56541    143.591611       8.5619     2.13577
+closed_form             4.969301    14.534686     44.136918     6.427946    0.001858
