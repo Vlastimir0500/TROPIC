@@ -17,11 +17,13 @@ ABLATIONS = ["no_contention", "no_handoff", "no_fixed_storage_cost", "closed_for
 class Calibration:
     def __init__(self, files):
         service, transport, write = defaultdict(list), defaultdict(list), defaultdict(list)
+        self.idle = defaultdict(list)  # same, with the link, recorder and writer cores idle
         for f in files:
             for line in pathlib.Path(f).read_text().splitlines():
                 r = json.loads(line)
                 if r["type"] == "service":
-                    service[r["scheme"], r["verifier"], r["class"], r["workers"], r["payload"]].append(r["seconds"])
+                    key = r["scheme"], r["verifier"], r["class"], r["workers"], r["payload"]
+                    (service if r["support"] else self.idle)[key].append(r["seconds"])
                 elif r["type"] == "transport":
                     transport[round(r["bytes"])].append((r["copy_s"], r["record_s"]))
                 elif r["type"] == "write":

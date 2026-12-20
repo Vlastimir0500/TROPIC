@@ -1,0 +1,1 @@
+Calibration with the link, recorder and writer cores idle. Replaced after the development set showed that predictions were 10-37 % too fast: idle neighbours leave more turbo headroom than the running pipeline does. Kept as evidence.

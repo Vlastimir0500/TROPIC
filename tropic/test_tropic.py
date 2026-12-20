@@ -82,6 +82,101 @@ def test_extremes():
     assert abs(M.recurrence(1.0, [2.0], 3.0, 0, 4, 20, window=1) - 1 / 6) < 1e-9
 
 
+class _Toy:
+    """Random Gaussian state with `n` probes, some returning two cells."""
+    def __init__(self, seed, n=9):
+        import numpy as np
+        rng = np.random.default_rng(seed)
+        self.rows, i = [], 0
+        for _ in range(n):
+            w = 1 + int(rng.random() < 0.3)
+            self.rows.append(list(range(i, i + w)))
+            i += w
+        A = rng.normal(size=(i, 4))
+        self.space, self.K, self.noise = self, A @ A.T + 0.05 * np.eye(i), 0.02 + 0.1 * rng.random(i)
+        G = rng.normal(size=(6, i))
+        self.W = G.T @ G / 6
+
+
+def test_gaussian_update_matches_direct_formula():
+    import numpy as np
+    from tropic.select import Problem
+    for seed in range(20):
+        t = _Toy(seed)
+        P = Problem(t, t.W)
+        S, C = [1, 4, 7], t.K.copy()
+        for m in S:
+            C = P.update(C, m)
+        # Direct: posterior precision form, independent of the code under test.
+        rows = [r for m in S for r in t.rows[m]]
+        H = np.eye(len(t.K))[rows]
+        post = np.linalg.inv(np.linalg.inv(t.K) + H.T @ np.diag(1 / t.noise[rows]) @ H)
+        assert np.allclose(C, post) and abs(P.J(S) - np.trace(t.W @ post)) < 1e-9
+        g = P.gains(t.K)
+        assert all(abs(g[m] - (P.J([]) - P.J([m]))) < 1e-9 for m in range(P.n))
+
+
+def test_selectors_against_enumeration():
+    from itertools import combinations
+    from tropic import select as S
+    for seed in range(20):
+        t = _Toy(seed)
+        P = S.Problem(t, t.W)
+        best = min(P.J(c) for c in combinations(range(P.n), 3))
+        assert abs(P.J(S.exact(P, 3)) - best) < 1e-12
+        assert best - 1e-12 <= P.J(S.exchange(P, S.greedy(P, 3))) <= P.J(S.greedy(P, 3)) + 1e-12
+        a, b = S.qubo(P, 3), S.qubo_exact(P, 3)
+        assert sorted(a) == sorted(b), "the heuristic finds the optimum of the quadratic objective"
+        assert sorted(S.qubo_exact(P, 2)) == sorted(S.exact(P, 2)), "exact for two probes (Proposition 9)"
+
+
+def test_quadratic_objective_fails_on_copies():
+    """Proposition 9: k noise-free copies give F = a but Q = k a - k(k-1)a/2."""
+    import numpy as np
+    from tropic import select as S
+    t = _Toy(0)
+    t.rows, t.K, t.noise, t.W = [[i] for i in range(5)], np.ones((5, 5)), np.full(5, 1e-9), np.eye(5)
+    P = S.Problem(t, t.W)
+    a, Q = S.quadratic(P)
+    for k in range(1, 6):
+        q = a[:k].sum() + Q[:k, :k].sum() / 2 - np.trace(Q[:k, :k]) / 2
+        assert abs(q - (k - k * (k - 1) / 2) * 5) < 1e-3 and abs(P.J([]) - P.J(range(k)) - 5) < 1e-3
+
+
+def test_workload_agrees_with_part_one_and_is_equivariant():
+    """Proposition 6 and its corollary on a synthetic state; the stage times equal a direct calculation."""
+    import numpy as np
+    from tropic.state import Workload, PAYLOADS, CORES
+    cells = [("svc", "falcon-512", 1, q, p, e, k) for q in PAYLOADS for p, e in CORES for k in "PE" if (p if k == "P" else e)]
+    cells += [(k, b) for k in ("copy", "rec") for b in (1024, 4096, 20480)] + [("wr", True, 65536), ("wr", True, 1 << 20)]
+
+    class Sp:
+        pass
+    sp = Sp()
+    sp.cells, sp.ix = cells, {c: i for i, c in enumerate(cells)}
+    rng = np.random.default_rng(3)
+    l = np.log(1e-5) + 0.3 * rng.normal(size=len(cells))
+    for i, c in enumerate(cells):
+        if c[0] in ("copy", "rec"):
+            l[i] -= 3
+        if c[0] == "wr":
+            l[i] += 5
+    c = dict(scheme="falcon-512", verifier=1, payload=512, p=4, e=8, block=256, net_bps=0, storage="memory")
+    w = Workload(sp, c, 2087, 2088)
+    f = (512 - 32) / (1024 - 32)
+    T = lambda k: (1 - f) * np.exp(l[sp.ix[("svc", "falcon-512", 1, 32, 4, 8, k)]]) + f * np.exp(l[sp.ix[("svc", "falcon-512", 1, 1024, 4, 8, k)]])
+    assert abs(w.stages(l)[1] - 1 / (4 / T("P") + 8 / T("E"))) < 1e-15
+    assert abs(w.log_interval(l + 0.4) - w.log_interval(l) - 0.4) < 1e-9
+    G = w.gradients(l[None], len(cells))[0]
+    assert abs(G.sum() - 1) < 1e-4
+    share = (4 / T("P")) / (4 / T("P") + 8 / T("E"))
+    pcells = [i for i, x in enumerate(cells) if x[0] == "svc" and x[6] == "P"]
+    assert abs(G[pcells].sum() - share) < 1e-4
+    # A limiting emulated link makes every hardware gradient vanish.
+    w = Workload(sp, dict(c, net_bps=1e6), 2087, 2088)
+    assert np.abs(w.gradients(l[None], len(cells))).max() == 0
+
+
 if __name__ == "__main__":
     for name, f in list(globals().items()):
         if name.startswith("test_"):

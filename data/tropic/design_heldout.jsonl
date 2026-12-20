@@ -1,0 +1,287 @@
+{"secs": 0.4, "scheme": "ed25519", "payload": 4096, "p": 2, "e": 0, "block": 128, "net_bps": 1000000000.0, "storage": "memory", "persist": "full", "verifier": 0, "id": "h000.0"}
+{"secs": 0.4, "scheme": "ed25519", "payload": 4096, "p": 2, "e": 0, "block": 128, "net_bps": 1000000000.0, "storage": "memory", "persist": "full", "verifier": 1, "id": "h000.1"}
+{"secs": 0.4, "scheme": "ed25519", "payload": 4096, "p": 2, "e": 0, "block": 128, "net_bps": 100000000.0, "storage": "durable", "persist": "full", "verifier": 0, "id": "h001.0"}
+{"secs": 0.4, "scheme": "ed25519", "payload": 4096, "p": 2, "e": 0, "block": 128, "net_bps": 100000000.0, "storage": "durable", "persist": "full", "verifier": 1, "id": "h001.1"}
+{"secs": 0.4, "scheme": "ed25519", "payload": 4096, "p": 2, "e": 0, "block": 128, "net_bps": 1000000000.0, "storage": "emulated", "persist": "pruned", "disk_bps": 50000000.0, "verifier": 0, "id": "h002.0"}
+{"secs": 0.4, "scheme": "ed25519", "payload": 4096, "p": 2, "e": 0, "block": 128, "net_bps": 1000000000.0, "storage": "emulated", "persist": "pruned", "disk_bps": 50000000.0, "verifier": 1, "id": "h002.1"}
+{"secs": 0.4, "scheme": "ed25519", "payload": 4096, "p": 0, "e": 4, "block": 128, "net_bps": 10000000000.0, "storage": "memory", "persist": "full", "verifier": 0, "id": "h003.0"}
+{"secs": 0.4, "scheme": "ed25519", "payload": 4096, "p": 0, "e": 4, "block": 128, "net_bps": 10000000000.0, "storage": "memory", "persist": "full", "verifier": 1, "id": "h003.1"}
+{"secs": 0.4, "scheme": "ed25519", "payload": 4096, "p": 0, "e": 4, "block": 32, "net_bps": 100000000.0, "storage": "durable", "persist": "full", "verifier": 0, "id": "h004.0"}
+{"secs": 0.4, "scheme": "ed25519", "payload": 4096, "p": 0, "e": 4, "block": 32, "net_bps": 100000000.0, "storage": "durable", "persist": "full", "verifier": 1, "id": "h004.1"}
+{"secs": 0.4, "scheme": "ed25519", "payload": 4096, "p": 0, "e": 4, "block": 2048, "net_bps": 0, "storage": "emulated", "persist": "pruned", "disk_bps": 50000000.0, "verifier": 0, "id": "h005.0"}
+{"secs": 0.4, "scheme": "ed25519", "payload": 4096, "p": 0, "e": 4, "block": 2048, "net_bps": 0, "storage": "emulated", "persist": "pruned", "disk_bps": 50000000.0, "verifier": 1, "id": "h005.1"}
+{"secs": 0.4, "scheme": "ed25519", "payload": 256, "p": 2, "e": 4, "block": 512, "net_bps": 100000000.0, "storage": "memory", "persist": "full", "verifier": 0, "id": "h006.0"}
+{"secs": 0.4, "scheme": "ed25519", "payload": 256, "p": 2, "e": 4, "block": 512, "net_bps": 100000000.0, "storage": "memory", "persist": "full", "verifier": 1, "id": "h006.1"}
+{"secs": 0.4, "scheme": "ed25519", "payload": 256, "p": 2, "e": 4, "block": 128, "net_bps": 0, "storage": "buffered", "persist": "full", "verifier": 0, "id": "h007.0"}
+{"secs": 0.4, "scheme": "ed25519", "payload": 256, "p": 2, "e": 4, "block": 128, "net_bps": 0, "storage": "buffered", "persist": "full", "verifier": 1, "id": "h007.1"}
+{"secs": 0.4, "scheme": "ed25519", "payload": 4096, "p": 2, "e": 4, "block": 512, "net_bps": 0, "storage": "emulated", "persist": "pruned", "disk_bps": 50000000.0, "verifier": 0, "id": "h008.0"}
+{"secs": 0.4, "scheme": "ed25519", "payload": 4096, "p": 2, "e": 4, "block": 512, "net_bps": 0, "storage": "emulated", "persist": "pruned", "disk_bps": 50000000.0, "verifier": 1, "id": "h008.1"}
+{"secs": 0.4, "scheme": "ed25519", "payload": 4096, "p": 4, "e": 8, "block": 32, "net_bps": 1000000000.0, "storage": "buffered", "persist": "full", "verifier": 0, "id": "h009.0"}
+{"secs": 0.4, "scheme": "ed25519", "payload": 4096, "p": 4, "e": 8, "block": 32, "net_bps": 1000000000.0, "storage": "buffered", "persist": "full", "verifier": 1, "id": "h009.1"}
+{"secs": 0.4, "scheme": "ed25519", "payload": 256, "p": 4, "e": 8, "block": 8192, "net_bps": 1000000000.0, "storage": "emulated", "persist": "pruned", "disk_bps": 50000000.0, "verifier": 0, "id": "h010.0"}
+{"secs": 0.4, "scheme": "ed25519", "payload": 256, "p": 4, "e": 8, "block": 8192, "net_bps": 1000000000.0, "storage": "emulated", "persist": "pruned", "disk_bps": 50000000.0, "verifier": 1, "id": "h010.1"}
+{"secs": 0.4, "scheme": "ed25519", "payload": 4096, "p": 4, "e": 8, "block": 2048, "net_bps": 0, "storage": "emulated", "persist": "full", "disk_bps": 50000000.0, "verifier": 0, "id": "h011.0"}
+{"secs": 0.4, "scheme": "ed25519", "payload": 4096, "p": 4, "e": 8, "block": 2048, "net_bps": 0, "storage": "emulated", "persist": "full", "disk_bps": 50000000.0, "verifier": 1, "id": "h011.1"}
+{"secs": 0.4, "scheme": "falcon-512", "payload": 4096, "p": 2, "e": 0, "block": 512, "net_bps": 0, "storage": "durable", "persist": "full", "verifier": 0, "id": "h012.0"}
+{"secs": 0.4, "scheme": "falcon-512", "payload": 4096, "p": 2, "e": 0, "block": 512, "net_bps": 0, "storage": "durable", "persist": "full", "verifier": 1, "id": "h012.1"}
+{"secs": 0.4, "scheme": "falcon-512", "payload": 4096, "p": 2, "e": 0, "block": 128, "net_bps": 100000000.0, "storage": "emulated", "persist": "full", "disk_bps": 50000000.0, "verifier": 0, "id": "h013.0"}
+{"secs": 0.4, "scheme": "falcon-512", "payload": 4096, "p": 2, "e": 0, "block": 128, "net_bps": 100000000.0, "storage": "emulated", "persist": "full", "disk_bps": 50000000.0, "verifier": 1, "id": "h013.1"}
+{"secs": 0.4, "scheme": "falcon-512", "payload": 4096, "p": 2, "e": 0, "block": 32, "net_bps": 0, "storage": "emulated", "persist": "full", "disk_bps": 200000000.0, "verifier": 0, "id": "h014.0"}
+{"secs": 0.4, "scheme": "falcon-512", "payload": 4096, "p": 2, "e": 0, "block": 32, "net_bps": 0, "storage": "emulated", "persist": "full", "disk_bps": 200000000.0, "verifier": 1, "id": "h014.1"}
+{"secs": 0.4, "scheme": "falcon-512", "payload": 256, "p": 0, "e": 4, "block": 8192, "net_bps": 1000000000.0, "storage": "durable", "persist": "full", "verifier": 0, "id": "h015.0"}
+{"secs": 0.4, "scheme": "falcon-512", "payload": 256, "p": 0, "e": 4, "block": 8192, "net_bps": 1000000000.0, "storage": "durable", "persist": "full", "verifier": 1, "id": "h015.1"}
+{"secs": 0.4, "scheme": "falcon-512", "payload": 256, "p": 0, "e": 4, "block": 2048, "net_bps": 10000000000.0, "storage": "memory", "persist": "full", "verifier": 0, "id": "h016.0"}
+{"secs": 0.4, "scheme": "falcon-512", "payload": 256, "p": 0, "e": 4, "block": 2048, "net_bps": 10000000000.0, "storage": "memory", "persist": "full", "verifier": 1, "id": "h016.1"}
+{"secs": 0.4, "scheme": "falcon-512", "payload": 4096, "p": 0, "e": 4, "block": 32, "net_bps": 0, "storage": "durable", "persist": "full", "verifier": 0, "id": "h017.0"}
+{"secs": 0.4, "scheme": "falcon-512", "payload": 4096, "p": 0, "e": 4, "block": 32, "net_bps": 0, "storage": "durable", "persist": "full", "verifier": 1, "id": "h017.1"}
+{"secs": 0.4, "scheme": "falcon-512", "payload": 256, "p": 2, "e": 4, "block": 512, "net_bps": 100000000.0, "storage": "memory", "persist": "full", "verifier": 0, "id": "h018.0"}
+{"secs": 0.4, "scheme": "falcon-512", "payload": 256, "p": 2, "e": 4, "block": 512, "net_bps": 100000000.0, "storage": "memory", "persist": "full", "verifier": 1, "id": "h018.1"}
+{"secs": 0.4, "scheme": "falcon-512", "payload": 256, "p": 2, "e": 4, "block": 128, "net_bps": 10000000000.0, "storage": "buffered", "persist": "full", "verifier": 0, "id": "h019.0"}
+{"secs": 0.4, "scheme": "falcon-512", "payload": 256, "p": 2, "e": 4, "block": 128, "net_bps": 10000000000.0, "storage": "buffered", "persist": "full", "verifier": 1, "id": "h019.1"}
+{"secs": 0.4, "scheme": "falcon-512", "payload": 256, "p": 2, "e": 4, "block": 512, "net_bps": 0, "storage": "emulated", "persist": "full", "disk_bps": 50000000.0, "verifier": 0, "id": "h020.0"}
+{"secs": 0.4, "scheme": "falcon-512", "payload": 256, "p": 2, "e": 4, "block": 512, "net_bps": 0, "storage": "emulated", "persist": "full", "disk_bps": 50000000.0, "verifier": 1, "id": "h020.1"}
+{"secs": 0.4, "scheme": "falcon-512", "payload": 4096, "p": 4, "e": 8, "block": 128, "net_bps": 100000000.0, "storage": "durable", "persist": "full", "verifier": 0, "id": "h021.0"}
+{"secs": 0.4, "scheme": "falcon-512", "payload": 4096, "p": 4, "e": 8, "block": 128, "net_bps": 100000000.0, "storage": "durable", "persist": "full", "verifier": 1, "id": "h021.1"}
+{"secs": 0.4, "scheme": "falcon-512", "payload": 4096, "p": 4, "e": 8, "block": 32, "net_bps": 10000000000.0, "storage": "buffered", "persist": "full", "verifier": 0, "id": "h022.0"}
+{"secs": 0.4, "scheme": "falcon-512", "payload": 4096, "p": 4, "e": 8, "block": 32, "net_bps": 10000000000.0, "storage": "buffered", "persist": "full", "verifier": 1, "id": "h022.1"}
+{"secs": 0.4, "scheme": "falcon-512", "payload": 256, "p": 4, "e": 8, "block": 512, "net_bps": 0, "storage": "emulated", "persist": "full", "disk_bps": 200000000.0, "verifier": 0, "id": "h023.0"}
+{"secs": 0.4, "scheme": "falcon-512", "payload": 256, "p": 4, "e": 8, "block": 512, "net_bps": 0, "storage": "emulated", "persist": "full", "disk_bps": 200000000.0, "verifier": 1, "id": "h023.1"}
+{"secs": 0.4, "scheme": "ml-dsa-44", "payload": 4096, "p": 2, "e": 0, "block": 128, "net_bps": 0, "storage": "emulated", "persist": "full", "disk_bps": 50000000.0, "verifier": 0, "id": "h024.0"}
+{"secs": 0.4, "scheme": "ml-dsa-44", "payload": 4096, "p": 2, "e": 0, "block": 128, "net_bps": 0, "storage": "emulated", "persist": "full", "disk_bps": 50000000.0, "verifier": 1, "id": "h024.1"}
+{"secs": 0.4, "scheme": "ml-dsa-44", "payload": 256, "p": 2, "e": 0, "block": 32, "net_bps": 100000000.0, "storage": "memory", "persist": "pruned", "verifier": 0, "id": "h025.0"}
+{"secs": 0.4, "scheme": "ml-dsa-44", "payload": 256, "p": 2, "e": 0, "block": 32, "net_bps": 100000000.0, "storage": "memory", "persist": "pruned", "verifier": 1, "id": "h025.1"}
+{"secs": 0.4, "scheme": "ml-dsa-44", "payload": 4096, "p": 2, "e": 0, "block": 512, "net_bps": 10000000000.0, "storage": "emulated", "persist": "full", "disk_bps": 1000000000.0, "verifier": 0, "id": "h026.0"}
+{"secs": 0.4, "scheme": "ml-dsa-44", "payload": 4096, "p": 2, "e": 0, "block": 512, "net_bps": 10000000000.0, "storage": "emulated", "persist": "full", "disk_bps": 1000000000.0, "verifier": 1, "id": "h026.1"}
+{"secs": 0.4, "scheme": "ml-dsa-44", "payload": 4096, "p": 0, "e": 4, "block": 512, "net_bps": 10000000000.0, "storage": "buffered", "persist": "full", "verifier": 0, "id": "h027.0"}
+{"secs": 0.4, "scheme": "ml-dsa-44", "payload": 4096, "p": 0, "e": 4, "block": 512, "net_bps": 10000000000.0, "storage": "buffered", "persist": "full", "verifier": 1, "id": "h027.1"}
+{"secs": 0.4, "scheme": "ml-dsa-44", "payload": 4096, "p": 0, "e": 4, "block": 32, "net_bps": 100000000.0, "storage": "durable", "persist": "full", "verifier": 0, "id": "h028.0"}
+{"secs": 0.4, "scheme": "ml-dsa-44", "payload": 4096, "p": 0, "e": 4, "block": 32, "net_bps": 100000000.0, "storage": "durable", "persist": "full", "verifier": 1, "id": "h028.1"}
+{"secs": 0.4, "scheme": "ml-dsa-44", "payload": 4096, "p": 0, "e": 4, "block": 512, "net_bps": 0, "storage": "emulated", "persist": "full", "disk_bps": 50000000.0, "verifier": 0, "id": "h029.0"}
+{"secs": 0.4, "scheme": "ml-dsa-44", "payload": 4096, "p": 0, "e": 4, "block": 512, "net_bps": 0, "storage": "emulated", "persist": "full", "disk_bps": 50000000.0, "verifier": 1, "id": "h029.1"}
+{"secs": 0.4, "scheme": "ml-dsa-44", "payload": 4096, "p": 2, "e": 4, "block": 128, "net_bps": 1000000000.0, "storage": "buffered", "persist": "pruned", "verifier": 0, "id": "h030.0"}
+{"secs": 0.4, "scheme": "ml-dsa-44", "payload": 4096, "p": 2, "e": 4, "block": 128, "net_bps": 1000000000.0, "storage": "buffered", "persist": "pruned", "verifier": 1, "id": "h030.1"}
+{"secs": 0.4, "scheme": "ml-dsa-44", "payload": 4096, "p": 2, "e": 4, "block": 512, "net_bps": 0, "storage": "buffered", "persist": "pruned", "verifier": 0, "id": "h031.0"}
+{"secs": 0.4, "scheme": "ml-dsa-44", "payload": 4096, "p": 2, "e": 4, "block": 512, "net_bps": 0, "storage": "buffered", "persist": "pruned", "verifier": 1, "id": "h031.1"}
+{"secs": 0.4, "scheme": "ml-dsa-44", "payload": 256, "p": 2, "e": 4, "block": 32, "net_bps": 1000000000.0, "storage": "emulated", "persist": "full", "disk_bps": 50000000.0, "verifier": 0, "id": "h032.0"}
+{"secs": 0.4, "scheme": "ml-dsa-44", "payload": 256, "p": 2, "e": 4, "block": 32, "net_bps": 1000000000.0, "storage": "emulated", "persist": "full", "disk_bps": 50000000.0, "verifier": 1, "id": "h032.1"}
+{"secs": 0.4, "scheme": "ml-dsa-44", "payload": 4096, "p": 4, "e": 8, "block": 128, "net_bps": 10000000000.0, "storage": "durable", "persist": "full", "verifier": 0, "id": "h033.0"}
+{"secs": 0.4, "scheme": "ml-dsa-44", "payload": 4096, "p": 4, "e": 8, "block": 128, "net_bps": 10000000000.0, "storage": "durable", "persist": "full", "verifier": 1, "id": "h033.1"}
+{"secs": 0.4, "scheme": "ml-dsa-44", "payload": 256, "p": 4, "e": 8, "block": 32, "net_bps": 1000000000.0, "storage": "memory", "persist": "full", "verifier": 0, "id": "h034.0"}
+{"secs": 0.4, "scheme": "ml-dsa-44", "payload": 256, "p": 4, "e": 8, "block": 32, "net_bps": 1000000000.0, "storage": "memory", "persist": "full", "verifier": 1, "id": "h034.1"}
+{"secs": 0.4, "scheme": "ml-dsa-44", "payload": 256, "p": 4, "e": 8, "block": 512, "net_bps": 0, "storage": "durable", "persist": "full", "verifier": 0, "id": "h035.0"}
+{"secs": 0.4, "scheme": "ml-dsa-44", "payload": 256, "p": 4, "e": 8, "block": 512, "net_bps": 0, "storage": "durable", "persist": "full", "verifier": 1, "id": "h035.1"}
+{"secs": 0.4, "scheme": "ed25519", "payload": 256, "p": 2, "e": 4, "block": 512, "storage": "memory", "net_bps": 82660458, "verifier": 0, "id": "h036.0"}
+{"secs": 0.4, "scheme": "ed25519", "payload": 256, "p": 2, "e": 4, "block": 512, "storage": "memory", "net_bps": 82660458, "verifier": 1, "id": "h036.1"}
+{"secs": 0.4, "scheme": "ed25519", "payload": 256, "p": 2, "e": 4, "block": 512, "storage": "memory", "net_bps": 132256734, "verifier": 0, "id": "h037.0"}
+{"secs": 0.4, "scheme": "ed25519", "payload": 256, "p": 2, "e": 4, "block": 512, "storage": "memory", "net_bps": 132256734, "verifier": 1, "id": "h037.1"}
+{"secs": 0.4, "scheme": "ed25519", "payload": 256, "p": 2, "e": 4, "block": 512, "storage": "memory", "net_bps": 157054871, "verifier": 0, "id": "h038.0"}
+{"secs": 0.4, "scheme": "ed25519", "payload": 256, "p": 2, "e": 4, "block": 512, "storage": "memory", "net_bps": 157054871, "verifier": 1, "id": "h038.1"}
+{"secs": 0.4, "scheme": "ed25519", "payload": 256, "p": 2, "e": 4, "block": 512, "storage": "memory", "net_bps": 198385100, "verifier": 0, "id": "h039.0"}
+{"secs": 0.4, "scheme": "ed25519", "payload": 256, "p": 2, "e": 4, "block": 512, "storage": "memory", "net_bps": 198385100, "verifier": 1, "id": "h039.1"}
+{"secs": 0.4, "scheme": "ed25519", "payload": 256, "p": 2, "e": 4, "block": 512, "storage": "memory", "net_bps": 264573156, "verifier": 0, "id": "h040.0"}
+{"secs": 0.4, "scheme": "ed25519", "payload": 256, "p": 2, "e": 4, "block": 512, "storage": "memory", "net_bps": 264573156, "verifier": 1, "id": "h040.1"}
+{"secs": 0.4, "scheme": "ed25519", "payload": 256, "p": 2, "e": 4, "block": 512, "storage": "memory", "net_bps": 326825663, "verifier": 0, "id": "h041.0"}
+{"secs": 0.4, "scheme": "ed25519", "payload": 256, "p": 2, "e": 4, "block": 512, "storage": "memory", "net_bps": 326825663, "verifier": 1, "id": "h041.1"}
+{"secs": 0.4, "scheme": "ed25519", "payload": 256, "p": 2, "e": 4, "block": 512, "storage": "memory", "net_bps": 389078170, "verifier": 0, "id": "h042.0"}
+{"secs": 0.4, "scheme": "ed25519", "payload": 256, "p": 2, "e": 4, "block": 512, "storage": "memory", "net_bps": 389078170, "verifier": 1, "id": "h042.1"}
+{"secs": 0.4, "scheme": "ed25519", "payload": 256, "p": 2, "e": 4, "block": 512, "storage": "memory", "net_bps": 622525073, "verifier": 0, "id": "h043.0"}
+{"secs": 0.4, "scheme": "ed25519", "payload": 256, "p": 2, "e": 4, "block": 512, "storage": "memory", "net_bps": 622525073, "verifier": 1, "id": "h043.1"}
+{"secs": 0.4, "scheme": "falcon-512", "payload": 256, "p": 2, "e": 4, "block": 512, "storage": "memory", "net_bps": 924229574, "verifier": 0, "id": "h044.0"}
+{"secs": 0.4, "scheme": "falcon-512", "payload": 256, "p": 2, "e": 4, "block": 512, "storage": "memory", "net_bps": 924229574, "verifier": 1, "id": "h044.1"}
+{"secs": 0.4, "scheme": "falcon-512", "payload": 256, "p": 2, "e": 4, "block": 512, "storage": "memory", "net_bps": 1478767319, "verifier": 0, "id": "h045.0"}
+{"secs": 0.4, "scheme": "falcon-512", "payload": 256, "p": 2, "e": 4, "block": 512, "storage": "memory", "net_bps": 1478767319, "verifier": 1, "id": "h045.1"}
+{"secs": 0.4, "scheme": "falcon-512", "payload": 256, "p": 2, "e": 4, "block": 512, "storage": "memory", "net_bps": 1756036191, "verifier": 0, "id": "h046.0"}
+{"secs": 0.4, "scheme": "falcon-512", "payload": 256, "p": 2, "e": 4, "block": 512, "storage": "memory", "net_bps": 1756036191, "verifier": 1, "id": "h046.1"}
+{"secs": 0.4, "scheme": "falcon-512", "payload": 256, "p": 2, "e": 4, "block": 512, "storage": "memory", "net_bps": 2218150978, "verifier": 0, "id": "h047.0"}
+{"secs": 0.4, "scheme": "falcon-512", "payload": 256, "p": 2, "e": 4, "block": 512, "storage": "memory", "net_bps": 2218150978, "verifier": 1, "id": "h047.1"}
+{"secs": 0.4, "scheme": "falcon-512", "payload": 256, "p": 2, "e": 4, "block": 512, "storage": "memory", "net_bps": 3705343065, "verifier": 0, "id": "h048.0"}
+{"secs": 0.4, "scheme": "falcon-512", "payload": 256, "p": 2, "e": 4, "block": 512, "storage": "memory", "net_bps": 3705343065, "verifier": 1, "id": "h048.1"}
+{"secs": 0.4, "scheme": "falcon-512", "payload": 256, "p": 2, "e": 4, "block": 512, "storage": "memory", "net_bps": 4577188492, "verifier": 0, "id": "h049.0"}
+{"secs": 0.4, "scheme": "falcon-512", "payload": 256, "p": 2, "e": 4, "block": 512, "storage": "memory", "net_bps": 4577188492, "verifier": 1, "id": "h049.1"}
+{"secs": 0.4, "scheme": "falcon-512", "payload": 256, "p": 2, "e": 4, "block": 512, "storage": "memory", "net_bps": 5449033919, "verifier": 0, "id": "h050.0"}
+{"secs": 0.4, "scheme": "falcon-512", "payload": 256, "p": 2, "e": 4, "block": 512, "storage": "memory", "net_bps": 5449033919, "verifier": 1, "id": "h050.1"}
+{"secs": 0.4, "scheme": "falcon-512", "payload": 256, "p": 2, "e": 4, "block": 512, "storage": "memory", "net_bps": 8718454270, "verifier": 0, "id": "h051.0"}
+{"secs": 0.4, "scheme": "falcon-512", "payload": 256, "p": 2, "e": 4, "block": 512, "storage": "memory", "net_bps": 8718454270, "verifier": 1, "id": "h051.1"}
+{"secs": 0.4, "scheme": "ml-dsa-44", "payload": 256, "p": 2, "e": 4, "block": 512, "storage": "memory", "net_bps": 928330065, "verifier": 0, "id": "h052.0"}
+{"secs": 0.4, "scheme": "ml-dsa-44", "payload": 256, "p": 2, "e": 4, "block": 512, "storage": "memory", "net_bps": 928330065, "verifier": 1, "id": "h052.1"}
+{"secs": 0.4, "scheme": "ml-dsa-44", "payload": 256, "p": 2, "e": 4, "block": 512, "storage": "memory", "net_bps": 1485328104, "verifier": 0, "id": "h053.0"}
+{"secs": 0.4, "scheme": "ml-dsa-44", "payload": 256, "p": 2, "e": 4, "block": 512, "storage": "memory", "net_bps": 1485328104, "verifier": 1, "id": "h053.1"}
+{"secs": 0.4, "scheme": "ml-dsa-44", "payload": 256, "p": 2, "e": 4, "block": 512, "storage": "memory", "net_bps": 1763827123, "verifier": 0, "id": "h054.0"}
+{"secs": 0.4, "scheme": "ml-dsa-44", "payload": 256, "p": 2, "e": 4, "block": 512, "storage": "memory", "net_bps": 1763827123, "verifier": 1, "id": "h054.1"}
+{"secs": 0.4, "scheme": "ml-dsa-44", "payload": 256, "p": 2, "e": 4, "block": 512, "storage": "memory", "net_bps": 2227992155, "verifier": 0, "id": "h055.0"}
+{"secs": 0.4, "scheme": "ml-dsa-44", "payload": 256, "p": 2, "e": 4, "block": 512, "storage": "memory", "net_bps": 2227992155, "verifier": 1, "id": "h055.1"}
+{"secs": 0.4, "scheme": "ml-dsa-44", "payload": 256, "p": 2, "e": 4, "block": 512, "storage": "memory", "net_bps": 3409498273, "verifier": 0, "id": "h056.0"}
+{"secs": 0.4, "scheme": "ml-dsa-44", "payload": 256, "p": 2, "e": 4, "block": 512, "storage": "memory", "net_bps": 3409498273, "verifier": 1, "id": "h056.1"}
+{"secs": 0.4, "scheme": "ml-dsa-44", "payload": 256, "p": 2, "e": 4, "block": 512, "storage": "memory", "net_bps": 4211733161, "verifier": 0, "id": "h057.0"}
+{"secs": 0.4, "scheme": "ml-dsa-44", "payload": 256, "p": 2, "e": 4, "block": 512, "storage": "memory", "net_bps": 4211733161, "verifier": 1, "id": "h057.1"}
+{"secs": 0.4, "scheme": "ml-dsa-44", "payload": 256, "p": 2, "e": 4, "block": 512, "storage": "memory", "net_bps": 5013968049, "verifier": 0, "id": "h058.0"}
+{"secs": 0.4, "scheme": "ml-dsa-44", "payload": 256, "p": 2, "e": 4, "block": 512, "storage": "memory", "net_bps": 5013968049, "verifier": 1, "id": "h058.1"}
+{"secs": 0.4, "scheme": "ml-dsa-44", "payload": 256, "p": 2, "e": 4, "block": 512, "storage": "memory", "net_bps": 8022348878, "verifier": 0, "id": "h059.0"}
+{"secs": 0.4, "scheme": "ml-dsa-44", "payload": 256, "p": 2, "e": 4, "block": 512, "storage": "memory", "net_bps": 8022348878, "verifier": 1, "id": "h059.1"}
+{"secs": 0.4, "scheme": "falcon-512", "payload": 256, "p": 2, "e": 4, "block": 512, "net_bps": 0, "storage": "emulated", "persist": "full", "disk_bps": 50000000.0, "verifier": 1, "id": "h020.1/net", "slow": "net", "slow_by": 1.25}
+{"secs": 0.4, "scheme": "falcon-512", "payload": 256, "p": 2, "e": 4, "block": 512, "net_bps": 0, "storage": "emulated", "persist": "full", "disk_bps": 50000000.0, "verifier": 1, "id": "h020.1/cpu", "slow": "cpu", "slow_by": 1.25}
+{"secs": 0.4, "scheme": "falcon-512", "payload": 256, "p": 2, "e": 4, "block": 512, "net_bps": 0, "storage": "emulated", "persist": "full", "disk_bps": 50000000.0, "verifier": 1, "id": "h020.1/rec", "slow": "rec", "slow_by": 1.25}
+{"secs": 0.4, "scheme": "falcon-512", "payload": 256, "p": 2, "e": 4, "block": 512, "net_bps": 0, "storage": "emulated", "persist": "full", "disk_bps": 50000000.0, "verifier": 1, "id": "h020.1/sto", "slow": "sto", "slow_by": 1.25}
+{"secs": 0.4, "scheme": "ed25519", "payload": 4096, "p": 4, "e": 8, "block": 32, "net_bps": 1000000000.0, "storage": "buffered", "persist": "full", "verifier": 1, "id": "h009.1/net", "slow": "net", "slow_by": 1.25}
+{"secs": 0.4, "scheme": "ed25519", "payload": 4096, "p": 4, "e": 8, "block": 32, "net_bps": 1000000000.0, "storage": "buffered", "persist": "full", "verifier": 1, "id": "h009.1/cpu", "slow": "cpu", "slow_by": 1.25}
+{"secs": 0.4, "scheme": "ed25519", "payload": 4096, "p": 4, "e": 8, "block": 32, "net_bps": 1000000000.0, "storage": "buffered", "persist": "full", "verifier": 1, "id": "h009.1/rec", "slow": "rec", "slow_by": 1.25}
+{"secs": 0.4, "scheme": "ed25519", "payload": 4096, "p": 4, "e": 8, "block": 32, "net_bps": 1000000000.0, "storage": "buffered", "persist": "full", "verifier": 1, "id": "h009.1/sto", "slow": "sto", "slow_by": 1.25}
+{"secs": 0.4, "scheme": "ml-dsa-44", "payload": 256, "p": 2, "e": 0, "block": 32, "net_bps": 100000000.0, "storage": "memory", "persist": "pruned", "verifier": 1, "id": "h025.1/net", "slow": "net", "slow_by": 1.25}
+{"secs": 0.4, "scheme": "ml-dsa-44", "payload": 256, "p": 2, "e": 0, "block": 32, "net_bps": 100000000.0, "storage": "memory", "persist": "pruned", "verifier": 1, "id": "h025.1/cpu", "slow": "cpu", "slow_by": 1.25}
+{"secs": 0.4, "scheme": "ml-dsa-44", "payload": 256, "p": 2, "e": 0, "block": 32, "net_bps": 100000000.0, "storage": "memory", "persist": "pruned", "verifier": 1, "id": "h025.1/rec", "slow": "rec", "slow_by": 1.25}
+{"secs": 0.4, "scheme": "ed25519", "payload": 4096, "p": 0, "e": 4, "block": 128, "net_bps": 10000000000.0, "storage": "memory", "persist": "full", "verifier": 1, "id": "h003.1/net", "slow": "net", "slow_by": 1.25}
+{"secs": 0.4, "scheme": "ed25519", "payload": 4096, "p": 0, "e": 4, "block": 128, "net_bps": 10000000000.0, "storage": "memory", "persist": "full", "verifier": 1, "id": "h003.1/cpu", "slow": "cpu", "slow_by": 1.25}
+{"secs": 0.4, "scheme": "ed25519", "payload": 4096, "p": 0, "e": 4, "block": 128, "net_bps": 10000000000.0, "storage": "memory", "persist": "full", "verifier": 1, "id": "h003.1/rec", "slow": "rec", "slow_by": 1.25}
+{"secs": 0.4, "scheme": "ed25519", "payload": 4096, "p": 0, "e": 4, "block": 32, "net_bps": 100000000.0, "storage": "durable", "persist": "full", "verifier": 1, "id": "h004.1/net", "slow": "net", "slow_by": 1.25}
+{"secs": 0.4, "scheme": "ed25519", "payload": 4096, "p": 0, "e": 4, "block": 32, "net_bps": 100000000.0, "storage": "durable", "persist": "full", "verifier": 1, "id": "h004.1/cpu", "slow": "cpu", "slow_by": 1.25}
+{"secs": 0.4, "scheme": "ed25519", "payload": 4096, "p": 0, "e": 4, "block": 32, "net_bps": 100000000.0, "storage": "durable", "persist": "full", "verifier": 1, "id": "h004.1/rec", "slow": "rec", "slow_by": 1.25}
+{"secs": 0.4, "scheme": "ed25519", "payload": 4096, "p": 0, "e": 4, "block": 32, "net_bps": 100000000.0, "storage": "durable", "persist": "full", "verifier": 1, "id": "h004.1/sto", "slow": "sto", "slow_by": 1.25}
+{"secs": 0.4, "scheme": "ml-dsa-44", "payload": 4096, "p": 2, "e": 0, "block": 512, "net_bps": 10000000000.0, "storage": "emulated", "persist": "full", "disk_bps": 1000000000.0, "verifier": 1, "id": "h026.1/net", "slow": "net", "slow_by": 1.25}
+{"secs": 0.4, "scheme": "ml-dsa-44", "payload": 4096, "p": 2, "e": 0, "block": 512, "net_bps": 10000000000.0, "storage": "emulated", "persist": "full", "disk_bps": 1000000000.0, "verifier": 1, "id": "h026.1/cpu", "slow": "cpu", "slow_by": 1.25}
+{"secs": 0.4, "scheme": "ml-dsa-44", "payload": 4096, "p": 2, "e": 0, "block": 512, "net_bps": 10000000000.0, "storage": "emulated", "persist": "full", "disk_bps": 1000000000.0, "verifier": 1, "id": "h026.1/rec", "slow": "rec", "slow_by": 1.25}
+{"secs": 0.4, "scheme": "ml-dsa-44", "payload": 4096, "p": 2, "e": 0, "block": 512, "net_bps": 10000000000.0, "storage": "emulated", "persist": "full", "disk_bps": 1000000000.0, "verifier": 1, "id": "h026.1/sto", "slow": "sto", "slow_by": 1.25}
+{"secs": 0.4, "scheme": "falcon-512", "payload": 4096, "p": 0, "e": 4, "block": 32, "net_bps": 0, "storage": "durable", "persist": "full", "verifier": 1, "id": "h017.1/net", "slow": "net", "slow_by": 1.25}
+{"secs": 0.4, "scheme": "falcon-512", "payload": 4096, "p": 0, "e": 4, "block": 32, "net_bps": 0, "storage": "durable", "persist": "full", "verifier": 1, "id": "h017.1/cpu", "slow": "cpu", "slow_by": 1.25}
+{"secs": 0.4, "scheme": "falcon-512", "payload": 4096, "p": 0, "e": 4, "block": 32, "net_bps": 0, "storage": "durable", "persist": "full", "verifier": 1, "id": "h017.1/rec", "slow": "rec", "slow_by": 1.25}
+{"secs": 0.4, "scheme": "falcon-512", "payload": 4096, "p": 0, "e": 4, "block": 32, "net_bps": 0, "storage": "durable", "persist": "full", "verifier": 1, "id": "h017.1/sto", "slow": "sto", "slow_by": 1.25}
+{"secs": 0.4, "scheme": "ml-dsa-44", "payload": 256, "p": 2, "e": 4, "block": 32, "net_bps": 1000000000.0, "storage": "emulated", "persist": "full", "disk_bps": 50000000.0, "verifier": 1, "id": "h032.1/net", "slow": "net", "slow_by": 1.25}
+{"secs": 0.4, "scheme": "ml-dsa-44", "payload": 256, "p": 2, "e": 4, "block": 32, "net_bps": 1000000000.0, "storage": "emulated", "persist": "full", "disk_bps": 50000000.0, "verifier": 1, "id": "h032.1/cpu", "slow": "cpu", "slow_by": 1.25}
+{"secs": 0.4, "scheme": "ml-dsa-44", "payload": 256, "p": 2, "e": 4, "block": 32, "net_bps": 1000000000.0, "storage": "emulated", "persist": "full", "disk_bps": 50000000.0, "verifier": 1, "id": "h032.1/rec", "slow": "rec", "slow_by": 1.25}
+{"secs": 0.4, "scheme": "ml-dsa-44", "payload": 256, "p": 2, "e": 4, "block": 32, "net_bps": 1000000000.0, "storage": "emulated", "persist": "full", "disk_bps": 50000000.0, "verifier": 1, "id": "h032.1/sto", "slow": "sto", "slow_by": 1.25}
+{"secs": 0.4, "scheme": "ed25519", "payload": 4096, "p": 4, "e": 8, "block": 2048, "net_bps": 0, "storage": "emulated", "persist": "full", "disk_bps": 50000000.0, "verifier": 1, "id": "h011.1/net", "slow": "net", "slow_by": 1.25}
+{"secs": 0.4, "scheme": "ed25519", "payload": 4096, "p": 4, "e": 8, "block": 2048, "net_bps": 0, "storage": "emulated", "persist": "full", "disk_bps": 50000000.0, "verifier": 1, "id": "h011.1/cpu", "slow": "cpu", "slow_by": 1.25}
+{"secs": 0.4, "scheme": "ed25519", "payload": 4096, "p": 4, "e": 8, "block": 2048, "net_bps": 0, "storage": "emulated", "persist": "full", "disk_bps": 50000000.0, "verifier": 1, "id": "h011.1/rec", "slow": "rec", "slow_by": 1.25}
+{"secs": 0.4, "scheme": "ed25519", "payload": 4096, "p": 4, "e": 8, "block": 2048, "net_bps": 0, "storage": "emulated", "persist": "full", "disk_bps": 50000000.0, "verifier": 1, "id": "h011.1/sto", "slow": "sto", "slow_by": 1.25}
+{"secs": 0.4, "scheme": "falcon-512", "payload": 256, "p": 2, "e": 4, "block": 512, "net_bps": 100000000.0, "storage": "memory", "persist": "full", "verifier": 1, "id": "h018.1/net", "slow": "net", "slow_by": 1.25}
+{"secs": 0.4, "scheme": "falcon-512", "payload": 256, "p": 2, "e": 4, "block": 512, "net_bps": 100000000.0, "storage": "memory", "persist": "full", "verifier": 1, "id": "h018.1/cpu", "slow": "cpu", "slow_by": 1.25}
+{"secs": 0.4, "scheme": "falcon-512", "payload": 256, "p": 2, "e": 4, "block": 512, "net_bps": 100000000.0, "storage": "memory", "persist": "full", "verifier": 1, "id": "h018.1/rec", "slow": "rec", "slow_by": 1.25}
+{"secs": 0.4, "scheme": "ed25519", "payload": 4096, "p": 2, "e": 0, "block": 128, "net_bps": 100000000.0, "storage": "durable", "persist": "full", "verifier": 1, "id": "h001.1/net", "slow": "net", "slow_by": 1.25}
+{"secs": 0.4, "scheme": "ed25519", "payload": 4096, "p": 2, "e": 0, "block": 128, "net_bps": 100000000.0, "storage": "durable", "persist": "full", "verifier": 1, "id": "h001.1/cpu", "slow": "cpu", "slow_by": 1.25}
+{"secs": 0.4, "scheme": "ed25519", "payload": 4096, "p": 2, "e": 0, "block": 128, "net_bps": 100000000.0, "storage": "durable", "persist": "full", "verifier": 1, "id": "h001.1/rec", "slow": "rec", "slow_by": 1.25}
+{"secs": 0.4, "scheme": "ed25519", "payload": 4096, "p": 2, "e": 0, "block": 128, "net_bps": 100000000.0, "storage": "durable", "persist": "full", "verifier": 1, "id": "h001.1/sto", "slow": "sto", "slow_by": 1.25}
+{"secs": 0.4, "scheme": "falcon-512", "payload": 256, "p": 0, "e": 4, "block": 2048, "net_bps": 10000000000.0, "storage": "memory", "persist": "full", "verifier": 1, "id": "h016.1/net", "slow": "net", "slow_by": 1.25}
+{"secs": 0.4, "scheme": "falcon-512", "payload": 256, "p": 0, "e": 4, "block": 2048, "net_bps": 10000000000.0, "storage": "memory", "persist": "full", "verifier": 1, "id": "h016.1/cpu", "slow": "cpu", "slow_by": 1.25}
+{"secs": 0.4, "scheme": "falcon-512", "payload": 256, "p": 0, "e": 4, "block": 2048, "net_bps": 10000000000.0, "storage": "memory", "persist": "full", "verifier": 1, "id": "h016.1/rec", "slow": "rec", "slow_by": 1.25}
+{"secs": 0.4, "scheme": "ed25519", "payload": 256, "p": 2, "e": 4, "block": 512, "net_bps": 100000000.0, "storage": "memory", "persist": "full", "verifier": 1, "id": "h006.1/net", "slow": "net", "slow_by": 1.25}
+{"secs": 0.4, "scheme": "ed25519", "payload": 256, "p": 2, "e": 4, "block": 512, "net_bps": 100000000.0, "storage": "memory", "persist": "full", "verifier": 1, "id": "h006.1/cpu", "slow": "cpu", "slow_by": 1.25}
+{"secs": 0.4, "scheme": "ed25519", "payload": 256, "p": 2, "e": 4, "block": 512, "net_bps": 100000000.0, "storage": "memory", "persist": "full", "verifier": 1, "id": "h006.1/rec", "slow": "rec", "slow_by": 1.25}
+{"secs": 0.4, "scheme": "ml-dsa-44", "payload": 4096, "p": 4, "e": 8, "block": 128, "net_bps": 10000000000.0, "storage": "durable", "persist": "full", "verifier": 1, "id": "h033.1/net", "slow": "net", "slow_by": 1.25}
+{"secs": 0.4, "scheme": "ml-dsa-44", "payload": 4096, "p": 4, "e": 8, "block": 128, "net_bps": 10000000000.0, "storage": "durable", "persist": "full", "verifier": 1, "id": "h033.1/cpu", "slow": "cpu", "slow_by": 1.25}
+{"secs": 0.4, "scheme": "ml-dsa-44", "payload": 4096, "p": 4, "e": 8, "block": 128, "net_bps": 10000000000.0, "storage": "durable", "persist": "full", "verifier": 1, "id": "h033.1/rec", "slow": "rec", "slow_by": 1.25}
+{"secs": 0.4, "scheme": "ml-dsa-44", "payload": 4096, "p": 4, "e": 8, "block": 128, "net_bps": 10000000000.0, "storage": "durable", "persist": "full", "verifier": 1, "id": "h033.1/sto", "slow": "sto", "slow_by": 1.25}
+{"secs": 0.4, "scheme": "ed25519", "payload": 4096, "p": 2, "e": 0, "block": 128, "net_bps": 1000000000.0, "storage": "emulated", "persist": "pruned", "disk_bps": 50000000.0, "verifier": 1, "id": "h002.1/net", "slow": "net", "slow_by": 1.25}
+{"secs": 0.4, "scheme": "ed25519", "payload": 4096, "p": 2, "e": 0, "block": 128, "net_bps": 1000000000.0, "storage": "emulated", "persist": "pruned", "disk_bps": 50000000.0, "verifier": 1, "id": "h002.1/cpu", "slow": "cpu", "slow_by": 1.25}
+{"secs": 0.4, "scheme": "ed25519", "payload": 4096, "p": 2, "e": 0, "block": 128, "net_bps": 1000000000.0, "storage": "emulated", "persist": "pruned", "disk_bps": 50000000.0, "verifier": 1, "id": "h002.1/rec", "slow": "rec", "slow_by": 1.25}
+{"secs": 0.4, "scheme": "ed25519", "payload": 4096, "p": 2, "e": 0, "block": 128, "net_bps": 1000000000.0, "storage": "emulated", "persist": "pruned", "disk_bps": 50000000.0, "verifier": 1, "id": "h002.1/sto", "slow": "sto", "slow_by": 1.25}
+{"secs": 0.4, "scheme": "falcon-512", "payload": 4096, "p": 2, "e": 0, "block": 128, "net_bps": 100000000.0, "storage": "emulated", "persist": "full", "disk_bps": 50000000.0, "verifier": 1, "id": "h013.1/net", "slow": "net", "slow_by": 1.25}
+{"secs": 0.4, "scheme": "falcon-512", "payload": 4096, "p": 2, "e": 0, "block": 128, "net_bps": 100000000.0, "storage": "emulated", "persist": "full", "disk_bps": 50000000.0, "verifier": 1, "id": "h013.1/cpu", "slow": "cpu", "slow_by": 1.25}
+{"secs": 0.4, "scheme": "falcon-512", "payload": 4096, "p": 2, "e": 0, "block": 128, "net_bps": 100000000.0, "storage": "emulated", "persist": "full", "disk_bps": 50000000.0, "verifier": 1, "id": "h013.1/rec", "slow": "rec", "slow_by": 1.25}
+{"secs": 0.4, "scheme": "falcon-512", "payload": 4096, "p": 2, "e": 0, "block": 128, "net_bps": 100000000.0, "storage": "emulated", "persist": "full", "disk_bps": 50000000.0, "verifier": 1, "id": "h013.1/sto", "slow": "sto", "slow_by": 1.25}
+{"secs": 0.4, "scheme": "ml-dsa-44", "payload": 256, "p": 4, "e": 8, "block": 512, "net_bps": 0, "storage": "durable", "persist": "full", "verifier": 1, "id": "h035.1/net", "slow": "net", "slow_by": 1.25}
+{"secs": 0.4, "scheme": "ml-dsa-44", "payload": 256, "p": 4, "e": 8, "block": 512, "net_bps": 0, "storage": "durable", "persist": "full", "verifier": 1, "id": "h035.1/cpu", "slow": "cpu", "slow_by": 1.25}
+{"secs": 0.4, "scheme": "ml-dsa-44", "payload": 256, "p": 4, "e": 8, "block": 512, "net_bps": 0, "storage": "durable", "persist": "full", "verifier": 1, "id": "h035.1/rec", "slow": "rec", "slow_by": 1.25}
+{"secs": 0.4, "scheme": "ml-dsa-44", "payload": 256, "p": 4, "e": 8, "block": 512, "net_bps": 0, "storage": "durable", "persist": "full", "verifier": 1, "id": "h035.1/sto", "slow": "sto", "slow_by": 1.25}
+{"secs": 0.4, "scheme": "falcon-512", "payload": 4096, "p": 4, "e": 8, "block": 128, "net_bps": 100000000.0, "storage": "durable", "persist": "full", "verifier": 1, "id": "h021.1/net", "slow": "net", "slow_by": 1.25}
+{"secs": 0.4, "scheme": "falcon-512", "payload": 4096, "p": 4, "e": 8, "block": 128, "net_bps": 100000000.0, "storage": "durable", "persist": "full", "verifier": 1, "id": "h021.1/cpu", "slow": "cpu", "slow_by": 1.25}
+{"secs": 0.4, "scheme": "falcon-512", "payload": 4096, "p": 4, "e": 8, "block": 128, "net_bps": 100000000.0, "storage": "durable", "persist": "full", "verifier": 1, "id": "h021.1/rec", "slow": "rec", "slow_by": 1.25}
+{"secs": 0.4, "scheme": "falcon-512", "payload": 4096, "p": 4, "e": 8, "block": 128, "net_bps": 100000000.0, "storage": "durable", "persist": "full", "verifier": 1, "id": "h021.1/sto", "slow": "sto", "slow_by": 1.25}
+{"secs": 0.4, "scheme": "ed25519", "payload": 256, "p": 2, "e": 4, "block": 128, "net_bps": 0, "storage": "buffered", "persist": "full", "verifier": 1, "id": "h007.1/net", "slow": "net", "slow_by": 1.25}
+{"secs": 0.4, "scheme": "ed25519", "payload": 256, "p": 2, "e": 4, "block": 128, "net_bps": 0, "storage": "buffered", "persist": "full", "verifier": 1, "id": "h007.1/cpu", "slow": "cpu", "slow_by": 1.25}
+{"secs": 0.4, "scheme": "ed25519", "payload": 256, "p": 2, "e": 4, "block": 128, "net_bps": 0, "storage": "buffered", "persist": "full", "verifier": 1, "id": "h007.1/rec", "slow": "rec", "slow_by": 1.25}
+{"secs": 0.4, "scheme": "ed25519", "payload": 256, "p": 2, "e": 4, "block": 128, "net_bps": 0, "storage": "buffered", "persist": "full", "verifier": 1, "id": "h007.1/sto", "slow": "sto", "slow_by": 1.25}
+{"secs": 0.4, "scheme": "ml-dsa-44", "payload": 4096, "p": 2, "e": 4, "block": 128, "net_bps": 1000000000.0, "storage": "buffered", "persist": "pruned", "verifier": 1, "id": "h030.1/net", "slow": "net", "slow_by": 1.25}
+{"secs": 0.4, "scheme": "ml-dsa-44", "payload": 4096, "p": 2, "e": 4, "block": 128, "net_bps": 1000000000.0, "storage": "buffered", "persist": "pruned", "verifier": 1, "id": "h030.1/cpu", "slow": "cpu", "slow_by": 1.25}
+{"secs": 0.4, "scheme": "ml-dsa-44", "payload": 4096, "p": 2, "e": 4, "block": 128, "net_bps": 1000000000.0, "storage": "buffered", "persist": "pruned", "verifier": 1, "id": "h030.1/rec", "slow": "rec", "slow_by": 1.25}
+{"secs": 0.4, "scheme": "ml-dsa-44", "payload": 4096, "p": 2, "e": 4, "block": 128, "net_bps": 1000000000.0, "storage": "buffered", "persist": "pruned", "verifier": 1, "id": "h030.1/sto", "slow": "sto", "slow_by": 1.25}
+{"secs": 0.4, "scheme": "falcon-512", "payload": 256, "p": 2, "e": 4, "block": 128, "net_bps": 10000000000.0, "storage": "buffered", "persist": "full", "verifier": 1, "id": "h019.1/net", "slow": "net", "slow_by": 1.25}
+{"secs": 0.4, "scheme": "falcon-512", "payload": 256, "p": 2, "e": 4, "block": 128, "net_bps": 10000000000.0, "storage": "buffered", "persist": "full", "verifier": 1, "id": "h019.1/cpu", "slow": "cpu", "slow_by": 1.25}
+{"secs": 0.4, "scheme": "falcon-512", "payload": 256, "p": 2, "e": 4, "block": 128, "net_bps": 10000000000.0, "storage": "buffered", "persist": "full", "verifier": 1, "id": "h019.1/rec", "slow": "rec", "slow_by": 1.25}
+{"secs": 0.4, "scheme": "falcon-512", "payload": 256, "p": 2, "e": 4, "block": 128, "net_bps": 10000000000.0, "storage": "buffered", "persist": "full", "verifier": 1, "id": "h019.1/sto", "slow": "sto", "slow_by": 1.25}
+{"secs": 0.4, "scheme": "ed25519", "payload": 4096, "p": 2, "e": 0, "block": 128, "net_bps": 1000000000.0, "storage": "memory", "persist": "full", "verifier": 1, "id": "h000.1/net", "slow": "net", "slow_by": 1.25}
+{"secs": 0.4, "scheme": "ed25519", "payload": 4096, "p": 2, "e": 0, "block": 128, "net_bps": 1000000000.0, "storage": "memory", "persist": "full", "verifier": 1, "id": "h000.1/cpu", "slow": "cpu", "slow_by": 1.25}
+{"secs": 0.4, "scheme": "ed25519", "payload": 4096, "p": 2, "e": 0, "block": 128, "net_bps": 1000000000.0, "storage": "memory", "persist": "full", "verifier": 1, "id": "h000.1/rec", "slow": "rec", "slow_by": 1.25}
+{"secs": 0.4, "scheme": "falcon-512", "payload": 256, "p": 0, "e": 4, "block": 8192, "net_bps": 1000000000.0, "storage": "durable", "persist": "full", "verifier": 1, "id": "h015.1/net", "slow": "net", "slow_by": 1.25}
+{"secs": 0.4, "scheme": "falcon-512", "payload": 256, "p": 0, "e": 4, "block": 8192, "net_bps": 1000000000.0, "storage": "durable", "persist": "full", "verifier": 1, "id": "h015.1/cpu", "slow": "cpu", "slow_by": 1.25}
+{"secs": 0.4, "scheme": "falcon-512", "payload": 256, "p": 0, "e": 4, "block": 8192, "net_bps": 1000000000.0, "storage": "durable", "persist": "full", "verifier": 1, "id": "h015.1/rec", "slow": "rec", "slow_by": 1.25}
+{"secs": 0.4, "scheme": "falcon-512", "payload": 256, "p": 0, "e": 4, "block": 8192, "net_bps": 1000000000.0, "storage": "durable", "persist": "full", "verifier": 1, "id": "h015.1/sto", "slow": "sto", "slow_by": 1.25}
+{"secs": 0.4, "scheme": "ml-dsa-44", "payload": 256, "p": 4, "e": 8, "block": 32, "net_bps": 1000000000.0, "storage": "memory", "persist": "full", "verifier": 1, "id": "h034.1/net", "slow": "net", "slow_by": 1.25}
+{"secs": 0.4, "scheme": "ml-dsa-44", "payload": 256, "p": 4, "e": 8, "block": 32, "net_bps": 1000000000.0, "storage": "memory", "persist": "full", "verifier": 1, "id": "h034.1/cpu", "slow": "cpu", "slow_by": 1.25}
+{"secs": 0.4, "scheme": "ml-dsa-44", "payload": 256, "p": 4, "e": 8, "block": 32, "net_bps": 1000000000.0, "storage": "memory", "persist": "full", "verifier": 1, "id": "h034.1/rec", "slow": "rec", "slow_by": 1.25}
+{"secs": 0.4, "scheme": "ed25519", "payload": 256, "block": 512, "storage": "memory", "verifier": 0, "p": 2, "e": 4, "id": "rr.ed25519.0.2P4E", "policy": "round_robin"}
+{"secs": 0.4, "scheme": "ed25519", "payload": 256, "block": 512, "storage": "memory", "verifier": 0, "p": 2, "e": 4, "id": "sq.ed25519.0.2P4E", "policy": "shared"}
+{"secs": 0.4, "scheme": "ed25519", "payload": 256, "block": 512, "storage": "memory", "verifier": 0, "p": 2, "e": 4, "id": "os.ed25519.0.2P4E", "placement": "os"}
+{"secs": 0.4, "scheme": "ed25519", "payload": 256, "block": 512, "storage": "memory", "verifier": 0, "p": 4, "e": 8, "id": "rr.ed25519.0.4P8E", "policy": "round_robin"}
+{"secs": 0.4, "scheme": "ed25519", "payload": 256, "block": 512, "storage": "memory", "verifier": 0, "p": 4, "e": 8, "id": "sq.ed25519.0.4P8E", "policy": "shared"}
+{"secs": 0.4, "scheme": "ed25519", "payload": 256, "block": 512, "storage": "memory", "verifier": 0, "p": 4, "e": 8, "id": "os.ed25519.0.4P8E", "placement": "os"}
+{"secs": 0.4, "scheme": "ed25519", "payload": 256, "block": 512, "storage": "memory", "verifier": 0, "p": 1, "e": 0, "id": "seq.ed25519.0.0", "mode": "sequential", "net_bps": 0}
+{"secs": 0.4, "scheme": "ed25519", "payload": 256, "block": 512, "storage": "memory", "verifier": 0, "p": 1, "e": 0, "id": "pip.ed25519.0.0", "net_bps": 0}
+{"secs": 0.4, "scheme": "ed25519", "payload": 256, "block": 512, "storage": "memory", "verifier": 0, "p": 1, "e": 0, "id": "seq.ed25519.0.1e+08", "mode": "sequential", "net_bps": 100000000.0}
+{"secs": 0.4, "scheme": "ed25519", "payload": 256, "block": 512, "storage": "memory", "verifier": 0, "p": 1, "e": 0, "id": "pip.ed25519.0.1e+08", "net_bps": 100000000.0}
+{"secs": 0.4, "scheme": "ed25519", "payload": 256, "block": 512, "storage": "memory", "verifier": 1, "p": 2, "e": 4, "id": "rr.ed25519.1.2P4E", "policy": "round_robin"}
+{"secs": 0.4, "scheme": "ed25519", "payload": 256, "block": 512, "storage": "memory", "verifier": 1, "p": 2, "e": 4, "id": "sq.ed25519.1.2P4E", "policy": "shared"}
+{"secs": 0.4, "scheme": "ed25519", "payload": 256, "block": 512, "storage": "memory", "verifier": 1, "p": 2, "e": 4, "id": "os.ed25519.1.2P4E", "placement": "os"}
+{"secs": 0.4, "scheme": "ed25519", "payload": 256, "block": 512, "storage": "memory", "verifier": 1, "p": 4, "e": 8, "id": "rr.ed25519.1.4P8E", "policy": "round_robin"}
+{"secs": 0.4, "scheme": "ed25519", "payload": 256, "block": 512, "storage": "memory", "verifier": 1, "p": 4, "e": 8, "id": "sq.ed25519.1.4P8E", "policy": "shared"}
+{"secs": 0.4, "scheme": "ed25519", "payload": 256, "block": 512, "storage": "memory", "verifier": 1, "p": 4, "e": 8, "id": "os.ed25519.1.4P8E", "placement": "os"}
+{"secs": 0.4, "scheme": "ed25519", "payload": 256, "block": 512, "storage": "memory", "verifier": 1, "p": 1, "e": 0, "id": "seq.ed25519.1.0", "mode": "sequential", "net_bps": 0}
+{"secs": 0.4, "scheme": "ed25519", "payload": 256, "block": 512, "storage": "memory", "verifier": 1, "p": 1, "e": 0, "id": "pip.ed25519.1.0", "net_bps": 0}
+{"secs": 0.4, "scheme": "ed25519", "payload": 256, "block": 512, "storage": "memory", "verifier": 1, "p": 1, "e": 0, "id": "seq.ed25519.1.1e+08", "mode": "sequential", "net_bps": 100000000.0}
+{"secs": 0.4, "scheme": "ed25519", "payload": 256, "block": 512, "storage": "memory", "verifier": 1, "p": 1, "e": 0, "id": "pip.ed25519.1.1e+08", "net_bps": 100000000.0}
+{"secs": 0.4, "scheme": "falcon-512", "payload": 256, "block": 512, "storage": "memory", "verifier": 0, "p": 2, "e": 4, "id": "rr.falcon-512.0.2P4E", "policy": "round_robin"}
+{"secs": 0.4, "scheme": "falcon-512", "payload": 256, "block": 512, "storage": "memory", "verifier": 0, "p": 2, "e": 4, "id": "sq.falcon-512.0.2P4E", "policy": "shared"}
+{"secs": 0.4, "scheme": "falcon-512", "payload": 256, "block": 512, "storage": "memory", "verifier": 0, "p": 2, "e": 4, "id": "os.falcon-512.0.2P4E", "placement": "os"}
+{"secs": 0.4, "scheme": "falcon-512", "payload": 256, "block": 512, "storage": "memory", "verifier": 0, "p": 4, "e": 8, "id": "rr.falcon-512.0.4P8E", "policy": "round_robin"}
+{"secs": 0.4, "scheme": "falcon-512", "payload": 256, "block": 512, "storage": "memory", "verifier": 0, "p": 4, "e": 8, "id": "sq.falcon-512.0.4P8E", "policy": "shared"}
+{"secs": 0.4, "scheme": "falcon-512", "payload": 256, "block": 512, "storage": "memory", "verifier": 0, "p": 4, "e": 8, "id": "os.falcon-512.0.4P8E", "placement": "os"}
+{"secs": 0.4, "scheme": "falcon-512", "payload": 256, "block": 512, "storage": "memory", "verifier": 0, "p": 1, "e": 0, "id": "seq.falcon-512.0.0", "mode": "sequential", "net_bps": 0}
+{"secs": 0.4, "scheme": "falcon-512", "payload": 256, "block": 512, "storage": "memory", "verifier": 0, "p": 1, "e": 0, "id": "pip.falcon-512.0.0", "net_bps": 0}
+{"secs": 0.4, "scheme": "falcon-512", "payload": 256, "block": 512, "storage": "memory", "verifier": 0, "p": 1, "e": 0, "id": "seq.falcon-512.0.1e+08", "mode": "sequential", "net_bps": 100000000.0}
+{"secs": 0.4, "scheme": "falcon-512", "payload": 256, "block": 512, "storage": "memory", "verifier": 0, "p": 1, "e": 0, "id": "pip.falcon-512.0.1e+08", "net_bps": 100000000.0}
+{"secs": 0.4, "scheme": "falcon-512", "payload": 256, "block": 512, "storage": "memory", "verifier": 1, "p": 2, "e": 4, "id": "rr.falcon-512.1.2P4E", "policy": "round_robin"}
+{"secs": 0.4, "scheme": "falcon-512", "payload": 256, "block": 512, "storage": "memory", "verifier": 1, "p": 2, "e": 4, "id": "sq.falcon-512.1.2P4E", "policy": "shared"}
+{"secs": 0.4, "scheme": "falcon-512", "payload": 256, "block": 512, "storage": "memory", "verifier": 1, "p": 2, "e": 4, "id": "os.falcon-512.1.2P4E", "placement": "os"}
+{"secs": 0.4, "scheme": "falcon-512", "payload": 256, "block": 512, "storage": "memory", "verifier": 1, "p": 4, "e": 8, "id": "rr.falcon-512.1.4P8E", "policy": "round_robin"}
+{"secs": 0.4, "scheme": "falcon-512", "payload": 256, "block": 512, "storage": "memory", "verifier": 1, "p": 4, "e": 8, "id": "sq.falcon-512.1.4P8E", "policy": "shared"}
+{"secs": 0.4, "scheme": "falcon-512", "payload": 256, "block": 512, "storage": "memory", "verifier": 1, "p": 4, "e": 8, "id": "os.falcon-512.1.4P8E", "placement": "os"}
+{"secs": 0.4, "scheme": "falcon-512", "payload": 256, "block": 512, "storage": "memory", "verifier": 1, "p": 1, "e": 0, "id": "seq.falcon-512.1.0", "mode": "sequential", "net_bps": 0}
+{"secs": 0.4, "scheme": "falcon-512", "payload": 256, "block": 512, "storage": "memory", "verifier": 1, "p": 1, "e": 0, "id": "pip.falcon-512.1.0", "net_bps": 0}
+{"secs": 0.4, "scheme": "falcon-512", "payload": 256, "block": 512, "storage": "memory", "verifier": 1, "p": 1, "e": 0, "id": "seq.falcon-512.1.1e+08", "mode": "sequential", "net_bps": 100000000.0}
+{"secs": 0.4, "scheme": "falcon-512", "payload": 256, "block": 512, "storage": "memory", "verifier": 1, "p": 1, "e": 0, "id": "pip.falcon-512.1.1e+08", "net_bps": 100000000.0}
+{"secs": 0.4, "scheme": "ml-dsa-44", "payload": 256, "block": 512, "storage": "memory", "verifier": 0, "p": 2, "e": 4, "id": "rr.ml-dsa-44.0.2P4E", "policy": "round_robin"}
+{"secs": 0.4, "scheme": "ml-dsa-44", "payload": 256, "block": 512, "storage": "memory", "verifier": 0, "p": 2, "e": 4, "id": "sq.ml-dsa-44.0.2P4E", "policy": "shared"}
+{"secs": 0.4, "scheme": "ml-dsa-44", "payload": 256, "block": 512, "storage": "memory", "verifier": 0, "p": 2, "e": 4, "id": "os.ml-dsa-44.0.2P4E", "placement": "os"}
+{"secs": 0.4, "scheme": "ml-dsa-44", "payload": 256, "block": 512, "storage": "memory", "verifier": 0, "p": 4, "e": 8, "id": "rr.ml-dsa-44.0.4P8E", "policy": "round_robin"}
+{"secs": 0.4, "scheme": "ml-dsa-44", "payload": 256, "block": 512, "storage": "memory", "verifier": 0, "p": 4, "e": 8, "id": "sq.ml-dsa-44.0.4P8E", "policy": "shared"}
+{"secs": 0.4, "scheme": "ml-dsa-44", "payload": 256, "block": 512, "storage": "memory", "verifier": 0, "p": 4, "e": 8, "id": "os.ml-dsa-44.0.4P8E", "placement": "os"}
+{"secs": 0.4, "scheme": "ml-dsa-44", "payload": 256, "block": 512, "storage": "memory", "verifier": 0, "p": 1, "e": 0, "id": "seq.ml-dsa-44.0.0", "mode": "sequential", "net_bps": 0}
+{"secs": 0.4, "scheme": "ml-dsa-44", "payload": 256, "block": 512, "storage": "memory", "verifier": 0, "p": 1, "e": 0, "id": "pip.ml-dsa-44.0.0", "net_bps": 0}
+{"secs": 0.4, "scheme": "ml-dsa-44", "payload": 256, "block": 512, "storage": "memory", "verifier": 0, "p": 1, "e": 0, "id": "seq.ml-dsa-44.0.1e+08", "mode": "sequential", "net_bps": 100000000.0}
+{"secs": 0.4, "scheme": "ml-dsa-44", "payload": 256, "block": 512, "storage": "memory", "verifier": 0, "p": 1, "e": 0, "id": "pip.ml-dsa-44.0.1e+08", "net_bps": 100000000.0}
+{"secs": 0.4, "scheme": "ml-dsa-44", "payload": 256, "block": 512, "storage": "memory", "verifier": 1, "p": 2, "e": 4, "id": "rr.ml-dsa-44.1.2P4E", "policy": "round_robin"}
+{"secs": 0.4, "scheme": "ml-dsa-44", "payload": 256, "block": 512, "storage": "memory", "verifier": 1, "p": 2, "e": 4, "id": "sq.ml-dsa-44.1.2P4E", "policy": "shared"}
+{"secs": 0.4, "scheme": "ml-dsa-44", "payload": 256, "block": 512, "storage": "memory", "verifier": 1, "p": 2, "e": 4, "id": "os.ml-dsa-44.1.2P4E", "placement": "os"}
+{"secs": 0.4, "scheme": "ml-dsa-44", "payload": 256, "block": 512, "storage": "memory", "verifier": 1, "p": 4, "e": 8, "id": "rr.ml-dsa-44.1.4P8E", "policy": "round_robin"}
+{"secs": 0.4, "scheme": "ml-dsa-44", "payload": 256, "block": 512, "storage": "memory", "verifier": 1, "p": 4, "e": 8, "id": "sq.ml-dsa-44.1.4P8E", "policy": "shared"}
+{"secs": 0.4, "scheme": "ml-dsa-44", "payload": 256, "block": 512, "storage": "memory", "verifier": 1, "p": 4, "e": 8, "id": "os.ml-dsa-44.1.4P8E", "placement": "os"}
+{"secs": 0.4, "scheme": "ml-dsa-44", "payload": 256, "block": 512, "storage": "memory", "verifier": 1, "p": 1, "e": 0, "id": "seq.ml-dsa-44.1.0", "mode": "sequential", "net_bps": 0}
+{"secs": 0.4, "scheme": "ml-dsa-44", "payload": 256, "block": 512, "storage": "memory", "verifier": 1, "p": 1, "e": 0, "id": "pip.ml-dsa-44.1.0", "net_bps": 0}
+{"secs": 0.4, "scheme": "ml-dsa-44", "payload": 256, "block": 512, "storage": "memory", "verifier": 1, "p": 1, "e": 0, "id": "seq.ml-dsa-44.1.1e+08", "mode": "sequential", "net_bps": 100000000.0}
+{"secs": 0.4, "scheme": "ml-dsa-44", "payload": 256, "block": 512, "storage": "memory", "verifier": 1, "p": 1, "e": 0, "id": "pip.ml-dsa-44.1.1e+08", "net_bps": 100000000.0}
+{"secs": 0.4, "scheme": "falcon-512", "payload": 256, "block": 512, "storage": "memory", "verifier": 1, "p": 4, "e": 8, "net_bps": 0, "policy": "spawn", "placement": "os", "throttling": "os", "id": "worker.spawn.os.0"}
+{"secs": 0.4, "scheme": "falcon-512", "payload": 256, "block": 512, "storage": "memory", "verifier": 1, "p": 4, "e": 8, "net_bps": 0, "policy": "shared", "placement": "os", "throttling": "os", "id": "worker.shared.os.0"}
+{"secs": 0.4, "scheme": "falcon-512", "payload": 256, "block": 512, "storage": "memory", "verifier": 1, "p": 4, "e": 8, "net_bps": 0, "policy": "spawn", "placement": "reserved", "throttling": "off", "id": "worker.spawn.reserved.0"}
+{"secs": 0.4, "scheme": "falcon-512", "payload": 256, "block": 512, "storage": "memory", "verifier": 1, "p": 4, "e": 8, "net_bps": 0, "policy": "shared", "placement": "reserved", "throttling": "off", "id": "worker.shared.reserved.0"}
+{"secs": 0.4, "scheme": "falcon-512", "payload": 256, "block": 512, "storage": "memory", "verifier": 1, "p": 4, "e": 8, "net_bps": 1000000000.0, "policy": "spawn", "placement": "os", "throttling": "os", "id": "worker.spawn.os.1e+09"}
+{"secs": 0.4, "scheme": "falcon-512", "payload": 256, "block": 512, "storage": "memory", "verifier": 1, "p": 4, "e": 8, "net_bps": 1000000000.0, "policy": "shared", "placement": "os", "throttling": "os", "id": "worker.shared.os.1e+09"}
+{"secs": 0.4, "scheme": "falcon-512", "payload": 256, "block": 512, "storage": "memory", "verifier": 1, "p": 4, "e": 8, "net_bps": 1000000000.0, "policy": "spawn", "placement": "reserved", "throttling": "off", "id": "worker.spawn.reserved.1e+09"}
+{"secs": 0.4, "scheme": "falcon-512", "payload": 256, "block": 512, "storage": "memory", "verifier": 1, "p": 4, "e": 8, "net_bps": 1000000000.0, "policy": "shared", "placement": "reserved", "throttling": "off", "id": "worker.shared.reserved.1e+09"}
+{"secs": 0.4, "scheme": "falcon-512", "payload": 256, "block": 512, "storage": "memory", "verifier": 1, "p": 4, "e": 8, "net_bps": 100000000.0, "policy": "spawn", "placement": "os", "throttling": "os", "id": "worker.spawn.os.1e+08"}
+{"secs": 0.4, "scheme": "falcon-512", "payload": 256, "block": 512, "storage": "memory", "verifier": 1, "p": 4, "e": 8, "net_bps": 100000000.0, "policy": "shared", "placement": "os", "throttling": "os", "id": "worker.shared.os.1e+08"}
+{"secs": 0.4, "scheme": "falcon-512", "payload": 256, "block": 512, "storage": "memory", "verifier": 1, "p": 4, "e": 8, "net_bps": 100000000.0, "policy": "spawn", "placement": "reserved", "throttling": "off", "id": "worker.spawn.reserved.1e+08"}
+{"secs": 0.4, "scheme": "falcon-512", "payload": 256, "block": 512, "storage": "memory", "verifier": 1, "p": 4, "e": 8, "net_bps": 100000000.0, "policy": "shared", "placement": "reserved", "throttling": "off", "id": "worker.shared.reserved.1e+08"}
+{"secs": 0.4, "scheme": "falcon-512", "payload": 256, "block": 128, "storage": "memory", "verifier": 1, "p": 2, "e": 4, "rate": 89280, "id": "rate.0.3"}
+{"secs": 0.4, "scheme": "falcon-512", "payload": 256, "block": 128, "storage": "memory", "verifier": 1, "p": 2, "e": 4, "rate": 178559, "id": "rate.0.6"}
+{"secs": 0.4, "scheme": "falcon-512", "payload": 256, "block": 128, "storage": "memory", "verifier": 1, "p": 2, "e": 4, "rate": 238079, "id": "rate.0.8"}
+{"secs": 0.4, "scheme": "falcon-512", "payload": 256, "block": 128, "storage": "memory", "verifier": 1, "p": 2, "e": 4, "rate": 267839, "id": "rate.0.9"}
+{"secs": 0.4, "scheme": "falcon-512", "payload": 256, "block": 128, "storage": "memory", "verifier": 1, "p": 2, "e": 4, "rate": 282719, "id": "rate.0.95"}
+{"secs": 0.4, "scheme": "falcon-512", "payload": 256, "block": 128, "storage": "memory", "verifier": 1, "p": 2, "e": 4, "rate": 327359, "id": "rate.1.1"}

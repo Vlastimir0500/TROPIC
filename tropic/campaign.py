@@ -1,12 +1,17 @@
 """Runs replicates of a testbed command, one process each, on a constant power source.
-   python -m tropic.campaign calibration|development|heldout|factorial N"""
+   python -m tropic.campaign calibration|development|heldout|factorial|training|evaluation N"""
 import json, pathlib, subprocess, sys, time
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
 from run_campaign import background_load, on_mains  # same guards as the baseline campaign
 
+def mains():
+    s = on_mains()
+    return s is None or bool(s["ac"])
+
+
 name, n = sys.argv[1], int(sys.argv[2])
-exe = next(p for p in (ROOT / "target/release/tropic.exe", ROOT / "target/release/tropic") if p.exists())
+exe = next(p for p in (ROOT / d / "release" / f"tropic{x}" for d in ("target-tropic", "target") for x in (".exe", "")) if p.exists())
 folder = ROOT / "data/tropic" / name
 folder.mkdir(parents=True, exist_ok=True)
 log = (ROOT / "data/tropic/schedule.jsonl").open("a", newline="\n")
@@ -16,15 +21,20 @@ while done < n:
     if out.exists():
         done += 1
         continue
-    while not on_mains():
+    while not mains():
         print("waiting: on battery", flush=True)
         time.sleep(20)
-    load, start = background_load(), time.time()
-    seed = 20261220 * 1000 + {"calibration": 1, "development": 2, "heldout": 3, "factorial": 4}[name] * 100 + done
-    cmd = {"calibration": ["calibrate"], "factorial": ["factorial"]}.get(name, ["run", "--design", str(ROOT / f"data/tropic/design_{name}.jsonl")])
+    # Start only on an idle machine: below 8 % load, for at most ten minutes of waiting.
+    for waited in range(120):
+        if background_load() < 0.08:
+            break
+        time.sleep(4)
+    load, before, start = background_load(), mains(), time.time()
+    seed = 20261220 * 1000 + {"calibration": 1, "development": 2, "heldout": 3, "factorial": 4, "training": 5, "evaluation": 6}[name] * 100 + done
+    cmd = {"calibration": ["calibrate"], "factorial": ["factorial"]}.get(name, ["plan", "--plan", str(ROOT / f"data/tropic/plans_{name}/plan_{done:02d}.jsonl")] if name in ("training", "evaluation") else ["run", "--design", str(ROOT / f"data/tropic/design_{name}.jsonl")])
     tmp = folder / f"partial_{done:02d}.jsonl"
     p = subprocess.run([str(exe), *cmd, "--seed", str(seed), "--out", str(tmp)], capture_output=True, text=True)
-    ok = p.returncode == 0 and on_mains()
+    ok = p.returncode == 0 and before and mains()
     if ok:
         tmp.rename(out)
         done += 1

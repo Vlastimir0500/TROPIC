@@ -63,3 +63,25 @@ In logarithmic coordinates the inequalities `log z_i > log z_j` are again linear
 ## Curved boundaries
 
 In `(S, B, C)` the surface `SC = B` contains `(1,1,1)` and `(2,4,2)` but not their midpoint: `1.5 * 1.5 = 2.25`, not 2.5. A polyhedral set has a boundary made of finitely many flat pieces. Here the surface is smooth with gradient `(C, -1, S)`, whose direction takes infinitely many values, so the region is not polyhedral. The same gradient argument applies to `cS = B(p + qS)` with `p, q > 0`. ∎
+
+# Part II
+
+## Proposition 6
+
+`tau_cpu = -log sum_c n_c/t_c`, so `d tau_cpu = sum_c (n_c/t_c) d log t_c / sum_c' (n_c'/t_c')`. Service times are built as `t_c = sum_q w_q exp(sum_k a_{qk} l_k)` with `sum_k a_{qk} = 1` (interpolation weights, also when some are negative), so adding `g` to all cells multiplies `t_c` by `e^g`. The same holds for copies, records and file writes. Differentiating `tau_i(l + g 1) = tau_i(l) + g` at `g = 0` gives gradient sum 1. An emulated stage does not depend on `l`. If the maximum is unique at `l`, it is attained by the same stage in a neighbourhood, so `Y = tau_{i*}` there. ∎
+
+## Proposition 7
+
+Let `i` attain the maximum at `l`. `Y(l) - Y(l^) <= tau_i(l) - tau_i(l^)`, as `Y(l^) >= tau_i(l^)`. Exchange the roles for the other sign. ∎
+
+The corollary follows from `tau_i(l + g 1) = tau_i(l) + g` for all hardware stages; emulated stages below the maximum after the change do not matter.
+
+## Proposition 8
+
+With `c = Cov(l, l_m | S)` and `V = Cov(y_m | S)`, positive definite, `J(S) - J(S+m) = tr(W c V^{-1} c^T) = || W^{1/2} c V^{-1/2} ||_F^2`. It is zero iff `W^{1/2} c = 0` iff `W c = 0`. If stage `i` limits no target workload with positive prior probability, its cells enter `W` only through other stages that use them; a cell used by no limiting stage has a zero row and column in `W`. If `l_m` is uncorrelated given `S` with all cells that have non-zero rows, `W c = 0`. ∎
+
+## Proposition 9
+
+For `|S| <= 2`, `Q = F` by definition. Write `F(S) = sum over non-empty T in S of mu(T)`, with `mu` the Moebius inverse of `F`. `mu({m}) = a_m` and `mu({m,m'}) = q_{mm'}`, so `F - Q = sum_{|T| >= 3} mu(T)`. For `k` copies of a noise-free probe any non-empty set has `F = a`, so `q = a - 2a = -a` and `Q = k a - (k(k-1)/2) a`. ∎
+
+With noise variance `v` and signal variance `s`, `k` copies give `F = a k (s+v)/(k s + v)`, increasing in `k`, while `Q` is a downward parabola for large `s/v`.

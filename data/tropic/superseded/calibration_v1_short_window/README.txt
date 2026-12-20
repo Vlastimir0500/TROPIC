@@ -1,0 +1,1 @@
+First five calibration replicates. Not used: the timing window could shrink to zero when a thread started late (null values in runs 01, 03, 04), and background load was above 15 % in runs 03 and 04. Superseded before any pipeline was run.
