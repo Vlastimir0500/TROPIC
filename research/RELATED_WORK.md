@@ -15,3 +15,13 @@ Bibliographic details, hardware, assumptions and reading depth for each source a
 **Post-quantum signatures in ledgers.** PQFabric (2020) integrated hybrid signatures in Fabric. Schemitt et al. (2025) feed measured costs into a simulator of block verification. Mikhaiel and Ghadafi (2026) compare thirteen configurations in a single-threaded Python ledger and report 30.1 µs for Falcon-512 and no optimised ML-DSA on Windows, as we found independently. Santos et al. (2026) report, at abstract level, throughput limited by block size and bandwidth rather than computation. Sie (2026) finds that calldata pricing, not verification, sets the cost on Ethereum.
 
 **Gap addressed.** These studies measure, or model, particular systems. We did not find one that predicts from isolated component measurements when a faster verifier for the same signatures helps end to end, then tests the prediction on unseen configurations.
+
+## Part II: measurement selection and changing machines
+
+**Optimal design for performance models.** Ernest (2016) picks training runs by optimal experiment design. Ritter et al. (2020) learn which experiments an empirical scaling model needs. TROPIC differs in what is measured (components, not the application) and in what the design is for (the limiting stage).
+
+**Transfer between environments.** Jamshidi et al. (2017) find that small changes of environment are captured by a linear map of the old model. Our state model has the same spirit: an old calibration plus a structured shift.
+
+**Goal-oriented design.** Attia et al. (2018) minimise the posterior uncertainty of a quantity of interest; Neuberger et al. (2024) extend this to nonlinear, smooth goals by a quadratic expansion. Our goal is a maximum, which is not differentiable at regime boundaries, so we average first-order terms over the prior instead.
+
+**Graph-based selection.** Li et al. (2024) select features through a quadratic binary objective and QAOA. The author's earlier project Q-CyberSelect followed that approach. Its mutual-information baseline won because the candidate list given to the optimizer lacked two good features and cross-validation switched redundancy off, not because the optimizer failed. Here the quadratic objective is one baseline among eight, solved classically and checked by enumeration.

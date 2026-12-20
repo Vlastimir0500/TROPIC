@@ -1,0 +1,109 @@
+\section{Performance model}
+\label{sec:model}
+
+\subsection{Recurrences}
+
+Let $S$ and $S'$ be the bytes sent and stored per transaction, $b$ the block length, $W=512$ the window and $K=2$ the number of block buffers. The link stage takes $\ell=\max(8S/B,\,g(S))$, where $B$ is the bandwidth in bit/s and $g$ the cost of a copy. Worker $w$ takes $t_w$ per transaction, the recorder $\rho$, and a block write $\sigma$. With $x_1,x_2,x_3$ the times at which transaction $j$ is received, verified and recorded, and $y(m)$ the time at which block $m$ is stored,
+\begin{align}
+x_1(j)&=\max\{x_1(j-1),\,a(j),\,x_3(j-W)\}+\ell,\\
+x_3(j)&=\max\{x_2(j),\,x_3(j-1),\,[\,j\text{ first in block }m\,]\;y(m-K)\}+\rho,\\
+y(m)&=\max\{x_3(mb),\,y(m-1)\}+\sigma .
+\end{align}
+Terms with non-positive index are zero. Workers take the next transaction as they become free: with $\varphi_w$ the time at which worker $w$ is free,
+\begin{equation}
+x_2(j)=\max\{x_1(j),\,\min_w\varphi_w\}+t_{w^*},\qquad w^*=\arg\min_w\varphi_w .
+\label{eq:shared}
+\end{equation}
+The minimum takes \cref{eq:shared} out of max-plus linear algebra. Under round-robin assignment it becomes $x_2(j)=\max\{x_1(j),x_2(j-c)\}+t_{w(j)}$ and the whole system is max-plus linear. We say ``event-based'' for the general model.
+
+\begin{theorem}
+\label{thm:rate}
+Let stage times be constant, the source saturated and $K\ge2$. Put $C=\sum_w1/t_w$ and
+\[
+M=\max\{\ell,\;A,\;\rho,\;\sigma/b\},\qquad A=1/C\ \text{(shared queue)}\quad\text{or}\quad A=\max_wt_w/c\ \text{(round robin, $c$ workers)}.
+\]
+If $W\ge c+2+\max_wt_w/M$, the throughput is $1/M$, and the time to store $N$ transactions exceeds $NM$ by at most $\ell+cM+\max_wt_w+\rho+\sigma$.
+\end{theorem}
+
+The proof is in \cref{app:proofs}. For round robin this is the maximum cycle mean; for the shared queue it needs a short busy-period argument.
+
+\textbf{When the textbook formula holds.} $Q=\min(C,B/S,D/S)$ is \cref{thm:rate} without copy, record and fixed write costs and with $S'=S$. Its reciprocal $\max(1/C,S/B,S/D)$ is the interval between completions. It is \emph{not} the latency of a transaction, which is at least the sum of the stage times and, in a saturated system, is set by the window.
+
+\subsection{Cores of unequal speed}
+
+Service times are calibrated per core class and per number $n$ of busy cores of that class, $t_P(n)$ and $t_E(n)$, linearly interpolated in between. Then $C=p/t_P(p)+e/t_E(e)$. Since $c/\max_wt_w\le\sum_w1/t_w$, with equality only for equal cores, round robin wastes capacity on a hybrid processor. A homogeneous model that uses one average rate errs only where the system is limited by the CPU.
+
+\section{Bounds and crossovers}
+\label{sec:bounds}
+
+Let a faster library divide the verification time by $k$ and turn $A$ into $A_k$. Let $\mu=\max\{\ell,\rho,\sigma/b\}$ be the largest other stage time, and $\kappa(k)=A/A_k\le k$.
+
+\begin{proposition}
+\label{prop:gain}
+The end-to-end gain is $G(k)=\max(A,\mu)/\max(A_k,\mu)$. If $A\le\mu$, then $G=1$ for every $k$. If $A>\mu$, then $G=\min\{\kappa(k),A/\mu\}$. No verifier, however fast, gains more than $A/\mu$, and $A\le(1+\varepsilon)\mu$ implies $G\le1+\varepsilon$.
+\end{proposition}
+
+In a sequential program the remaining steps add up, and Amdahl's law applies. In a pipeline only the largest one remains.
+
+\begin{proposition}
+\label{prop:regions}
+In coordinates $z=(\ell,A,\rho,\sigma/b)$, the set on which exactly the stages $I$ attain the maximum is a relatively open convex polyhedral cone, and its closure is the union of the sets for all $J\supseteq I$.
+\end{proposition}
+
+The boundary $\ell=A$ gives the crossover bandwidth $B^*=8S/A$. Regions are polyhedral in stage times and, when $C$ does not depend on $S$, in the logarithms of $S,B,C,D$. In $(S,B)$ with a verification time that is affine in the payload the boundary is a hyperbola, so the region map in \cref{fig:regions} has curved boundaries and is not polyhedral.
+
+\section{Choosing measurements when the machine changes}
+\label{sec:selection}
+
+\subsection{State of the machine}
+
+Call an elementary time a \emph{cell}: parse-and-verify for a library, payload, core class and load level; a fixed integer loop, which reads the clock rate; a copy; a block write. Let $l\in\mathbb R^n$ hold the logarithms of all $n=\val{v2.cells}$ cells in the present state. A \emph{probe} is a 60\,ms measurement that returns one or two cells with noise. There are \val{v2.probes} probes. We model
+\begin{equation}
+l=l_{\mathrm{ref}}+d,\qquad d\sim\mathcal N(0,K),\qquad K=\textstyle\sum_es_eA_e ,
+\label{eq:state}
+\end{equation}
+where $l_{\mathrm{ref}}$ is the rested state and each 0/1 matrix $A_e$ marks the cells that share an effect: all cells, a core class, a class at one load level, a library, a library on one class, copies, writes, and the single cell. After a set $S$ of probes, $l$ has mean $\hat l$ and covariance $K_S$ by the usual Gaussian formulas.
+
+\subsection{What a probe is worth}
+
+For workload $x$ let $\tau_i(x,l)$ be the logarithm of the time of stage $i$ and $Y(x,l)=\max_i\tau_i(x,l)$, minus the log throughput.
+
+\begin{proposition}
+\label{prop:sensitivity}
+(a) $\partial\tau_{\mathrm{cpu}}=\sum_cs_c\,\partial\log t_c$, where $s_c$ is the share of transactions verified by core class $c$. (b) For every stage that is not emulated the gradient of $\tau_i$ sums to 1. (c) $|Y(x,\hat l)-Y(x,l)|$ is at most the larger of the errors of two stages: one that is slowest at $l$ and one that is slowest at $\hat l$.
+\end{proposition}
+
+By (b), if everything slows by one factor, one probe of anything repairs all predictions. By (c), an error in a stage that does not limit the system costs nothing. To first order the mean squared error of the predicted log throughput over the target workloads is
+\begin{equation}
+J(S)=\operatorname{tr}(WK_S),\qquad W=\operatorname*{mean}_x\,\mathbb E\,[g_xg_x^\top],\quad g_x=\nabla_lY(x,l).
+\label{eq:J}
+\end{equation}
+$W$ is estimated by sampling $l$ from \cref{eq:state}. It contains only stages that can limit a target workload, each with the weight of how often it does.
+
+\begin{proposition}
+\label{prop:useless}
+Adding probe $m$ to $S$ leaves $J$ unchanged if and only if $W\operatorname{Cov}(l,l_m\mid S)=0$. This holds for every probe uncorrelated, given $S$, with all cells of stages that can limit a target workload.
+\end{proposition}
+
+We minimise $J$ greedily per second of measurement and check the result by exchange and, up to three probes, by enumeration.
+
+\subsection{Why not a graph?}
+\label{sec:quadratic}
+
+Graph-based selection gives each item a weight and each pair a redundancy penalty, and maximises
+\begin{equation}
+Q(S)=\sum_{m\in S}a_m+\sum_{\{m,m'\}\subseteq S}q_{mm'} .
+\label{eq:Q}
+\end{equation}
+This is the form of a quadratic unconstrained binary problem (QUBO) and what QAOA would be given. We can choose the weights in the best possible way, from the true objective $F(S)=J(\emptyset)-J(S)$: $a_m=F(\{m\})$ and $q_{mm'}=F(\{m,m'\})-a_m-a_{m'}$.
+
+\begin{proposition}
+\label{prop:quadratic}
+$Q=F$ for $|S|\le2$. For larger sets they differ by the interactions of order three and more. For $k$ noise-free copies of one probe $F=a$ but $Q=ka-\tfrac{k(k-1)}2a$, which is zero at $k=3$ and negative beyond.
+\end{proposition}
+
+A pairwise objective charges the same redundancy once for every pair. Probes of one machine are highly redundant, so this matters. No solver can repair it: a perfect one, classical or quantum, returns the maximiser of $Q$, not of $F$. This is why we do not run QAOA: our solution of \cref{eq:Q} is checked against enumeration, and QAOA could at best return the same set. Evaluating $F$ takes one small linear solve, so nothing is gained by approximating it.
+
+\subsection{When to measure again}
+
+Take the first chosen probe as a \emph{sentinel}. Update the current estimate with its reading, and calibrate again if the median predicted throughput of the target workloads moves by more than 5\,\%. The rule looks at throughput, not at temperature or clock rate: a change that leaves the limiting stages alone does not trigger it.

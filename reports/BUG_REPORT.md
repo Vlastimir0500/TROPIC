@@ -10,6 +10,12 @@ Defects found in this project's own framework. Each has a guard that fails if th
 | B4 | The output-schema test assumed the number of implementations available on Windows, and the WSL script hid the failure behind a pipe | Linux test failure not reported by the script's exit code | Count derived from the registry; `pipefail` in the script | `bench_output_schema` |
 | B5 | The power source was not controlled. During the pilot the laptop switched to battery, where P-cores are limited to about 2.8 GHz | Pilot times up to 1.5 times longer | Orchestrator waits for mains, sets aside and repeats affected runs; battery measured as its own condition | `constant power source within every accepted run` |
 | B6 | The stack-probe test demanded byte accuracy although the baseline subtraction is only good to about 0.5 KiB | False failure | Tolerance stated and tested | `probes_report_known_usage` |
+| B7 | A calibration window could shrink to zero when one thread started late | Missing service times in the first TROPIC calibration | Window opens only when all threads are ready; calibration repeated | assertion in `together` (`src/bin/tropic.rs`) |
+| B8 | The power guard of the TROPIC runner tested a dictionary for truth, which is always true | Battery runs would have been accepted; none occurred (checked against the schedule) | `mains()` reads the field | `mains` in `tropic/campaign.py` |
+| B9 | Service times were calibrated with the link, recorder and writer cores idle | Development predictions 10-37 % too fast | Support cores poll during calibration, as in the pipeline; both variants are recorded | `support` field; `Calibration` reads only `support: true` |
+| B10 | Calibration and runs heated the machine, so later measurements described another state than earlier ones | Same verification 39 to 79 us within 40 s of full load | Rest of one third of the CPU time used after each run | `rest` in `src/bin/tropic.rs` |
+| B11 | Event simulation and recurrence broke ties between simultaneously free workers differently | Exact comparison failed on some random systems | One documented rule: lowest index first | `test_event_simulation_equals_recurrences_exactly` |
+| B12 | The pairwise selection objective counted an interaction of a probe with itself, so its exact search and its heuristic disagreed and the search did not terminate | None in results; found by the unit test before any use | Diagonal set to zero | `test_selectors_against_enumeration` |
 
 ## Behaviour of third-party libraries
 

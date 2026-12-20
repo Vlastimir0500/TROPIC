@@ -1,0 +1,26 @@
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amsthm}
+\usepackage{stix2}
+\usepackage[margin=25mm]{geometry}
+\usepackage{graphicx,booktabs,array,caption,xcolor,microtype,placeins,enumitem,adjustbox}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[colorlinks,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
+\usepackage[nameinlink,capitalise,noabbrev]{cleveref}
+\DeclareUnicodeCharacter{00B5}{\ensuremath{\mu}}
+\graphicspath{{../figures/tropic/}{../../figures/tropic/}}
+\captionsetup{font=small,labelfont=bf}
+\setlist{itemsep=2pt,topsep=4pt}
+\setlength{\parskip}{4pt plus 1pt}
+\setlength{\parindent}{0pt}
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\crefname{theorem}{Theorem}{Theorems}
+\crefname{proposition}{Proposition}{Propositions}
+\makeatletter
+% Every measured number comes from tropic/tables.py; an unknown key stops the build.
+\newcommand{\setval}[2]{\expandafter\def\csname v@#1\endcsname{#2}}
+\newcommand{\val}[1]{\ifcsname v@#1\endcsname\csname v@#1\endcsname\else\PackageError{values}{Unknown value `#1'}{}\fi}
+\makeatother
+\input{generated/tropic_values}
